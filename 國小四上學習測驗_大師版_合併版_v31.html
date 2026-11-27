@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<!-- v31：四科複習擴充與程式檢查修正版（2026-10-31）
+<!-- v29：基於 v28 另存（2026-10-30）——含四科審查修正＋m28-picker 下拉面板全套改良
+  （原 v28 檔名歸還給使用者原始檔案；本檔為最終修正版）
+  歷史修正項：
   修正項：
   1. 國語：單字「熟」注音補註語音 ㄕㄡˊ（讀音 ㄕㄨˊ／語音 ㄕㄡˊ 並存，與「熟悉」「熟能生巧」語詞一致）
   2. 數學：「1.25 元是幾角幾分」答案由「5角」更正為「2角5分」，解析同步修正（1.25 元＝1 元 2 角 5 分）
@@ -11,14 +13,7 @@
   5. 面板標題顯示該題題目（各科通用：.quiz-card>.q-text、.idiom-quiz-card>.iq-text，成語選擇題標題同步修正）；
      標題字體調大至 1.35rem；難易度選單標題顯示「題目難易度」
   6. 面板標題保留填空空格：成語填空處顯示底線「＿＿＿＿」；國語同音字填空顯示「＿注音＿」（底線框住注音當提示）
-  其餘全庫經機械驗算：ans∈opts、選項不重複、是非題格式、加減乘除/小數/角度/概數驗算，皆通過 
-  v30 新增與修正：
-  1. 數學題庫新增 10 題（各單元補充），題庫總數 347 題；修正三角形與全等單元編號為第 7 單元。
-  2. 自然題庫新增 12 題（四單元各補簡單／中等／困難題），總數 240 題；補齊第二至第四單元重點整理。
-  3. 社會題庫新增 13 題，總數 424 題；重複題幹改寫為不同考點。
-  4. 國語同音字題庫補充情境句，成語填空新增 8 題。
-  5. 統一題庫總數與進度初始顯示；既有下拉選單及題目標題功能保留。
--->
+  其餘全庫經機械驗算：ans∈opts、選項不重複、是非題格式、加減乘除/小數/角度/概數驗算，皆通過 -->
 
 <html lang="zh-TW">
 
@@ -663,20 +658,6 @@
 
 </style>
 
-
-<style id="v31-study-style">
-.unit-study-wrap{max-width:980px;margin:0 auto;padding:8px 12px 30px;color:#263238}
-.study-intro{background:#f8fafc;border:1px solid #dbeafe;border-radius:14px;padding:16px;margin:10px 0 18px}
-.study-intro h3{margin:0 0 8px;font-size:1.35rem;color:#1d4ed8}.study-intro p{margin:0;line-height:1.7}
-.unit-study{border:1px solid #d1d5db;border-radius:14px;background:#fff;margin:12px 0;overflow:hidden;box-shadow:0 2px 7px rgba(15,23,42,.06)}
-.unit-study summary{cursor:pointer;padding:15px 17px;font-size:1.12rem;font-weight:800;background:#eff6ff;color:#1e40af;line-height:1.5}
-.unit-study-content{padding:14px 18px 18px;font-size:1rem;line-height:1.8}.unit-study-content h4{margin:2px 0 8px;color:#1d4ed8}.unit-study-content p{margin:7px 0}
-.pitfall{padding:9px 12px;border-left:4px solid #f59e0b;background:#fffbeb;border-radius:6px}
-.exam-practice{margin-top:14px;border:1px dashed #94a3b8;border-radius:12px;padding:12px;background:#f8fafc}.exam-practice ol{padding-left:25px}.exam-practice li{margin:4px 0}.answer-reveal{margin-top:10px;background:#ecfdf5;border-radius:8px;padding:8px 12px}.answer-reveal summary{font-weight:700;cursor:pointer;color:#047857}
-.idiom-lesson-block{margin:18px 0;padding:10px;border:1px solid #fbcfe8;border-radius:14px;background:#fffafd}.idiom-lesson-block .idiom-group-title{margin:4px 0 12px}.idiom-empty{color:#64748b;font-style:italic;padding:10px}
-@media(max-width:600px){.unit-study-wrap{padding:5px 8px 24px}.unit-study summary{font-size:1rem;padding:13px}.unit-study-content{padding:12px;font-size:.97rem}.exam-practice{padding:10px}.idiom-lesson-block{padding:7px}.idiom-select{max-width:100%;min-width:0;width:auto;font-size:1rem!important;height:48px;padding:0 8px}.iq-text{overflow-wrap:anywhere}.idiom-quiz-card{max-width:100%;overflow-wrap:anywhere}}
-</style>
-
 </head>
 
 <body>
@@ -906,13 +887,163 @@ function pgOpenAdmin(){
   </div>
 
   <div id="math-learn-area" class="section">
-<div class="unit-study-wrap"><div class="study-intro"><h3>📘 數學｜十單元逐單元重點複習</h3><p>每個單元獨立整理，按下單元可展開重點與段考型練習。練習題為依本檔案單元內容推估設計，非正式考古題。</p></div><details class="unit-study" open><summary>第 1 單元｜一億以內的數</summary><div class="unit-study-content"><h4>重點整理</h4><p>以「四位一節」讀寫大數；萬位與個位分節辨識。比較大小先看位數，再由最高位依序比較。</p><p class="pitfall"><strong>易錯提醒：</strong>常見陷阱：中間空位要補讀「零」；「零」不代表該位可漏寫。</p><p>「三千零五萬零二十」寫成數字是 30,050,020。</p><div class="exam-practice"><strong>🎯 段考推估練習</strong><p>數字 40,070,008 讀作什麼？</p><ol type="A"><li>四千零七萬零八</li><li>四千零七十萬零八</li><li>四千零七萬八</li><li>四千零七十萬八</li></ol><details class="answer-reveal"><summary>查看答案與解析</summary><p><strong>答案：A</strong>（依題意判斷；請作答後再展開核對。）</p></details></div></div></details><details class="unit-study" ><summary>第 2 單元｜乘法</summary><div class="unit-study-content"><h4>重點整理</h4><p>三位數乘二位數可用直式；先乘個位，再乘十位，第二個部分積向左移一位。</p><p class="pitfall"><strong>易錯提醒：</strong>常見陷阱：十位的部分積不能與個位部分積同位相加。</p><p>估算可先取整十或整百，檢查答案是否合理。</p><div class="exam-practice"><strong>🎯 段考推估練習</strong><p>304×26＝？</p><ol type="A"><li>7904</li><li>790</li><li>7900</li><li>7804</li></ol><details class="answer-reveal"><summary>查看答案與解析</summary><p><strong>答案：A</strong>（依題意判斷；請作答後再展開核對。）</p></details></div></div></details><details class="unit-study" ><summary>第 3 單元｜角度</summary><div class="unit-study-content"><h4>重點整理</h4><p>直角 90°、平角 180°、周角 360°；量角時中心點對頂點、0°線對準一邊。</p><p class="pitfall"><strong>易錯提醒：</strong>常見陷阱：量角器有內外兩圈刻度，要從對準的 0° 那側讀。</p><p>三角形內角和為 180°；本單元也常考角的合成與分解。</p><div class="exam-practice"><strong>🎯 段考推估練習</strong><p>一個角是 135°，比平角少幾度？</p><ol type="A"><li>45°</li><li>55°</li><li>135°</li><li>225°</li></ol><details class="answer-reveal"><summary>查看答案與解析</summary><p><strong>答案：A</strong>（依題意判斷；請作答後再展開核對。）</p></details></div></div></details><details class="unit-study" ><summary>第 4 單元｜假分數與帶分數</summary><div class="unit-study-content"><h4>重點整理</h4><p>真分數分子小於分母；假分數分子大於或等於分母；帶分數由整數和真分數組成。</p><p class="pitfall"><strong>易錯提醒：</strong>假分數化帶分數：分子除以分母，商作整數、餘數作分子，分母不變。</p><p>帶分數化假分數：整數×分母＋分子。</p><div class="exam-practice"><strong>🎯 段考推估練習</strong><p>把 11/4 化成帶分數。</p><ol type="A"><li>2 又 3/4</li><li>2 又 1/4</li><li>3 又 1/4</li><li>1 又 3/4</li></ol><details class="answer-reveal"><summary>查看答案與解析</summary><p><strong>答案：A</strong>（依題意判斷；請作答後再展開核對。）</p></details></div></div></details><details class="unit-study" ><summary>第 5 單元｜公里</summary><div class="unit-study-content"><h4>重點整理</h4><p>1 公里＝1000 公尺；換算前先統一單位。</p><p class="pitfall"><strong>易錯提醒：</strong>常見陷阱：公里換公尺乘 1000；公尺換公里除以 1000。</p><p>混合單位比較時，可都換成公尺再計算。</p><div class="exam-practice"><strong>🎯 段考推估練習</strong><p>2 公里 35 公尺等於幾公尺？</p><ol type="A"><li>2035 公尺</li><li>235 公尺</li><li>20035 公尺</li><li>2053 公尺</li></ol><details class="answer-reveal"><summary>查看答案與解析</summary><p><strong>答案：A</strong>（依題意判斷；請作答後再展開核對。）</p></details></div></div></details><details class="unit-study" ><summary>第 6 單元｜除法</summary><div class="unit-study-content"><h4>重點整理</h4><p>用直式求商與餘數；驗算：被除數＝除數×商＋餘數。</p><p class="pitfall"><strong>易錯提醒：</strong>常見陷阱：餘數一定小於除數；若餘數大於或等於除數，商還能再增加。</p><p>文字題需判斷答案是商、餘數，還是「至少需要幾個」。</p><div class="exam-practice"><strong>🎯 段考推估練習</strong><p>347÷5＝？</p><ol type="A"><li>商 69 餘 2</li><li>商 68 餘 7</li><li>商 70 餘 3</li><li>商 69 餘 5</li></ol><details class="answer-reveal"><summary>查看答案與解析</summary><p><strong>答案：A</strong>（依題意判斷；請作答後再展開核對。）</p></details></div></div></details><details class="unit-study" ><summary>第 7 單元｜三角形與全等</summary><div class="unit-study-content"><h4>重點整理</h4><p>依角可分銳角、直角、鈍角三角形；依邊可觀察是否有相等邊。</p><p class="pitfall"><strong>易錯提醒：</strong>三角形內角和 180°；全等圖形形狀、大小相同，對應邊與角相等。</p><p>常見陷阱：三角形最多只能有一個直角或鈍角。</p><div class="exam-practice"><strong>🎯 段考推估練習</strong><p>三角形兩角為 50°、60°，第三角是？</p><ol type="A"><li>70°</li><li>80°</li><li>90°</li><li>110°</li></ol><details class="answer-reveal"><summary>查看答案與解析</summary><p><strong>答案：A</strong>（依題意判斷；請作答後再展開核對。）</p></details></div></div></details><details class="unit-study" ><summary>第 8 單元｜兩步驟問題與併式</summary><div class="unit-study-content"><h4>重點整理</h4><p>把情境拆成兩個步驟，先判斷每一步的意義，再列併式。</p><p class="pitfall"><strong>易錯提醒：</strong>運算順序：有括號先算括號；再乘除、後加減。</p><p>可用估算或逆向思考檢查結果。</p><div class="exam-practice"><strong>🎯 段考推估練習</strong><p>每盒彩筆 24 枝，買 3 盒後送出 17 枝，應列出哪一個併式？</p><ol type="A"><li>24×3－17</li><li>24×(3－17)</li><li>24＋3－17</li><li>24×17－3</li></ol><details class="answer-reveal"><summary>查看答案與解析</summary><p><strong>答案：A</strong>（依題意判斷；請作答後再展開核對。）</p></details></div></div></details><details class="unit-study" ><summary>第 9 單元｜二位小數</summary><div class="unit-study-content"><h4>重點整理</h4><p>百分位是小數點右邊第二位；小數加減需小數點對齊。</p><p class="pitfall"><strong>易錯提醒：</strong>常見陷阱：位數不同可補 0，但不可把小數點移位。</p><p>小數大小比較先比整數部分，再依十分位、百分位比較。</p><div class="exam-practice"><strong>🎯 段考推估練習</strong><p>3.7＋0.48＝？</p><ol type="A"><li>4.18</li><li>3.75</li><li>4.08</li><li>3.118</li></ol><details class="answer-reveal"><summary>查看答案與解析</summary><p><strong>答案：A</strong>（依題意判斷；請作答後再展開核對。）</p></details></div></div></details><details class="unit-study" ><summary>第 10 單元｜統計圖表</summary><div class="unit-study-content"><h4>重點整理</h4><p>讀圖先看標題、橫軸、縱軸、單位與刻度；長條圖比較數量，折線圖觀察變化。</p><p class="pitfall"><strong>易錯提醒：</strong>常見陷阱：刻度不一定每格代表 1；先確認間隔。</p><p>題目可能問最多、最少、差多少、總和或變化量。</p><div class="exam-practice"><strong>🎯 段考推估練習</strong><p>某折線圖週一 12 人、週二 18 人，週二比週一多幾人？</p><ol type="A"><li>6 人</li><li>30 人</li><li>18 人</li><li>12 人</li></ol><details class="answer-reveal"><summary>查看答案與解析</summary><p><strong>答案：A</strong>（依題意判斷；請作答後再展開核對。）</p></details></div></div></details></div>
+
+    <div class="quiz-card" style="border-left:6px solid #3b82f6">
+
+      <div style="font-size:1.5rem;font-weight:700;color:#3b82f6;margin-bottom:12px">🔢 四上數學學什麼？</div>
+
+      <div style="font-size:1.2rem;line-height:2;color:#333">
+
+        四上數學（翰林版）一共有 <strong>10 個單元</strong>，包含<strong>數與計算</strong>、<strong>量與實測</strong>、<strong>圖形與空間</strong>和<strong>統計</strong>四大主題！<br>
+
+        👇 點下面的分類看看每個單元的重點：<br><br>
+
+        <strong>【數與計算】</strong><br>
+
+        &nbsp;&nbsp;• 單元 1 <strong>一億以內的數</strong>：會讀寫大數、比較大小和做加減<br>
+
+        &nbsp;&nbsp;• 單元 2 <strong>乘法</strong>：三位數 × 二位數直式計算<br>
+
+        &nbsp;&nbsp;• 單元 6 <strong>除法</strong>：會用直式算除法、會驗算<br>
+
+        &nbsp;&nbsp;• 單元 8 <strong>兩步驟問題與併式</strong>：用併式（四則運算式）解兩步驟問題<br><br>
+
+        <strong>【量與實測】</strong><br>
+
+        &nbsp;&nbsp;• 單元 3 <strong>角度</strong>：認識量角器、量角和畫角<br>
+
+        &nbsp;&nbsp;• 單元 5 <strong>公里</strong>：1公里＝1000公尺，公尺和公里的換算<br>
+
+        &nbsp;&nbsp;• 單元 9 <strong>二位小數</strong>：二位小數的意義、讀寫、化聚和加減
+
+      </div>
+
+    </div>
+
+    <div class="quiz-card" style="border-left:6px solid #22c55e;margin-top:16px">
+
+      <div style="font-size:1.5rem;font-weight:700;color:#22c55e;margin-bottom:12px">📐 圖形、分數與統計</div>
+
+      <div style="font-size:1.2rem;line-height:2;color:#333">
+
+        四上還有這些重要單元：<br><br>
+
+        <strong>【圖形與空間】</strong><br>
+
+        &nbsp;&nbsp;• 單元 6 <strong>三角形與全等</strong>：用邊和角幫三角形分類，認識全等<br>
+
+        &nbsp;&nbsp;&nbsp;&nbsp;– <strong>銳角三角形</strong>：三個角都小於 90 度<br>
+
+        &nbsp;&nbsp;&nbsp;&nbsp;– <strong>直角三角形</strong>：有一個角正好是 90 度<br>
+
+        &nbsp;&nbsp;&nbsp;&nbsp;– <strong>鈍角三角形</strong>：有一個角大於 90 度<br><br>
+
+        <strong>【分數】</strong><br>
+
+        &nbsp;&nbsp;• 單元 4 <strong>假分數與帶分數</strong>：認識真分數、假分數和帶分數，還會互換<br>
+
+        &nbsp;&nbsp;&nbsp;&nbsp;– <strong>真分數</strong>：分子＜分母，如 3/5<br>
+
+        &nbsp;&nbsp;&nbsp;&nbsp;– <strong>假分數</strong>：分子≥分母，如 7/4<br>
+
+        &nbsp;&nbsp;&nbsp;&nbsp;– <strong>帶分數</strong>：整數＋真分數，如 2 又 1/3<br><br>
+
+        <strong>【統計】</strong><br>
+
+        &nbsp;&nbsp;• 單元 10 <strong>統計圖表</strong>：長條圖看多少、折線圖看變化
+
+      </div>
+
+    </div>
+
+    <div class="quiz-card" style="border-left:6px solid #f59e0b;margin-top:16px">
+
+      <div style="font-size:1.5rem;font-weight:700;color:#f59e0b;margin-bottom:12px">💡 答題小技巧</div>
+
+      <div style="font-size:1.15rem;line-height:2;color:#333">
+
+        <table style="width:100%;border-collapse:collapse;margin-top:8px">
+
+          <tr style="background:#eff6ff">
+
+            <th style="border:2px solid #cbd5e1;padding:12px;font-size:1.15rem;width:35%">單元</th>
+
+            <th style="border:2px solid #cbd5e1;padding:12px;font-size:1.15rem;width:65%;color:#f59e0b">💡 解題關鍵</th>
+
+          </tr>
+
+          <tr>
+
+            <td style="border:2px solid #cbd5e1;padding:10px;font-weight:700">大數讀寫</td>
+
+            <td style="border:2px solid #cbd5e1;padding:10px">從右邊起每四位一節：「萬」字前面是幾，就是幾萬</td>
+
+          </tr>
+
+          <tr style="background:#f0fdf4">
+
+            <td style="border:2px solid #cbd5e1;padding:10px;font-weight:700">乘法</td>
+
+            <td style="border:2px solid #cbd5e1;padding:10px">先算 0 以外的部分，再補 0。例：12×300＝36→3600</td>
+
+          </tr>
+
+          <tr>
+
+            <td style="border:2px solid #cbd5e1;padding:10px;font-weight:700">角度</td>
+
+            <td style="border:2px solid #cbd5e1;padding:10px">直角 90°、平角 180°、周角 360°；合成角＝總度數−已知角；量角器中心點對準頂點</td>
+
+          </tr>
+
+          <tr style="background:#f0fdf4">
+
+            <td style="border:2px solid #cbd5e1;padding:10px;font-weight:700">除法</td>
+
+            <td style="border:2px solid #cbd5e1;padding:10px">被除數＝商×除數＋餘數，用來驗算</td>
+
+          </tr>
+
+          <tr>
+
+            <td style="border:2px solid #cbd5e1;padding:10px;font-weight:700">四則計算</td>
+
+            <td style="border:2px solid #cbd5e1;padding:10px">先乘除後加減、有括號先算括號</td>
+
+          </tr>
+
+          <tr style="background:#f0fdf4">
+
+            <td style="border:2px solid #cbd5e1;padding:10px;font-weight:700">分數</td>
+
+            <td style="border:2px solid #cbd5e1;padding:10px">同分母相加：分母不變，分子相加</td>
+
+          </tr>
+
+        </table>
+
+        <div style="margin-top:14px;padding:14px;background:#fef3c7;border-radius:12px;font-size:1.1rem;line-height:1.8">
+
+          💡 <strong>記住小口訣：</strong><br>
+
+          &nbsp;&nbsp;• 大數讀法<strong>「四位一節」</strong>：萬位、十萬位、百萬位、千萬位<br>
+
+          &nbsp;&nbsp;• <strong>先乘除、後加減</strong>，括號裡的最優先<br>
+
+          &nbsp;&nbsp;• <strong>1 公里＝1000 公尺</strong>，公尺變公里要除以 1000
+
+        </div>
+
+      </div>
+
+    </div>
+
   </div>
 
   <div id="math-quiz-area" class="section active">
 
     <div class="mode-tabs" id="math-mode-tabs" style="--mc:#3b82f6">
-      <button class="mode-btn active" onclick="switchMathMode('all',this)">🔄 總複習（第1～10單元・347題）</button>
+      <button class="mode-btn active" onclick="switchMathMode('all',this)">🔄 總複習（第1～10單元・330題）</button>
       <button class="mode-btn" onclick="switchMathMode('u1',this)">第1單元 一億以內的數</button>
       <button class="mode-btn" onclick="switchMathMode('u2',this)">第2單元 乘法</button>
       <button class="mode-btn" onclick="switchMathMode('u3',this)">第3單元 角度</button>
@@ -938,7 +1069,7 @@ function pgOpenAdmin(){
 
     <div class="math-progress-bar" id="math-progress">
 
-      <span>進度：<strong id="math-done">0</strong> / <span id="math-total">347</span></span>
+      <span>進度：<strong id="math-done">0</strong> / <span id="math-total">300</span></span>
 
       <div class="progress-track"><div class="progress-fill" id="math-progress-fill"></div></div>
 
@@ -1078,7 +1209,7 @@ function pgOpenAdmin(){
   <div id="soc-quiz-area" class="section active">
 
     <div class="mode-tabs" id="soc-mode-tabs" style="--mc:#f59e0b">
-      <button class="mode-btn active" onclick="switchSocMode('all',this)">🔄 總複習 424 題</button>
+      <button class="mode-btn active" onclick="switchSocMode('all',this)">🔄 總複習 411 題</button>
       <button class="mode-btn" onclick="switchSocMode('u1',this)">第1單元 家鄉的地圖與運用</button>
       <button class="mode-btn" onclick="switchSocMode('u2',this)">第2單元 家鄉的地形與氣候</button>
       <button class="mode-btn" onclick="switchSocMode('u3',this)">第3單元 家鄉的人口與生活</button>
@@ -1093,7 +1224,7 @@ function pgOpenAdmin(){
 
     <div class="math-progress-bar" id="soc-progress">
 
-      <span>進度：<strong id="soc-done">0</strong> / <span id="soc-total">424</span></span>
+      <span>進度：<strong id="soc-done">0</strong> / <span id="soc-total">120</span></span>
 
       <div class="progress-track"><div class="progress-fill" id="soc-progress-fill" style="background:linear-gradient(90deg,#facc15,#f59e0b)"></div></div>
 
@@ -1158,13 +1289,33 @@ function pgOpenAdmin(){
   </div>
 
   <div id="sci-learn-area" class="section">
-<div class="unit-study-wrap science-study"><div class="study-intro"><h3>🌱 自然｜四個單元各自重點複習</h3><p>依本檔案自然科四單元內容整理；段考推估題著重觀察、分類、原因與生活情境判斷。</p></div><details class="unit-study" open><summary>第 1 單元｜地表的靜與動</summary><div class="unit-study-content"><h4>重點整理</h4><p>地表有生物與非生物；礫石、沙、土壤顆粒大小不同。風與流水會搬運、侵蝕和堆積地表物質，強烈地震也會改變地表。</p><p><strong>重要觀念：</strong>震源是地底發生地震的位置；震央是震源在地表的投影。規模表示釋放能量，震度表示當地搖晃／受影響程度。</p><p class="pitfall"><strong>觀察／答題提醒：</strong>地震時保護頭部、遠離掉落物；室內避難後依指示疏散，不搭電梯。</p><div class="exam-practice"><strong>🧪 段考推估練習</strong><p>流水作用越強，地表物質通常會被搬到哪裡？</p><ol type="A"><li>較遠的地方</li><li>原地不動</li><li>只往坡頂移動</li><li>只搬動植物</li></ol><details class="answer-reveal"><summary>查看答案與解析</summary><p><strong>答案：A</strong>。流水作用越強，地表物質通常被搬得越遠。</p></details></div></div></details><details class="unit-study" ><summary>第 2 單元｜水生生物與環境</summary><div class="unit-study-content"><h4>重點整理</h4><p>水域可分流動水域（溪流、河川）與靜止水域（池塘、湖泊）。水生植物依植株與葉片位置分漂浮、浮葉、挺水、沉水類。</p><p><strong>重要觀念：</strong>魚以鰓取得水中溶解氧，鰭協助游動；生物的構造與生活環境相互適應。</p><p class="pitfall"><strong>觀察／答題提醒：</strong>觀察水生植物時，注意根是否固定、葉片是否浮水面、植株是否大部分沉水。</p><div class="exam-practice"><strong>🧪 段考推估練習</strong><p>根固定在底泥、葉片浮在水面的植物屬於哪一類？</p><ol type="A"><li>漂浮植物</li><li>浮葉植物</li><li>挺水植物</li><li>沉水植物</li></ol><details class="answer-reveal"><summary>查看答案與解析</summary><p><strong>答案：B</strong>。根固定於底泥、葉片浮在水面，屬於浮葉植物。</p></details></div></div></details><details class="unit-study" ><summary>第 3 單元｜有趣的聲光現象</summary><div class="unit-study-content"><h4>重點整理</h4><p>聲音由物體振動產生，需透過介質傳播；光通常沿直線前進，遇到物體形成影子。</p><p><strong>重要觀念：</strong>反射是光遇到表面改變方向；折射是光由一種介質進入另一種介質時方向改變。</p><p class="pitfall"><strong>觀察／答題提醒：</strong>影子在光源相反側；聲音大小與振動強弱有關，音調與振動快慢有關。</p><div class="exam-practice"><strong>🧪 段考推估練習</strong><p>把吸管斜插入水中，看起來彎折，主要是什麼現象？</p><ol type="A"><li>光的直進</li><li>光的反射</li><li>光的折射</li><li>聲音的振動</li></ol><details class="answer-reveal"><summary>查看答案與解析</summary><p><strong>答案：C</strong>。光進入不同介質時方向改變，屬於光的折射。</p></details></div></div></details><details class="unit-study" ><summary>第 4 單元｜好玩的電路</summary><div class="unit-study-content"><h4>重點整理</h4><p>電池、導線、燈泡等連接成完整通路，燈泡才會亮；電路中斷則不亮。</p><p><strong>重要觀念：</strong>導體容易讓電流通過，常見金屬；絕緣體不容易讓電流通過，如橡膠、塑膠。</p><p class="pitfall"><strong>觀察／答題提醒：</strong>檢查電路時逐一確認電池方向、導線接點與燈泡接觸；避免短路。</p><div class="exam-practice"><strong>🧪 段考推估練習</strong><p>下列哪一種材料通常是良好的導體？</p><ol type="A"><li>塑膠尺</li><li>橡皮擦</li><li>銅片</li><li>乾燥木棒</li></ol><details class="answer-reveal"><summary>查看答案與解析</summary><p><strong>答案：C</strong>。銅是金屬，通常能導電。</p></details></div></div></details></div>
+
+    <div class="quiz-card" style="border-left:6px solid #22c55e">
+
+      <div style="font-size:1.5rem;font-weight:700;color:#22c55e;margin-bottom:12px">🌍 康軒自然四上總複習重點</div>
+
+      <div style="font-size:1.15rem;line-height:2;color:#333">
+
+        四上自然共有<strong>四個單元</strong>，涵蓋地球科學、生物環境、聲光現象與電路：<br><br>
+
+        📌 <strong>單元一　地表的靜與動：</strong>地震、火山、風化與侵蝕如何改變地表<br>
+
+        📌 <strong>單元二　水生生物與環境：</strong>水域環境的種類，以及水生生物的特殊構造<br>
+
+        📌 <strong>單元三　有趣的聲光現象：</strong>聲音的傳播、光的直進、反射與折射<br>
+
+        📌 <strong>單元四　好玩的電路：</strong>電路的串聯與並聯、導體與絕緣體
+
+      </div>
+
+    </div>
+
   </div>
 
   <div id="sci-quiz-area" class="section active">
 
     <div class="mode-tabs" id="sci-mode-tabs" style="--mc:#22c55e">
-      <button class="mode-btn active" onclick="switchSciMode('all',this)">🔄 總複習 240 題</button>
+      <button class="mode-btn active" onclick="switchSciMode('all',this)">🔄 總複習 228 題</button>
       <button class="mode-btn" onclick="switchSciMode('u1',this)">第1單元 地表的靜與動</button>
       <button class="mode-btn" onclick="switchSciMode('u2',this)">第2單元 水生生物與環境</button>
       <button class="mode-btn" onclick="switchSciMode('u3',this)">第3單元 有趣的聲光現象</button>
@@ -1186,7 +1337,7 @@ function pgOpenAdmin(){
 
     <div class="math-progress-bar" id="sci-progress">
 
-      <span>進度：<strong id="sci-done">0</strong> / <span id="sci-total">240</span></span>
+      <span>進度：<strong id="sci-done">0</strong> / <span id="sci-total">120</span></span>
 
       <div class="progress-track"><div class="progress-fill" id="sci-progress-fill" style="background:linear-gradient(90deg,#22c55e,#4ade80)"></div></div>
 
@@ -1344,58 +1495,6 @@ function pgOpenAdmin(){
 
       </div>
 
-    </div>
-
-    <div class="quiz-card" style="border-left:6px solid #0ea5e9;margin-top:16px">
-      <div style="font-size:1.45rem;font-weight:700;color:#0284c7;margin-bottom:10px">📘 自然第二單元｜水生生物與環境</div>
-      <div class="sci-note-h3">① 水域環境的差異</div>
-      <table class="sci-note-table">
-        <tr><th>環境</th><th>常見特色</th><th>觀察重點</th></tr>
-        <tr><td>流動水域</td><td>溪流、河川，水持續流動</td><td>水流速度、底質與生物附著方式</td></tr>
-        <tr><td>靜止水域</td><td>池塘、湖泊，水流較緩慢</td><td>水深、陽光、水生植物分布</td></tr>
-      </table>
-      <div class="sci-note-h3">② 水生植物常見類型</div>
-      <table class="sci-note-table">
-        <tr><th>類型</th><th>構造／特徵</th><th>例子</th></tr>
-        <tr><td>漂浮植物</td><td>整株漂浮，根通常不固定在底泥</td><td>浮萍</td></tr>
-        <tr><td>浮葉植物</td><td>根固定在底泥，葉片浮在水面</td><td>睡蓮</td></tr>
-        <tr><td>挺水植物</td><td>根在水底，部分莖葉伸出水面</td><td>荷花、蘆葦</td></tr>
-        <tr><td>沉水植物</td><td>大部分植株沉在水中</td><td>金魚藻</td></tr>
-      </table>
-      <div class="sci-note-h3">③ 水生動物的適應</div>
-      <p>魚用鰓取得水中溶解的氧氣，以鰭協助游動；水生昆蟲或兩棲動物可能有不同的呼吸、移動方式。判斷時要依生物構造與生活環境配對，不能只因為「住在水邊」就認定牠一生都在水中。</p>
-    </div>
-
-    <div class="quiz-card" style="border-left:6px solid #f59e0b;margin-top:16px">
-      <div style="font-size:1.45rem;font-weight:700;color:#d97706;margin-bottom:10px">🔊 自然第三單元｜有趣的聲光現象</div>
-      <div class="sci-note-h3">① 聲音由振動產生</div>
-      <table class="sci-note-table">
-        <tr><th>觀察概念</th><th>重點</th></tr>
-        <tr><td>發聲</td><td>物體振動會產生聲音；停止振動，聲音通常也會停止。</td></tr>
-        <tr><td>音量</td><td>描述聲音大小；振動幅度較大時，通常聽起來較大聲。</td></tr>
-        <tr><td>音調</td><td>描述聲音高低；振動越快，音調通常越高。</td></tr>
-        <tr><td>傳播</td><td>聲音需要介質傳播，可經由空氣、水或固體傳遞。</td></tr>
-      </table>
-      <div class="sci-note-h3">② 光的現象</div>
-      <p>光在同一種均勻介質中沿直線前進；不透明物體擋住光會形成影子。光照到鏡面等表面會反射；光由一種介質進入另一種介質時，行進方向可能改變，這是折射現象。</p>
-      <div class="sci-note-h3">③ 實驗題判讀</div>
-      <p>比較實驗時，一次只改變一個條件，其他條件盡量相同；記錄觀察結果，再用結果支持結論。聲音高低與大小是不同概念，不要混淆音調和音量。</p>
-    </div>
-
-    <div class="quiz-card" style="border-left:6px solid #a855f7;margin-top:16px">
-      <div style="font-size:1.45rem;font-weight:700;color:#7c3aed;margin-bottom:10px">💡 自然第四單元｜好玩的電路</div>
-      <div class="sci-note-h3">① 電路的基本條件</div>
-      <p>電池、電線與燈泡依正確方式連接，形成完整通路，燈泡才會亮。接點鬆脫、開關打開或電線中斷，都可能造成斷路。</p>
-      <div class="sci-note-h3">② 串聯與並聯</div>
-      <table class="sci-note-table">
-        <tr><th>連接方式</th><th>路徑</th><th>一個燈泡被拿掉／斷開</th></tr>
-        <tr><td>串聯</td><td>燈泡接在同一條通路</td><td>通路中斷，其他燈泡也會熄滅</td></tr>
-        <tr><td>並聯</td><td>有分支，各支路分別連接</td><td>若只斷開一個支路，其他支路仍可能形成通路</td></tr>
-      </table>
-      <div class="sci-note-h3">③ 導體與絕緣體</div>
-      <p>金屬（如銅、鐵）通常是導體；塑膠、橡皮與乾燥木材通常是絕緣體。實驗時要使用安全的低電壓電池，不可將家用插座接入實驗電路。</p>
-      <div class="sci-note-h3">④ 電路故障檢查順序</div>
-      <p>先確認電池是否有電，再檢查燈泡與電池接觸、電線接點、開關及是否形成完整通路；一次檢查一個地方，才能知道問題所在。</p>
     </div>
 
   </div>
@@ -1665,11 +1764,11 @@ function switchMathSec(sec, btn) {
 
 
 
-// ════════════════ 數學 347 題：四上數學十單元總複習 ════════════════
+// ════════════════ 數學 330 題：四上數學十單元總複習 ════════════════
 
 const MATH_UNIT_NAMES = ['一億以內的數','乘法','角度','假分數與帶分數','公里','除法','三角形與全等','兩步驟問題與併式','二位小數','統計圖表'];
 const MATH_MODES = {
-  all:  { label:'總複習（第1～10單元・347題）', units:null, per:10 },
+  all:  { label:'總複習（第1～10單元・334題）', units:null, per:10 },
   u1:   { label:'第1單元 一億以內的數', units:['一億以內的數'], per:10 },
   u2:   { label:'第2單元 乘法', units:['乘法'], per:10 },
   u3:   { label:'第3單元 角度', units:['角度'], per:10 },
@@ -2052,18 +2151,6 @@ const MATH_BANK = [
   { q: "一個數的 100 倍是 25000，這個數是多少？", ans: "250", opts: ["250","2500","250000","25"], explain: "100 倍是 25000，反推原數：25000÷100＝250。", unit: "一億以內的數" , lv: "hard" },
   { q: "6050000 這個數中，「6」和「5」表示的數值相差多少？", ans: "5950000", opts: ["5950000","1000000","595000","6050000"], explain: "6 在百萬位表示 6000000，5 在萬位表示 50000，相差 6000000－50000＝5950000。", unit: "一億以內的數" , lv: "hard" },
   { q: "折線圖上，第 3 點比第 2 點低，表示這段時間的數量怎麼變化？", ans: "減少", opts: ["減少","增加","不變","歸零"], explain: "折線圖的點變低代表數量變少；點變高是增加，一樣高是不變。", unit: "統計圖表" , lv: "hard" },
-
-  // v30：新增重點練習題
-  { q: "某城市有 3,205,040 人，讀作什麼？", ans: "三百二十萬五千零四十", opts: ["三百二十萬五千零四十","三百二十萬五百零四十","三百二十五萬零四十","三百二十萬五千四百"], explain: "依四位一節讀數：320 萬＋5040，讀作三百二十萬五千零四十。", unit: "一億以內的數", lv: "easy" },
-  { q: "一箱有 24 瓶飲料，買 36 箱共有幾瓶？", ans: "864 瓶", opts: ["864 瓶","824 瓶","684 瓶","8640 瓶"], explain: "24×36＝24×30＋24×6＝720＋144＝864。", unit: "乘法", lv: "medium" },
-  { q: "一個角是 128°，要和它合成平角，還需要幾度？", ans: "52°", opts: ["52°","62°","128°","232°"], explain: "平角是 180°，180°－128°＝52°。", unit: "角度", lv: "medium" },
-  { q: "把 11/4 寫成帶分數是多少？", ans: "2 又 3/4", opts: ["2 又 3/4","3 又 1/4","1 又 3/4","2 又 1/4"], explain: "11÷4＝2 餘 3，所以是 2 又 3/4。", unit: "假分數與帶分數", lv: "easy" },
-  { q: "一段步道長 2 公里 350 公尺，換成公尺是多少？", ans: "2350 公尺", opts: ["2350 公尺","2050 公尺","2305 公尺","235 公尺"], explain: "2 公里＝2000 公尺，2000＋350＝2350 公尺。", unit: "公里", lv: "easy" },
-  { q: "把 875 個積木平均分給 6 組，每組最多幾個，剩下幾個？", ans: "每組 145 個，剩 5 個", opts: ["每組 145 個，剩 5 個","每組 146 個，剩 1 個","每組 140 個，剩 35 個","每組 150 個，剩 0 個"], explain: "875÷6＝145 餘 5，且餘數 5 小於除數 6。", unit: "除法", lv: "hard" },
-  { q: "三角形有一個角是 105°，它一定是哪一種三角形？", ans: "鈍角三角形", opts: ["鈍角三角形","銳角三角形","直角三角形","正三角形"], explain: "三角形只要有一個角大於 90°，就是鈍角三角形。", unit: "三角形與全等", lv: "easy" },
-  { q: "買 3 本每本 48 元的筆記本，再買一支 35 元的筆，總共多少元？", ans: "179 元", opts: ["179 元","144 元","83 元","189 元"], explain: "先算筆記本 3×48＝144 元，再加 35 元，144＋35＝179 元。", unit: "兩步驟問題與併式", lv: "medium" },
-  { q: "3.45＋2.7＝？", ans: "6.15", opts: ["6.15","5.115","6.12","5.45"], explain: "小數點對齊：3.45＋2.70＝6.15。", unit: "二位小數", lv: "easy" },
-  { q: "某班四週閱讀本數為 12、18、15、20 本，哪一週最多？", ans: "第 4 週", opts: ["第 4 週","第 2 週","第 3 週","第 1 週"], explain: "比較 12、18、15、20，最大是 20，所以第 4 週最多。", unit: "統計圖表", lv: "easy" }
 ];
 
 
@@ -2600,10 +2687,10 @@ function switchMathMode(key, btn) {
   renderMathRound();
   window.scrollTo({top: 0, behavior:'smooth'});
 }
-// ════════════════ 自然科學 240 題：四上自然四單元總複習 ════════════════
+// ════════════════ 自然科學 120 題：四上自然四單元總複習 ════════════════
 
 const SCI_MODES = {
-  all: { label:'總複習 240 題', units:null, per:10 },
+  all: { label:'總複習 228 題', units:null, per:10 },
   u1:  { label:'第1單元 地表的靜與動', units:['地表的靜與動'], per:10 },
   u2:  { label:'第2單元 水生生物與環境', units:['水生生物與環境'], per:10 },
   u3:  { label:'第3單元 有趣的聲光現象', units:['有趣的聲光現象'], per:10 },
@@ -2673,7 +2760,7 @@ const SCI_EASY = [
   { q: "下列哪一種動物是小時候住在水裡、長大後可以住在陸地上？", ans: "青蛙", opts: ["青蛙","麻雀","蝴蝶","小狗"], explain: "青蛙幼體（蝌蚪）用鰓在水中生活，成體可用肺和皮膚呼吸。", unit: "水生生物與環境" },
   { q: "大聲和小聲的差別，主要是聲音的什麼不同？", ans: "振動幅度（力量）不同", opts: ["振動幅度（力量）不同","振動快慢不同","顏色不同","高低位置不同"], explain: "用力振動幅度大就大聲，輕輕振動幅度小就小聲。", unit: "有趣的聲光現象" },
   { q: "聲音是怎麼產生的？", ans: "物體振動產生的", opts: ["物體振動產生的","物體變色產生的","空氣變冷產生的","燈光照射產生的"], explain: "物體快速振動推擠空氣，形成聲音。", unit: "有趣的聲光現象" },
-  { q: "站在陽光下，影子通常出現在身體的哪一側？", ans: "影子在太陽的相反方向", opts: ["影子在太陽的相反方向","影子總在太陽同一邊","影子和太陽無關","影子永遠在北方"], explain: "光走直線，被身體擋住的地方形成影子，所以影子在背光的一側。", unit: "有趣的聲光現象" },
+  { q: "影子的方向和太陽的位置有什麼關係？", ans: "影子在太陽的相反方向", opts: ["影子在太陽的相反方向","影子總在太陽同一邊","影子和太陽無關","影子永遠在北方"], explain: "光走直線，被身體擋住的地方形成影子，所以影子在背光的一側。", unit: "有趣的聲光現象" },
   { q: "要讓燈泡發亮，電路必須是什麼狀態？", ans: "通路（閉合迴路）", opts: ["通路（閉合迴路）","斷路","短路也無所謂","没有接也會亮"], explain: "電流要沿著完整的閉合迴路流動，燈泡才會亮。", unit: "好玩的電路" },
   { q: "電池在電路中的功能是什麼？", ans: "提供電力（電能）", opts: ["提供電力（電能）","阻擋電流","發出聲音","產生影子"], explain: "電池把化學能轉成電能，是電路的電力來源。", unit: "好玩的電路" },
   { q: "下列哪一種物品最容易讓電流通過？", ans: "鐵湯匙（金屬）", opts: ["鐵湯匙（金屬）","橡皮擦","木頭筷子","塑膠尺"], explain: "金屬是電的良導體，電流容易通過。", unit: "好玩的電路" },
@@ -2714,12 +2801,6 @@ const SCI_EASY = [
   { q: "下列哪一種做法可以讓聲音變小？", ans: "把音量旋鈕調小", opts: ["把音量旋鈕調小","更用力敲鼓","把音箱轉向自己","站得更近"], explain: "振動越小、離音源越遠，聽到的聲音就越小。", unit: "有趣的聲光現象" },
   { q: "石頭、沙、泥土的共同特點是什麼？", ans: "都是堅硬或顆粒狀的固體", opts: ["都是堅硬或顆粒狀的固體","都會發光","都是液體","都是氣體"], explain: "岩石與土壤都是構成地表的固體物質。", unit: "地表的靜與動" },
   { q: "要讓小燈泡亮起來，下列哪一種接法是正確的？", ans: "電池的正負極分別接燈泡兩端，形成迴路", opts: ["電池的正負極分別接燈泡兩端，形成迴路","只接一端","隨便繞一繞","把電線剪斷"], explain: "電流要從電池正極經過燈泡回到負極，燈泡才會亮。", unit: "好玩的電路" },
-
-  // v30：新增重點練習題
-  { q: "岩石碎裂後，顆粒大小通常由大到小的排列是哪一個？", ans: "礫石、沙、土壤", opts: ["礫石、沙、土壤","土壤、沙、礫石","沙、礫石、土壤","礫石、土壤、沙"], explain: "一般比較顆粒大小，礫石較大、沙較小、土壤顆粒最細。", unit: "地表的靜與動", lv: "easy" },
-  { q: "魚主要用哪一個構造在水中呼吸？", ans: "鰓", opts: ["鰓","肺","鼻子","鰭"], explain: "魚利用鰓從水中取得溶解的氧氣。", unit: "水生生物與環境", lv: "easy" },
-  { q: "物體發出聲音時，通常會有什麼現象？", ans: "振動", opts: ["振動","停止移動","變成透明","一定發光"], explain: "聲音由物體振動產生；可以觀察或觸摸振動來理解發聲。", unit: "有趣的聲光現象", lv: "easy" },
-  { q: "下列哪一種材料通常是導體？", ans: "鐵釘", opts: ["鐵釘","塑膠尺","橡皮擦","乾木棒"], explain: "金屬通常能導電；塑膠、橡皮和乾燥木材通常是絕緣材料。", unit: "好玩的電路", lv: "easy" }
 ];
 
 
@@ -2803,12 +2884,6 @@ const SCI_MEDIUM = [
   { q: "下列哪一種水生動物是用「鰓」呼吸的？", ans: "蝌蚪", opts: ["蝌蚪","小狗","麻雀","兔子"], explain: "蝌蚪生活在水中，用鰓交換氣體。", unit: "水生生物與環境" },
   { q: "地震來臨時，若你在教室裡，下列做法哪一項最安全？", ans: "躲在堅固桌子下保護頭頸", opts: ["躲在堅固桌子下保護頭頸","馬上衝下樓","跳窗逃生","擠在門口"], explain: "先掩護頭部躲在堅固物旁，待搖晃停止再依指示疏散。", unit: "地表的靜與動" },
   { q: "流水把山上碎石磨得圓圓的，主要和什麼作用有關？", ans: "搬運過程互相摩擦", opts: ["搬運過程互相摩擦","水有魔法","太陽曬的","魚咬的"], explain: "石頭被流水搬運過程中互相碰撞磨擦，稱為磨蝕作用。", unit: "地表的靜與動" },
-
-  // v30：新增重點練習題
-  { q: "流水搬運礫石、沙和土壤時，通常哪一種顆粒能被搬得較遠？", ans: "較細的土壤和沙", opts: ["較細的土壤和沙","較大的礫石","所有顆粒距離相同","只有最大的石頭"], explain: "顆粒較小、較輕的物質通常較容易被水搬運到較遠處。", unit: "地表的靜與動", lv: "medium" },
-  { q: "水生植物的葉片有氣室，最可能有什麼幫助？", ans: "幫助植物浮在水面或進行氣體交換", opts: ["幫助植物浮在水面或進行氣體交換","讓植物不需要陽光","使植物能在沙漠生活","讓根不需要吸收水分"], explain: "氣室內有空氣，可增加浮力，也有助於氣體交換；仍需依植物種類與構造判斷。", unit: "水生生物與環境", lv: "medium" },
-  { q: "同一條弦被撥得更快地振動，聲音的音調通常會怎樣？", ans: "變高", opts: ["變高","變低","音量一定變大","聲音一定消失"], explain: "振動頻率越快，音調越高；音量則與振動幅度等因素有關。", unit: "有趣的聲光現象", lv: "medium" },
-  { q: "串聯電路中的一個燈泡燒壞而形成斷路，其他燈泡會怎樣？", ans: "也會熄滅", opts: ["也會熄滅","一定更亮","亮度不變","改成並聯"], explain: "串聯電路只有一條電流通路，一處斷開，整個電路就不通。", unit: "好玩的電路", lv: "medium" }
 ];
 
 
@@ -2908,12 +2983,6 @@ const SCI_HARD = [
   { q: "流水把山上的泥沙搬到下游堆積，這種作用叫做什麼？", ans: "搬運與堆積", opts: ["搬運與堆積","風化","腐敗","光合"], explain: "流水把風化碎屑搬運到下游沉積，稱為搬運與堆積作用。", unit: "地表的靜與動" },
   { q: "在「三面光」的溼地（水泥化）和自然溼地相比，哪一種生物較多？", ans: "自然溼地生物較多", opts: ["自然溼地生物較多","水泥溼地較多","一樣多","都沒有生物"], explain: "自然溼地提供多樣棲地，生物種類與數量都較豐富。", unit: "水生生物與環境" },
   { q: "在夜晚的操場上，影子會隨著手電筒移動而改變方向，主要是因為什麼？", ans: "光源位置改變，影子方向跟著變", opts: ["光源位置改變，影子方向跟著變","影子自己會動","地球轉太快","影子有腳"], explain: "影子方向由光源決定，光源移動影子就跟著變。", unit: "有趣的聲光現象" },
-
-  // v30：新增重點練習題
-  { q: "暴雨後觀察到河水變混濁，最合理的解釋是什麼？", ans: "雨水沖刷並搬運了地表的泥沙", opts: ["雨水沖刷並搬運了地表的泥沙","河水把所有岩石溶解了","河床突然變成空氣","水流停止搬運物質"], explain: "雨水與流水會侵蝕、搬運地表物質，泥沙進入河流會使水變混濁。", unit: "地表的靜與動", lv: "hard" },
-  { q: "觀察兩種水生植物：甲根固定在底泥、葉片浮在水面；乙整株漂浮且根不固定。甲、乙分別是哪一類？", ans: "甲是浮葉植物，乙是漂浮植物", opts: ["甲是浮葉植物，乙是漂浮植物","甲是沉水植物，乙是挺水植物","甲是漂浮植物，乙是沉水植物","甲、乙都是沉水植物"], explain: "浮葉植物根固定於底泥、葉浮水面；漂浮植物整株漂浮，根通常不固定於底泥。", unit: "水生生物與環境", lv: "hard" },
-  { q: "把光源、紙板小孔和屏幕排成一列，屏幕上能看到亮點；移動其中一片紙板使小孔不再對齊，亮點消失。這說明什麼？", ans: "光在空氣中沿直線前進", opts: ["光在空氣中沿直線前進","光會繞過所有障礙物","紙板會自行發光","光只能在水中傳播"], explain: "小孔對齊時光能通過；不對齊後光被擋住，支持光沿直線傳播的觀察。", unit: "有趣的聲光現象", lv: "hard" },
-  { q: "用電池、燈泡和電線組成電路，燈泡不亮。檢查發現電線接點鬆脫，最應先做什麼？", ans: "重新接好接點，形成完整通路", opts: ["重新接好接點，形成完整通路","再增加一片塑膠片","把電池拿掉","剪斷另一條電線"], explain: "電路要形成完整通路，電流才能通過燈泡；接點鬆脫會造成斷路。", unit: "好玩的電路", lv: "hard" }
 ];
 
 
@@ -3041,7 +3110,7 @@ function renderSciRound() {
     html += `
       <div class="quiz-card" id="sc-${i}">
         <span class="q-num" style="background:${numBg}">${globalNum}</span>
-        <span class="q-text">${prob.q}</span>
+        <span class="q-text">${prob.q}</span>
         <span style="display:inline-block;margin-left:8px;padding:2px 10px;border-radius:12px;font-size:.85em;font-weight:700;color:#fff;background:#34d399">🌿 ${prob.unit}</span>
         ${prob.fig ? '<div class="soc-fig">' + prob.fig + '</div>' : ''}        <span style="display:inline-block;margin-left:8px;padding:2px 10px;border-radius:12px;font-size:.85em;font-weight:700;color:#fff;background:${levelColor}">${levelLabel}</span>
         <div class="fill-row" style="margin-top:12px">
@@ -3578,7 +3647,7 @@ function updateScu1ControlLabels() {
 // ════════════════ 社會科學 120 題：四上社會四大單元總複習 ════════════════
 
 const SOC_MODES = {
-  all: { label:'總複習 424 題', units:null, per:10 },
+  all: { label:'總複習 411 題', units:null, per:10 },
   u1:  { label:'第1單元 家鄉的地圖與運用', units:['家鄉的地圖與運用'], per:10 },
   u2:  { label:'第2單元 家鄉的地形與氣候', units:['家鄉的地形與氣候'], per:10 },
   u3:  { label:'第3單元 家鄉的人口與生活', units:['家鄉的人口與生活'], per:10 },
@@ -3652,8 +3721,8 @@ const SOC_BANK = [
   { q: "恆春位於臺灣南端，全年氣候溫暖。下列關於恆春氣候的敘述，何者正確？", ans: "3 月的平均氣溫比 1 月還高", opts: ["每個月都有短暫陣雨","3 月的平均氣溫比 1 月還高","2 月適合捕撈烏魚","1 月每天的氣溫都是 20°C"], explain: "氣溫圖顯示 3 月氣溫高於 1 月；雨量圖無法推知每日天氣或烏魚汛期。", unit: "家鄉的地形與氣候" , lv: "hard", fig: "<div class=\"fig-title\">恆春全年月平均雨量（mm）／月均溫（°C）</div><svg viewBox=\"0 0 560 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px\"><line x1=\"42\" y1=\"20\" x2=\"550\" y2=\"20\" stroke=\"#e2e8f0\"/><text x=\"6\" y=\"23\" font-size=\"10\" fill=\"#64748b\">320</text><line x1=\"42\" y1=\"55\" x2=\"550\" y2=\"55\" stroke=\"#e2e8f0\"/><text x=\"6\" y=\"58\" font-size=\"10\" fill=\"#64748b\">240</text><line x1=\"42\" y1=\"90\" x2=\"550\" y2=\"90\" stroke=\"#e2e8f0\"/><text x=\"6\" y=\"93\" font-size=\"10\" fill=\"#64748b\">160</text><line x1=\"42\" y1=\"125\" x2=\"550\" y2=\"125\" stroke=\"#e2e8f0\"/><text x=\"6\" y=\"128\" font-size=\"10\" fill=\"#64748b\">80</text><line x1=\"42\" y1=\"160\" x2=\"550\" y2=\"160\" stroke=\"#e2e8f0\"/><text x=\"6\" y=\"163\" font-size=\"10\" fill=\"#64748b\">0</text><rect x=\"46.0\" y=\"155.2\" width=\"37.7\" height=\"8.8\" rx=\"2\" fill=\"#38bdf8\"/><text x=\"64.8\" y=\"180\" font-size=\"9\" fill=\"#475569\" text-anchor=\"middle\">1</text><text x=\"64.8\" y=\"155.4\" font-size=\"10\" fill=\"#dc2626\" text-anchor=\"middle\" font-weight=\"700\">21</text><rect x=\"87.7\" y=\"153.1\" width=\"37.7\" height=\"10.9\" rx=\"2\" fill=\"#38bdf8\"/><text x=\"106.5\" y=\"180\" font-size=\"9\" fill=\"#475569\" text-anchor=\"middle\">2</text><text x=\"106.5\" y=\"154.7\" font-size=\"10\" fill=\"#dc2626\" text-anchor=\"middle\" font-weight=\"700\">22</text><rect x=\"129.3\" y=\"154.4\" width=\"37.7\" height=\"9.6\" rx=\"2\" fill=\"#38bdf8\"/><text x=\"148.2\" y=\"180\" font-size=\"9\" fill=\"#475569\" text-anchor=\"middle\">3</text><text x=\"148.2\" y=\"155.1\" font-size=\"10\" fill=\"#dc2626\" text-anchor=\"middle\" font-weight=\"700\">24</text><rect x=\"171.0\" y=\"146.5\" width=\"37.7\" height=\"17.5\" rx=\"2\" fill=\"#38bdf8\"/><text x=\"189.8\" y=\"180\" font-size=\"9\" fill=\"#475569\" text-anchor=\"middle\">4</text><text x=\"189.8\" y=\"152.8\" font-size=\"10\" fill=\"#dc2626\" text-anchor=\"middle\" font-weight=\"700\">26</text><rect x=\"212.7\" y=\"98.4\" width=\"37.7\" height=\"65.6\" rx=\"2\" fill=\"#38bdf8\"/><text x=\"231.5\" y=\"180\" font-size=\"9\" fill=\"#475569\" text-anchor=\"middle\">5</text><text x=\"231.5\" y=\"138.3\" font-size=\"10\" fill=\"#dc2626\" text-anchor=\"middle\" font-weight=\"700\">27</text><rect x=\"254.3\" y=\"41.5\" width=\"37.7\" height=\"122.5\" rx=\"2\" fill=\"#38bdf8\"/><text x=\"273.2\" y=\"180\" font-size=\"9\" fill=\"#475569\" text-anchor=\"middle\">6</text><text x=\"273.2\" y=\"121.2\" font-size=\"10\" fill=\"#dc2626\" text-anchor=\"middle\" font-weight=\"700\">28</text><rect x=\"296.0\" y=\"24.0\" width=\"37.7\" height=\"140.0\" rx=\"2\" fill=\"#38bdf8\"/><text x=\"314.8\" y=\"180\" font-size=\"9\" fill=\"#475569\" text-anchor=\"middle\">7</text><text x=\"314.8\" y=\"116.0\" font-size=\"10\" fill=\"#dc2626\" text-anchor=\"middle\" font-weight=\"700\">28</text><rect x=\"337.7\" y=\"50.2\" width=\"37.7\" height=\"113.8\" rx=\"2\" fill=\"#38bdf8\"/><text x=\"356.5\" y=\"180\" font-size=\"9\" fill=\"#475569\" text-anchor=\"middle\">8</text><text x=\"356.5\" y=\"123.9\" font-size=\"10\" fill=\"#dc2626\" text-anchor=\"middle\" font-weight=\"700\">28</text><rect x=\"379.3\" y=\"85.2\" width=\"37.7\" height=\"78.8\" rx=\"2\" fill=\"#38bdf8\"/><text x=\"398.2\" y=\"180\" font-size=\"9\" fill=\"#475569\" text-anchor=\"middle\">9</text><text x=\"398.2\" y=\"134.4\" font-size=\"10\" fill=\"#dc2626\" text-anchor=\"middle\" font-weight=\"700\">27</text><rect x=\"421.0\" y=\"137.8\" width=\"37.7\" height=\"26.2\" rx=\"2\" fill=\"#38bdf8\"/><text x=\"439.8\" y=\"180\" font-size=\"9\" fill=\"#475569\" text-anchor=\"middle\">10</text><text x=\"439.8\" y=\"150.1\" font-size=\"10\" fill=\"#dc2626\" text-anchor=\"middle\" font-weight=\"700\">26</text><rect x=\"462.7\" y=\"150.9\" width=\"37.7\" height=\"13.1\" rx=\"2\" fill=\"#38bdf8\"/><text x=\"481.5\" y=\"180\" font-size=\"9\" fill=\"#475569\" text-anchor=\"middle\">11</text><text x=\"481.5\" y=\"154.1\" font-size=\"10\" fill=\"#dc2626\" text-anchor=\"middle\" font-weight=\"700\">24</text><rect x=\"504.3\" y=\"156.1\" width=\"37.7\" height=\"7.9\" rx=\"2\" fill=\"#38bdf8\"/><text x=\"523.2\" y=\"180\" font-size=\"9\" fill=\"#475569\" text-anchor=\"middle\">12</text><text x=\"523.2\" y=\"155.6\" font-size=\"10\" fill=\"#dc2626\" text-anchor=\"middle\" font-weight=\"700\">21</text><text x=\"280\" y=\"202\" font-size=\"10\" fill=\"#475569\" text-anchor=\"middle\">單位：mm（橫軸 1～12 月；紅字為月均溫 °C）</text></svg>" },
   { q: "家住桃園的皮皮覺得寒假家鄉天氣寒冷，想規劃到溫暖的地方避寒，哪個地區適合？", ans: "墾丁", opts: ["新竹","基隆","臺北","墾丁"], explain: "墾丁位於臺灣最南端，冬季溫暖陽光普照，適合避寒。", unit: "家鄉的地形與氣候" , lv: "easy" },
   { q: "下列關於地形影響居民活動的比較，哪一項錯誤？", ans: "原始森林：盆地 > 山地", opts: ["人口密集程度：平原 > 丘陵","稻米產量：平原 > 山地","原始森林：盆地 > 山地","經濟生產價值：平原 > 山地"], explain: "原始森林多保留在開發較少的山地，盆地開發程度高，森林反而少。", unit: "家鄉的地形與氣候" , lv: "hard" },
-  { q: "小雪的奶奶家在遍布農田的平地，四周群山環繞，從高空俯瞰像一個大臉盆。奶奶家最可能在哪種地形？", ans: "盆地", opts: ["平原","丘陵","台地","盆地"], explain: "四周地勢較高、中間平坦低窪，外觀像盆子，是盆地地形。", unit: "家鄉的地形與氣候" , lv: "easy" },
-  { q: "小文的舅舅住宜蘭三星鄉，當地地勢平坦遼闊、遍布農舍與農田。他的居住地最可能屬於哪種地形？", ans: "平原", opts: ["盆地","平原","台地","丘陵"], explain: "地勢平坦遼闊、農田遍布，是平原地形的特色。", unit: "家鄉的地形與氣候" , lv: "easy" },
+  { q: "小雪的奶奶家在遍佈農田的平地，四周群山環繞，從高空俯瞰像一個大臉盆。奶奶家最可能在哪種地形？", ans: "盆地", opts: ["平原","丘陵","台地","盆地"], explain: "四周地勢較高、中間平坦低窪，外觀像盆子，是盆地地形。", unit: "家鄉的地形與氣候" , lv: "easy" },
+  { q: "小文的舅舅住宜蘭三星鄉，當地地勢平坦遼闊、遍佈農舍與農田。他的居住地最可能屬於哪種地形？", ans: "平原", opts: ["盆地","平原","台地","丘陵"], explain: "地勢平坦遼闊、農田遍佈，是平原地形的特色。", unit: "家鄉的地形與氣候" , lv: "easy" },
   { q: "阿國家住在臺北市，四周被山脈環繞、中間地勢平平，是人口稠密的大都市。該地最可能屬於哪種地形？", ans: "盆地", opts: ["盆地","平原","台地","丘陵"], explain: "臺北盆地四周被山脈環繞、中間平坦，是典型的盆地地形。", unit: "家鄉的地形與氣候" , lv: "easy" },
   { q: "阿彬做臺灣地形的報告，內容出現一項錯誤，是哪一項？", ans: "盆地是地勢平坦的高地。", opts: ["通常山地地形超過 1,000 公尺","平原是寬闊且平坦的地形，例如：嘉南平原","台地是平坦的高地，但高度不超過 1,000 公尺","盆地是地勢平坦的高地。"], explain: "「地勢平坦的高地」是台地的定義；盆地是四周高、中間低窪平坦。", unit: "家鄉的地形與氣候" , lv: "medium" },
   { q: "從某地區全年月平均氣溫雨量圖的數據，可以推測可能是哪一個地方的氣候圖（夏季多雨、冬季較乾、全年溫暖）？", ans: "墾丁", opts: ["墾丁","臺北","高雄","阿里山"], explain: "南部（如墾丁）夏季多雨、冬季較乾且全年溫暖；臺北冬季多雨、阿里山氣溫低。", unit: "家鄉的地形與氣候" , lv: "hard", fig: "<div class=\"fig-title\">某地區全年月平均雨量（mm）／月均溫（°C）</div><svg viewBox=\"0 0 560 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:560px\"><line x1=\"42\" y1=\"20\" x2=\"550\" y2=\"20\" stroke=\"#e2e8f0\"/><text x=\"6\" y=\"23\" font-size=\"10\" fill=\"#64748b\">330</text><line x1=\"42\" y1=\"55\" x2=\"550\" y2=\"55\" stroke=\"#e2e8f0\"/><text x=\"6\" y=\"58\" font-size=\"10\" fill=\"#64748b\">247</text><line x1=\"42\" y1=\"90\" x2=\"550\" y2=\"90\" stroke=\"#e2e8f0\"/><text x=\"6\" y=\"93\" font-size=\"10\" fill=\"#64748b\">165</text><line x1=\"42\" y1=\"125\" x2=\"550\" y2=\"125\" stroke=\"#e2e8f0\"/><text x=\"6\" y=\"128\" font-size=\"10\" fill=\"#64748b\">82</text><line x1=\"42\" y1=\"160\" x2=\"550\" y2=\"160\" stroke=\"#e2e8f0\"/><text x=\"6\" y=\"163\" font-size=\"10\" fill=\"#64748b\">0</text><rect x=\"46.0\" y=\"156.4\" width=\"37.7\" height=\"7.6\" rx=\"2\" fill=\"#38bdf8\"/><text x=\"64.8\" y=\"180\" font-size=\"9\" fill=\"#475569\" text-anchor=\"middle\">1</text><text x=\"64.8\" y=\"155.7\" font-size=\"10\" fill=\"#dc2626\" text-anchor=\"middle\" font-weight=\"700\">21</text><rect x=\"87.7\" y=\"154.7\" width=\"37.7\" height=\"9.3\" rx=\"2\" fill=\"#38bdf8\"/><text x=\"106.5\" y=\"180\" font-size=\"9\" fill=\"#475569\" text-anchor=\"middle\">2</text><text x=\"106.5\" y=\"155.2\" font-size=\"10\" fill=\"#dc2626\" text-anchor=\"middle\" font-weight=\"700\">22</text><rect x=\"129.3\" y=\"155.5\" width=\"37.7\" height=\"8.5\" rx=\"2\" fill=\"#38bdf8\"/><text x=\"148.2\" y=\"180\" font-size=\"9\" fill=\"#475569\" text-anchor=\"middle\">3</text><text x=\"148.2\" y=\"155.5\" font-size=\"10\" fill=\"#dc2626\" text-anchor=\"middle\" font-weight=\"700\">24</text><rect x=\"171.0\" y=\"144.9\" width=\"37.7\" height=\"19.1\" rx=\"2\" fill=\"#38bdf8\"/><text x=\"189.8\" y=\"180\" font-size=\"9\" fill=\"#475569\" text-anchor=\"middle\">4</text><text x=\"189.8\" y=\"152.3\" font-size=\"10\" fill=\"#dc2626\" text-anchor=\"middle\" font-weight=\"700\">26</text><rect x=\"212.7\" y=\"96.1\" width=\"37.7\" height=\"67.9\" rx=\"2\" fill=\"#38bdf8\"/><text x=\"231.5\" y=\"180\" font-size=\"9\" fill=\"#475569\" text-anchor=\"middle\">5</text><text x=\"231.5\" y=\"137.6\" font-size=\"10\" fill=\"#dc2626\" text-anchor=\"middle\" font-weight=\"700\">27</text><rect x=\"254.3\" y=\"36.7\" width=\"37.7\" height=\"127.3\" rx=\"2\" fill=\"#38bdf8\"/><text x=\"273.2\" y=\"180\" font-size=\"9\" fill=\"#475569\" text-anchor=\"middle\">6</text><text x=\"273.2\" y=\"119.8\" font-size=\"10\" fill=\"#dc2626\" text-anchor=\"middle\" font-weight=\"700\">28</text><rect x=\"296.0\" y=\"24.0\" width=\"37.7\" height=\"140.0\" rx=\"2\" fill=\"#38bdf8\"/><text x=\"314.8\" y=\"180\" font-size=\"9\" fill=\"#475569\" text-anchor=\"middle\">7</text><text x=\"314.8\" y=\"116.0\" font-size=\"10\" fill=\"#dc2626\" text-anchor=\"middle\" font-weight=\"700\">28</text><rect x=\"337.7\" y=\"49.5\" width=\"37.7\" height=\"114.5\" rx=\"2\" fill=\"#38bdf8\"/><text x=\"356.5\" y=\"180\" font-size=\"9\" fill=\"#475569\" text-anchor=\"middle\">8</text><text x=\"356.5\" y=\"123.6\" font-size=\"10\" fill=\"#dc2626\" text-anchor=\"middle\" font-weight=\"700\">28</text><rect x=\"379.3\" y=\"83.4\" width=\"37.7\" height=\"80.6\" rx=\"2\" fill=\"#38bdf8\"/><text x=\"398.2\" y=\"180\" font-size=\"9\" fill=\"#475569\" text-anchor=\"middle\">9</text><text x=\"398.2\" y=\"133.8\" font-size=\"10\" fill=\"#dc2626\" text-anchor=\"middle\" font-weight=\"700\">27</text><rect x=\"421.0\" y=\"140.7\" width=\"37.7\" height=\"23.3\" rx=\"2\" fill=\"#38bdf8\"/><text x=\"439.8\" y=\"180\" font-size=\"9\" fill=\"#475569\" text-anchor=\"middle\">10</text><text x=\"439.8\" y=\"151.0\" font-size=\"10\" fill=\"#dc2626\" text-anchor=\"middle\" font-weight=\"700\">26</text><rect x=\"462.7\" y=\"153.4\" width=\"37.7\" height=\"10.6\" rx=\"2\" fill=\"#38bdf8\"/><text x=\"481.5\" y=\"180\" font-size=\"9\" fill=\"#475569\" text-anchor=\"middle\">11</text><text x=\"481.5\" y=\"154.8\" font-size=\"10\" fill=\"#dc2626\" text-anchor=\"middle\" font-weight=\"700\">24</text><rect x=\"504.3\" y=\"157.2\" width=\"37.7\" height=\"6.8\" rx=\"2\" fill=\"#38bdf8\"/><text x=\"523.2\" y=\"180\" font-size=\"9\" fill=\"#475569\" text-anchor=\"middle\">12</text><text x=\"523.2\" y=\"156.0\" font-size=\"10\" fill=\"#dc2626\" text-anchor=\"middle\" font-weight=\"700\">21</text><text x=\"280\" y=\"202\" font-size=\"10\" fill=\"#475569\" text-anchor=\"middle\">單位：mm（橫軸 1～12 月；紅字為月均溫 °C）</text></svg>" },
@@ -3920,20 +3989,20 @@ const SOC_BANK = [
   { q: "寒流來了，為什麼只有山地有機會下雪？", ans: "山地受地勢影響而氣溫普遍較低", opts: ["山地受地勢影響而氣溫普遍較低","山地視野比較好才看得到雪","山地居住的人群比較稀少","山地植物較多水氣較重"], explain: "地勢越高氣溫越低，低溫使水氣凝結成雪。", unit: "家鄉的地形與氣候" },
   { q: "碩珉夫妻都有不錯的工作與穩定收入，但生育子女意願不高，原因與下列何者較無關連？", ans: "老人二度就業太多", opts: ["老人二度就業太多","教育費用提高","托育子女多一筆開銷","育兒會影響到工作"], explain: "養育成本高是主因；「老人二度就業太多」與生育意願無直接關係。", unit: "家鄉的人口與生活" },
   { q: "關於家鄉氣候特色的敘述，下列何者正確？", ans: "夏季時，全臺普遍溼熱", opts: ["夏季時，全臺普遍溼熱","冬季時，北部氣溫比南部高","平地的溫度比山地低","冬天南部雨量最多"], explain: "夏季全臺高溫多雨，普遍溼熱。", unit: "家鄉的地形與氣候" },
-  { q: "山地與平地的降雨量比較，下列何者正確？", ans: "山地通常雨量較多", opts: ["山地通常雨量較多","平地雨量比山地多","冬天全臺都會下雪","南部冬天比北部冷"], explain: "山地攔截水氣，雨量通常比平地多。", unit: "家鄉的地形與氣候" },
+  { q: "關於家鄉氣候特色的敘述，下列何者正確？", ans: "山地通常雨量較多", opts: ["山地通常雨量較多","平地雨量比山地多","冬天全臺都會下雪","南部冬天比北部冷"], explain: "山地攔截水氣，雨量通常比平地多。", unit: "家鄉的地形與氣候" },
   { q: "關於家鄉氣候特色的敘述，下列何者錯誤？", ans: "冬季時，臺灣北部氣溫較南部高", opts: ["冬季時，臺灣北部氣溫較南部高","北部冬天受東北季風影響","南部冬天雨較少","夏天全臺炎熱"], explain: "冬季北部受東北季風影響，氣溫比南部低。", unit: "家鄉的地形與氣候" },
-  { q: "關於地勢高低與氣溫的敘述，下列何者錯誤？", ans: "平地的溫度比山地還低", opts: ["平地的溫度比山地還低","地勢越高氣溫越低","山地夏天較涼爽","平地冬天比山地溫暖"], explain: "地勢越高氣溫越低，山地溫度比平地低。", unit: "家鄉的地形與氣候" },
+  { q: "關於家鄉氣候特色的敘述，下列何者錯誤？", ans: "平地的溫度比山地還低", opts: ["平地的溫度比山地還低","地勢越高氣溫越低","山地夏天較涼爽","平地冬天比山地溫暖"], explain: "地勢越高氣溫越低，山地溫度比平地低。", unit: "家鄉的地形與氣候" },
   { q: "文華從基隆搬家到恆春，關於兩地氣候差異，下列敘述何者正確？", ans: "恆春在冬天的時候比較少雨", opts: ["恆春在冬天的時候比較少雨","恆春冬天常下大雨","基隆冬天乾燥少雨","兩地冬天氣候完全相同"], explain: "恆春冬季屬南部乾季，雨比基隆少。", unit: "家鄉的地形與氣候" },
-  { q: "冬季比較基隆與恆春的降雨情形，下列何者正確？", ans: "基隆在冬天的時候比較冷", opts: ["基隆在冬天的時候比較冷","基隆冬天比恆春熱","恆春冬天會下雪","基隆四季如夏"], explain: "基隆冬季受東北季風影響，低溫多雨。", unit: "家鄉的地形與氣候" },
+  { q: "文華從基隆搬家到恆春，關於兩地氣候差異，下列敘述何者正確？", ans: "基隆在冬天的時候比較冷", opts: ["基隆在冬天的時候比較冷","基隆冬天比恆春熱","恆春冬天會下雪","基隆四季如夏"], explain: "基隆冬季受東北季風影響，低溫多雨。", unit: "家鄉的地形與氣候" },
   { q: "文華從基隆搬家到恆春，關於兩地氣候差異，下列敘述何者錯誤？", ans: "夏天的時候基隆一般不會下雨", opts: ["夏天的時候基隆一般不會下雨","基隆冬天多雨","恆春夏天多雷陣雨","恆春冬天天氣較溫暖"], explain: "基隆夏天也有雨，冬天受地形與季風影響雨更多。", unit: "家鄉的地形與氣候" },
-  { q: "比較基隆與恆春的氣候，下列哪一項敘述錯誤？", ans: "夏天的時候恆春常常面臨缺水", opts: ["夏天的時候恆春常常面臨缺水","恆春夏天常有颱風帶來降雨","南部缺水多發生在冬季","恆春夏天雨量豐富"], explain: "恆春夏天是雨季；南部缺水多發生在冬天。", unit: "家鄉的地形與氣候" },
+  { q: "文華從基隆搬家到恆春，關於兩地氣候差異，下列敘述何者錯誤？", ans: "夏天的時候恆春常常面臨缺水", opts: ["夏天的時候恆春常常面臨缺水","恆春夏天常有颱風帶來降雨","南部缺水多發生在冬季","恆春夏天雨量豐富"], explain: "恆春夏天是雨季；南部缺水多發生在冬天。", unit: "家鄉的地形與氣候" },
   { q: "關於地圖中的圖名、方向標、比例尺、圖例，下列敘述何者正確？", ans: "方向標可以幫助我們知道地圖中的方位", opts: ["方向標可以幫助我們知道地圖中的方位","圖例愈接近真實景物愈好","每份地圖縮小的比例都一樣","圖例每份地圖都相同不能變更"], explain: "方向標（指北針）指示地圖方位。", unit: "家鄉的地圖與運用" },
-  { q: "地圖中的圖名主要提供哪一項資訊？", ans: "不同地區的地圖有不同的圖名", opts: ["不同地區的地圖有不同的圖名","圖例每份地圖都固定相同","比例尺只有一種標示方式","圖名可以隨便取沒有意義"], explain: "圖名說明地圖主題與地區，各地不同。", unit: "家鄉的地圖與運用" },
+  { q: "關於地圖中的圖名、方向標、比例尺、圖例，下列敘述何者正確？", ans: "不同地區的地圖有不同的圖名", opts: ["不同地區的地圖有不同的圖名","圖例每份地圖都固定相同","比例尺只有一種標示方式","圖名可以隨便取沒有意義"], explain: "圖名說明地圖主題與地區，各地不同。", unit: "家鄉的地圖與運用" },
   { q: "關於地圖中的圖例，下列敘述何者錯誤？", ans: "圖例代表哪種景物或設施是固定的，每份地圖都一樣，不能變更", opts: ["圖例代表哪種景物或設施是固定的，每份地圖都一樣，不能變更","圖例幫助我們讀懂地圖符號","看地圖要先對照圖例","不同地圖可能使用不同圖例"], explain: "圖例符號由繪製者設計，不同地圖可能不同。", unit: "家鄉的地圖與運用" },
   { q: "下列哪一項是能從交通路線圖中得到的資訊？", ans: "轉車資訊", opts: ["轉車資訊","交通警察的執勤時間","交通工具未來的發展趨勢","交通工具的價格"], explain: "路線圖會標示換乘與轉車站點。", unit: "家鄉的地圖與運用" },
-  { q: "交通路線圖通常能提供哪一項資訊？", ans: "交通工具的行經路線", opts: ["交通工具的行經路線","交通警察的執勤時間","交通工具未來的發展趨勢","交通工具的價格"], explain: "路線圖呈現交通工具行經的路線。", unit: "家鄉的地圖與運用" },
+  { q: "下列哪一項是能從交通路線圖中得到的資訊？", ans: "交通工具的行經路線", opts: ["交通工具的行經路線","交通警察的執勤時間","交通工具未來的發展趨勢","交通工具的價格"], explain: "路線圖呈現交通工具行經的路線。", unit: "家鄉的地圖與運用" },
   { q: "下列哪一項無法從交通路線圖中得到？", ans: "交通警察的執勤時間", opts: ["交通警察的執勤時間","經過的地點","轉車資訊","行經路線"], explain: "路線圖不含警察執勤資訊。", unit: "家鄉的地圖與運用" },
-  { q: "下列哪一項通常不是交通路線圖提供的資訊？", ans: "交通工具的價格", opts: ["交通工具的價格","經過的地點","轉車資訊","行經路線"], explain: "票價要查票價表，路線圖不含價格。", unit: "家鄉的地圖與運用" },
+  { q: "下列哪一項無法從交通路線圖中得到？", ans: "交通工具的價格", opts: ["交通工具的價格","經過的地點","轉車資訊","行經路線"], explain: "票價要查票價表，路線圖不含價格。", unit: "家鄉的地圖與運用" },
   // ── v23 延伸原創題（參考全國題庫網方向） ──
   { q: "臺灣島的形狀南北較長、東西較窄，整體來說是什麼形狀？", ans: "像一顆番薯", opts: ["像一顆番薯","像一個正方形","像一條直線","像一個圓形"], explain: "臺灣島南北長、東西窄，常被形容像一顆番薯（芭蕉葉）。", unit: "家鄉的地形與氣候" },
   { q: "臺灣島的河川大多以哪一座山脈為分水嶺，分別流向東西兩岸？", ans: "中央山脈", opts: ["中央山脈","玉山山脈","阿里山山脈","海岸山脈"], explain: "中央山脈縱貫南北，是臺灣河川的主要分水嶺。", unit: "家鄉的地形與氣候" },
@@ -3964,7 +4033,7 @@ const SOC_BANK = [
   { q: "臺灣冬天的東北季風，主要影響哪個地區的天氣？", ans: "北部", opts: ["北部","南部","東部離島全部","沒有任何地方"], explain: "冬天東北季風從北方吹來，北部濕冷多雨。", unit: "家鄉的地形與氣候" },
   { q: "颱風大多在什麼季節侵襲臺灣？", ans: "夏秋之間", opts: ["夏秋之間","冬天","初春","任何季節都一樣"], explain: "颱風多在七到十月（夏秋）形成並侵臺。", unit: "家鄉的地形與氣候" },
   { q: "山地地區的氣溫，和平地相比有什麼特點？", ans: "地勢越高，氣溫越低", opts: ["地勢越高，氣溫越低","地勢越高，氣溫越高","一樣溫度","山地沒有氣溫變化"], explain: "空氣越稀薄保溫越差，高山氣溫比平地低。", unit: "家鄉的地形與氣候" },
-  { q: "下列哪一種行為會造成河川與土壤污染？", ans: "亂丟垃圾到河川裡", opts: ["亂丟垃圾到河川裡","種植樹木","做好垃圾分類","節約用水"], explain: "亂丟垃圾會污染河川與土壤，破壞自然環境。", unit: "家鄉的地形與氣候" },
+  { q: "下列哪一種行為會破壞家鄉的自然環境？", ans: "亂丟垃圾到河川裡", opts: ["亂丟垃圾到河川裡","種植樹木","做好垃圾分類","節約用水"], explain: "亂丟垃圾會污染河川與土壤，破壞自然環境。", unit: "家鄉的地形與氣候" },
   { q: "山坡地大量開發、砍伐樹木，最容易造成什麼災害？", ans: "土石流", opts: ["土石流","地震","海嘯","龍捲風"], explain: "山坡地失去樹根抓土，豪雨時容易發生土石流。", unit: "家鄉的地形與氣候" },
   { q: "下列哪一種地方較適合多數人居住？", ans: "水源充足、地勢平坦的地方", opts: ["水源充足、地勢平坦的地方","陡峭的高山","乾燥的沙漠","沒有道路的森林"], explain: "地勢平坦、水源充足的地方容易生活，人口較多。", unit: "家鄉的人口與生活" },
   { q: "家鄉的「人口組成」不包括下列哪一項？", ans: "每個人最喜歡的顏色", opts: ["每個人最喜歡的顏色","性別比例","年齡結構","職業類型"], explain: "人口組成包含性別、年齡、職業等統計項目。", unit: "家鄉的人口與生活" },
@@ -4028,28 +4097,13 @@ const SOC_BANK = [
   { q: "製作家鄉導覽地圖的第一步是什麼？", ans: "實地走訪並記錄重要景點位置", opts: ["實地走訪並記錄重要景點位置","直接影印別人的地圖","閉著眼睛畫","只畫自己家"], explain: "親自走訪、記錄景點位置，才能畫出正確又實用的導覽地圖。", unit: "家鄉故事導覽員" },
   { q: "導覽地圖上的景點符號，應該怎麼處理才讓人看得懂？", ans: "畫在圖例裡清楚說明", opts: ["畫在圖例裡清楚說明","放在圖的背面","不告訴任何人","用密碼表示"], explain: "自訂符號一定要有圖例說明，訪客才能輕鬆看懂地圖。", unit: "家鄉故事導覽員" },
   { q: "擔任小導覽員介紹家鄉古蹟時，下列哪一種說法最恰當？", ans: "說明古蹟的歷史故事並提醒愛護", opts: ["說明古蹟的歷史故事並提醒愛護","說古蹟很無聊","鼓勵大家摸文物","帶大家亂跑"], explain: "導覽要傳遞文化價值，並提醒訪客共同愛護古蹟。", unit: "家鄉故事導覽員" },
-  { q: "保存家鄉故事時，哪一種方式能留下口述資料？", ans: "訪談長輩並做成紀錄或影片", opts: ["訪談長輩並做成紀錄或影片","把老照片丟掉","不聽長輩說話","什麼都不做"], explain: "口述歷史搭配照片影像，是保存家鄉故事的好方法。", unit: "家鄉故事導覽員" },
+  { q: "下列哪一種是保存家鄉故事的好方法？", ans: "訪談長輩並做成紀錄或影片", opts: ["訪談長輩並做成紀錄或影片","把老照片丟掉","不聽長輩說話","什麼都不做"], explain: "口述歷史搭配照片影像，是保存家鄉故事的好方法。", unit: "家鄉故事導覽員" },
   { q: "在家鄉的觀光網站上發表導覽文章，最大的好處是什麼？", ans: "讓更多人認識家鄉的特色", opts: ["讓更多人認識家鄉的特色","讓別人幫你寫功課","增加自己的遊戲時間","沒有好處"], explain: "網路傳播快速，能讓家鄉之美被更多人看見。", unit: "家鄉故事導覽員" },
   { q: "家鄉的「傳統技藝」漸漸失傳，下列哪一種做法最有幫助？", ans: "邀請師傅開課傳承，並用影片記錄", opts: ["邀請師傅開課傳承，並用影片記錄","不管它","把工具全部丟掉","禁止別人學習"], explain: "記錄與教學是讓傳統技藝延續的重要方式。", unit: "家鄉故事導覽員" },
   { q: "小組完成家鄉導覽簡報後，最適合的分享對象是誰？", ans: "全班同學、家長和社區居民", opts: ["全班同學、家長和社區居民","藏在電腦裡","只給自己看","都不分享"], explain: "分享給愈多人，家鄉文化就能傳得更遠。", unit: "家鄉故事導覽員" },
   { q: "導覽時訪客提出你不知道的問題，最好的處理方式是什麼？", ans: "誠實說明之後查證再回覆", opts: ["誠實說明之後查證再回覆","隨便亂答","叫他不要問","假裝沒聽到"], explain: "誠實且負責的態度，是導覽員最重要的品格。", unit: "家鄉故事導覽員" },
   { q: "下列哪一項屬於家鄉的「有形文化」資產？", ans: "百年老街的建築", opts: ["百年老街的建築","傳統歌謠","口傳故事","節慶習俗"], explain: "有形文化是看得到的建築文物；歌謠故事習俗屬於無形文化。", unit: "家鄉故事導覽員" },
   { q: "為什麼我們要認識家鄉的故事和文化？", ans: "認同家鄉，並把美好事物傳給下一代", opts: ["認同家鄉，並把美好事物傳給下一代","浪費時間","為了考試就好","沒有特別原因"], explain: "認識家鄉能產生認同感，讓文化資產代代相傳。", unit: "家鄉故事導覽員" },
-
-  // v30：新增重點練習題
-  { q: "地圖上的圖例主要有什麼用途？", ans: "說明地圖符號代表的意思", opts: ["說明地圖符號代表的意思","表示地圖一定朝向南方","計算人口密度","標示每個人的住址"], explain: "圖例像地圖的符號說明，幫助讀者理解地圖上的符號。", unit: "家鄉的地圖與運用" },
-  { q: "地圖上 2 公分代表實際 4 公里，比例尺可寫成哪一個？", ans: "1：200000", opts: ["1：200000","1：2000","1：20000","1：2000000"], explain: "4 公里＝400000 公分；圖上 2 公分代表 400000 公分，比例尺化簡為 1：200000。", unit: "家鄉的地圖與運用" },
-  { q: "臺灣地勢大致呈現哪一種特色？", ans: "東部山地較多，西部平原較多", opts: ["東部山地較多，西部平原較多","東部全是平原，西部全是高山","全臺地勢完全平坦","西部山地比東部多很多"], explain: "臺灣中央山脈縱貫，東部山地較多，西部有較廣的平原。", unit: "家鄉的地形與氣候" },
-  { q: "家鄉人口密度的計算方式是什麼？", ans: "人口數除以土地面積", opts: ["人口數除以土地面積","土地面積除以人口數","出生人數加死亡人數","遷入人數減遷出人數"], explain: "人口密度＝人口數÷土地面積，常用來比較單位面積內人口多寡。", unit: "家鄉的人口與生活" },
-  { q: "遇到和自己不同的飲食或服飾文化，較合適的態度是什麼？", ans: "尊重並了解文化形成的背景", opts: ["尊重並了解文化形成的背景","要求對方改成自己的習慣","嘲笑不熟悉的文化","認為只有一種文化正確"], explain: "多元文化應以尊重、理解與欣賞的態度相待。", unit: "家鄉的多元文化" },
-  { q: "元宵節常見的活動是哪一項？", ans: "提燈籠、猜燈謎", opts: ["提燈籠、猜燈謎","中秋賞月、吃月餅","端午划龍舟","清明掃墓"], explain: "元宵節常有提燈籠、猜燈謎等活動。", unit: "家鄉的節慶與禮俗" },
-  { q: "製作家鄉導覽資料時，為什麼要查證不同資料來源？", ans: "降低錯誤，讓介紹內容更可靠", opts: ["降低錯誤，讓介紹內容更可靠","讓故事變得越長越好","避免使用任何照片","只保留自己的猜測"], explain: "多方查證可以核對不同說法，提升導覽內容的正確性。", unit: "家鄉故事導覽員" },
-  { q: "規劃家鄉導覽路線時，最需要先確認什麼？", ans: "景點位置、交通動線與參觀順序", opts: ["景點位置、交通動線與參觀順序","每個景點的商店數量","導覽員喜歡的顏色","所有景點都要走同一條路"], explain: "路線應依景點位置與動線安排，讓行程安全且合理。", unit: "家鄉故事導覽員" },
-  { q: "人口增加可能由哪些因素造成？", ans: "出生或遷入的人數較多", opts: ["出生或遷入的人數較多","死亡與遷出都增加","土地面積變大","道路變寬"], explain: "出生、遷入會增加人口；死亡、遷出會減少人口。", unit: "家鄉的人口與生活" },
-  { q: "地形和氣候會影響家鄉的生活方式，以下哪個例子最合理？", ans: "山區氣溫較低，居民可能需要較保暖的衣物", opts: ["山區氣溫較低，居民可能需要較保暖的衣物","氣候不會影響農作物","地形不會影響交通","所有地區的房屋完全相同"], explain: "地形與氣候會影響穿著、交通、農作物及居住方式。", unit: "家鄉的地形與氣候" },
-  { q: "家鄉的傳統技藝、歌謠或祭典屬於哪一類文化資產？", ans: "無形文化", opts: ["無形文化","只有自然地形","交通路線","人口統計"], explain: "技藝、歌謠、祭典等需要透過實踐、記錄與傳承，屬於無形文化。", unit: "家鄉的多元文化" },
-  { q: "參與地方節慶或廟會時，哪一種行為最恰當？", ans: "遵守秩序並維護環境", opts: ["遵守秩序並維護環境","隨意丟棄垃圾","阻擋居民出入","破壞活動器材"], explain: "參與活動應尊重地方文化，也要顧及公共安全與環境。", unit: "家鄉的節慶與禮俗" },
-  { q: "訪談家鄉長輩蒐集故事時，哪一項做法較妥當？", ans: "先徵求同意，再記錄並核對內容", opts: ["先徵求同意，再記錄並核對內容","不告知就公開私人資料","只聽一人說法就當作確定事實","刪除所有原始紀錄"], explain: "訪談應尊重受訪者，記錄後再與照片、地方誌等資料交叉核對。", unit: "家鄉故事導覽員" }
 ];
 
 
@@ -4499,7 +4553,7 @@ const LESSONS={
 
     {ans:"螺",zy:"ㄌㄨㄛˊ",exp:"「螺」是陀螺、螺絲。同音字：「騾」是騾子；「鑼」是銅鑼；「籮」是籮筐（近音）。",qs:["叔叔用起子鎖緊＿絲。","廟會敲＿打鼓好熱鬧。"]},
 
-    {ans:"累",zy:"ㄌㄟˋ",exp:"「累」是疲倦、累積。同音字：「類」是種類；「淚」是眼淚；「蕾」是花蕾（近音）。",qs:["爬山回來，他好疲＿。","圖書館把書分成十＿。","感動的故事讓她流下眼＿。","每天一點一滴＿積實力。","枝頭的花＿含苞待放。"]},
+    {ans:"累",zy:"ㄌㄟˋ",exp:"「累」是疲倦、累積。同音字：「類」是種類；「淚」是眼淚；「蕾」是花蕾（近音）。",qs:["爬山回來，他好疲＿。","圖書館把書分成十＿。","感動的故事讓她流下眼＿。","每天一點一滴＿積，實力就會變強。","他今天工作很＿，早早就睡了。"]},
 
     {ans:"躍",zy:"ㄩㄝˋ",exp:"「躍」是跳躍。同音字：「耀」是耀眼；「要」是重要；「月」是月亮（近音）。",qs:["海豚＿出水面。","他雀＿地跑回家報好消息。","煙火＿上夜空。","這份報告是今天的重＿。","中秋節全家賞＿。"]}
 
@@ -4523,9 +4577,9 @@ const LESSONS={
 
     {ch:"糧",zy:"ㄌㄧㄤˊ",def:"糧食、穀類食物",ss:["軍人背著乾＿出發訓練。","農夫收成的＿食堆滿倉庫。","家裡要儲存足夠的食＿。","雜＿店裡賣著米和豆子。","缺＿的地區急需各界援助。"]},
 
-    {ch:"姐",zy:"ㄐㄧㄝˇ",def:"姐姐，稱同父母而年紀較大的女子",ss:["＿姐帶我去公園玩。","她是我表＿，大我兩歲。","大＿姐很會照顧人。","妹＿倆一起學跳舞。","＿姐教我做功課。"]},
+    {ch:"姐",zy:"ㄐㄧㄝˇ",def:"姐姐，稱同父母而年紀較大的女子",ss:["＿姐帶我去公園玩。","她是我表＿，大我兩歲。","大＿姐很會照顧人。","姊＿倆一起學跳舞。","＿姐教我做功課。"]},
 
-    {ch:"爭",zy:"ㄓㄥ",def:"爭吵、相爭",ss:["他們為了一件小事吵＿不停。","兩兄弟＿著要看電視。","比賽時大家努力競＿。","遇到意見不同時要好好溝通，不要＿吵。","他＿先恐後地舉手發言。"]},
+    {ch:"爭",zy:"ㄓㄥ",def:"爭吵、相爭",ss:["他們為了一件小事＿吵不停。","兩兄弟＿著要看電視。","比賽時大家努力競＿。","遇到意見不同時要好好溝通，不要＿吵。","他＿先恐後地舉手發言。"]},
 
     {ch:"警",zy:"ㄐㄧㄥˇ",def:"警察；警戒、警惕",ss:["＿察在路口指揮交通。","遇到危險要立刻報＿。","他提高＿覺，注意四周。","路口設有＿告標誌。","這次事件給大家一記＿鐘。"]},
 
@@ -4539,7 +4593,7 @@ const LESSONS={
 
     {ch:"捨",zy:"ㄕㄜˇ",def:"放棄、捨得",ss:["他不＿得離開家鄉。","消防員奮不顧身，＿己救人。","要懂得取＿，才會快樂。","他戀戀不＿地向大家道別。","媽媽不＿得丟掉舊照片。"]},
 
-    {ch:"束",zy:"ㄕㄨˋ",def:"捆綁；量詞；約束",ss:["用繩子把報紙＿起來。","花店送來一＿鮮花。","他無＿無絆，自由自在。","規＿太多，反而讓人喘不過氣。","她手裡捧著一＿花送老師。"]},
+    {ch:"束",zy:"ㄕㄨˋ",def:"捆綁；量詞；約束",ss:["用繩子把報紙＿起來。","花店送來一＿鮮花。","他無＿無絆，自由自在。","管＿太多，反而讓人喘不過氣。","她手裡捧著一＿花送老師。"]},
 
     {ch:"暫",zy:"ㄓㄢˋ",def:"短時間的",ss:["這只是＿時的困難，別灰心。","會議＿停十分鐘。","他＿時住在阿姨家。","雨＿時停了，我們趕快回家。","大雨＿時停了，我們快步走回家。"]},
 
@@ -4615,7 +4669,7 @@ const LESSONS={
 
     {ch:"場",zy:"ㄔㄤˇ",def:"廣大的空地，活動的地方",ss:["我們在運動＿上跑步。","市＿裡人山人海。","這座球＿剛整修完成。","星期天，爸爸帶我去廣＿看表演。","飛機在機＿起飛降落。"]},
 
-    {ch:"社",zy:"ㄕㄜˋ",def:"社會；群體組織",ss:["這個＿區公園很熱鬧。","他參加學校的合唱＿。","我們要愛護＿會，互相幫助。","記者報導了＿會新聞。","這個合＿社由居民共同經營。"]},
+    {ch:"社",zy:"ㄕㄜˋ",def:"社會；群體組織",ss:["這個＿區公園很熱鬧。","他參加學校的合唱＿。","我們要愛護＿會，互相幫助。","記者報導了＿會新聞。","居民共同組成一個＿區。"]},
 
     {ch:"邀",zy:"ㄧㄠ",def:"邀請，請人到來",ss:["生日那天，他＿請同學來家裡玩。","我們誠摯＿請您參加運動會。","哥哥＿朋友一起打球。","老師應＿參加頒獎典禮。","他接受＿請，出席音樂會。"]},
 
@@ -4723,7 +4777,7 @@ const LESSONS={
 
     {ans:"遙",zy:"ㄧㄠˊ",exp:"「遙」是遙遠。同音字：「搖」是搖動；「謠」是歌謠；「瑶」是美玉（近音）。",qs:["太空人前往＿遠的星球。","風把樹枝吹得直＿晃。","雲朵在天空輕輕飄，樹枝在風中輕輕地＿曳。","爺爺住在山裡，距離非常＿遠。","＿望遠方，思念家鄉的親人。"]},
 
-    {ans:"投",zy:"ㄊㄡˊ",exp:"「投」是投擲、投籃。同音字：「頭」是頭腦；「透」是透明（近音）；「偷」是偷竊（近音）。",qs:["他把紙團＿進垃圾桶。","弟弟最愛玩＿球遊戲。","做事要先動＿思考。","這塊玻璃十分＿明。","隨便拿別人的東西是＿竊行為。"]},
+    {ans:"投",zy:"ㄊㄡˊ",exp:"「投」是投擲、投籃。同音字：「頭」是頭腦；「透」是透明（近音）；「偷」是偷竊（近音）。",qs:["他把紙團＿進垃圾桶。","弟弟最愛玩＿球遊戲。","他把球＿進籃框，得到兩分。","這塊玻璃十分＿明。","隨便拿別人的東西是＿竊行為。"]},
 
     {ans:"曾",zy:"ㄘㄥˊ",exp:"「曾」是曾經。同音字：「層」是樓層；「增」是增加；「槽」是水槽（近音）。",qs:["我＿經到海邊撿貝殼。","這棟大樓有十＿樓。","多用功，成績就會＿加。","洗碗＿裡堆滿了碗盤。","他＿經在夜市擺攤賣小吃。"]},
 
@@ -4858,8 +4912,8 @@ const LESSONS={
   chars:[
 
     {ch:"凱",zy:"ㄎㄞˇ",def:"勝利、成功",ss:["軍隊＿旋歸來，民眾夾道歡迎。","他終於＿旋，贏得冠軍。","海倫＿勒是偉大的教育家。","球隊大獲全勝，＿旋而歸。","他們高唱＿歌回校。"]},
-    {ch:"勒",zy:"ㄌㄜˋ",def:"約束、控制",ss:["海倫凱＿是偉大的作家。","這匹野馬終於被馴＿服了。","他嚴格要＿自己，從不放鬆。","馬嘴裡套著＿環。","他懸崖＿馬，及時回頭。"]},
-    {ch:"導",zy:"ㄉㄠˇ",def:"引領、指引",ss:["老師＿我們做實驗。","＿盲犬是盲人的好幫手。","他＿演了這部電影。","校長指＿我們布置教室。","這本手冊能＿引新生認識校園。"]},
+    {ch:"勒",zy:"ㄌㄜˋ",def:"約束、控制",ss:["海倫凱＿是偉大的作家。","騎車前要把安全帶＿緊。","他嚴格＿令自己每天早起。","馬嘴裡套著＿環。","他懸崖＿馬，及時回頭。"]},
+    {ch:"導",zy:"ㄉㄠˇ",def:"引領、指引",ss:["老師帶＿我們做實驗。","＿盲犬是盲人的好幫手。","他＿演了這部電影。","校長指＿我們佈置教室。","這本手冊能＿引新生認識校園。"]},
     {ch:"勵",zy:"ㄌㄧˋ",def:"鼓勵、振作",ss:["老師鼓＿大家勇敢發言。","他寫下座右銘勉＿自己。","媽媽的話激＿他努力向上。","這本傳記激＿了許多人。","校長頒發獎＿給表現好的同學。"]},
     {ch:"寧",zy:"ㄋㄧㄥˊ",def:"安定、平靜",ss:["夜晚的鄉下十分安＿。","週末的清晨，公園特別＿靜。","風雨過後，海面恢復平靜安＿。","這個消息讓大家不得安＿。","爺爺喜歡＿靜的早晨。"]},
     {ch:"注",zy:"ㄓㄨˋ",def:"灌入；集中",ss:["他把水＿入花瓶裡。","上課要專心＿意聽講。","請在表格＿明姓名。","護士幫他打＿射。","大家＿視著舞臺上的表演。"]},
@@ -4869,9 +4923,9 @@ const LESSONS={
     {ch:"蕾",zy:"ㄌㄟˇ",def:"含苞待放的花朵",ss:["含苞待放的花＿最可愛。","花＿在春風中慢慢綻放。","玫瑰花＿結得又多又飽滿。","滿園花＿，清香四溢。","妹妹的笑容像初綻的花＿。"]},
     {ch:"何",zy:"ㄏㄜˊ",def:"表示疑問的詞",ss:["＿處可以買到這本書？","為＿他今天沒來上學？","＿時我們要去遠足？","這是＿人的雨傘？","這件工作有＿困難？"]},
     {ch:"毯",zy:"ㄊㄢˇ",def:"鋪在地上或床上的毛織品",ss:["客廳鋪著一張柔軟的地＿。","冬天蓋著厚厚的毛＿最溫暖。","妹妹把＿子鋪在地上午睡。","草地像一大片綠色的絨＿。","爺爺送我們一條手工編織的＿。"]},
-    {ch:"適",zy:"ㄕˋ",def:"恰好、相合",ss:["這件外套很＿合他穿。","他很快＿應了新環境。","今天天氣宜＿出遊。","妹妹年紀剛好＿齡上小學。","房間布置得舒＿又溫馨。"]},
+    {ch:"適",zy:"ㄕˋ",def:"恰好、相合",ss:["這件外套很＿合他穿。","他很快＿應了新環境。","今天天氣很＿合出遊。","妹妹年紀剛好＿齡上小學。","房間佈置得舒＿又溫馨。"]},
     {ch:"繽",zy:"ㄅㄧㄣ",def:"繁多而雜亂",ss:["花園裡的花朵五彩＿紛。","聖誕樹上掛滿＿紛的裝飾。","蝴蝶＿紛地飛舞在花叢間。","煙火在夜空綻放出＿紛色彩。","春風吹落花瓣，落英＿紛。"]},
-    {ch:"盡",zy:"ㄐㄧㄣˋ",def:"完畢、全部用上",ss:["他使出＿全力跳過欄杆。","週末我們在海邊＿情玩水。","這條路走到＿頭就是海邊。","山上的泉水取之不＿。","哥哥看書看得非常＿興。"]},
+    {ch:"盡",zy:"ㄐㄧㄣˋ",def:"完畢、全部用上",ss:["他＿全力跳過欄杆。","週末我們在海邊＿情玩水。","這條路走到＿頭就是海邊。","山上的泉水取之不＿。","哥哥看書看得非常＿興。"]},
 
     {ch:"業",zy:"ㄧㄝˋ",def:"事業；學業",ss:["他努力讀書，＿績優良。","爸爸的職＿是老師。","畢＿典禮上大家合唱歌頌。","各行各＿都很辛苦。","我們每天都要認真寫作＿。"]},
 
@@ -4898,7 +4952,7 @@ const LESSONS={
     {w:"五彩繽紛",zy:"ㄨˇ ㄘㄞˇ ㄅㄧㄣ ㄈㄣ",m:"色彩繁多、鮮豔絢麗",ss:["天空中＿的煙火，令人目不暇給。","花園裡＿，美不勝收。","節日的街道掛滿＿的旗幟。","蝴蝶蘭＿，吸引大家拍照。","海底世界＿，魚兒游來游去。"]},
     {w:"盡情",zy:"ㄐㄧㄣˋ ㄑㄧㄥˊ",m:"盡量表現，不受拘束",ss:["在草原上，你可以＿地奔跑。","生日會上大家＿地唱歌跳舞。","下課了，同學們在操場＿玩耍。","旅遊時要＿享受當地美食。","他＿享受這難得的假期。"]},
 
-    {w:"勢力",zy:"ㄕˋ ㄌㄧˋ",m:"力量與影響力",ss:["這家公司的＿遍布全台。","風的＿把樹吹彎了腰。","他要擺脫惡＿的影響。","獅子的＿範圍涵蓋整片草原。","团结力量大，我們的＿更強。"]},
+    {w:"勢力",zy:"ㄕˋ ㄌㄧˋ",m:"力量與影響力",ss:["這家公司的＿遍佈全台。","風的＿把樹吹彎了腰。","他要擺脫惡＿的影響。","獅子的＿範圍涵蓋整片草原。","團結力量大，我們的＿更強。"]},
 
     {w:"視力",zy:"ㄕˋ ㄌㄧˋ",m:"看東西的能力",ss:["長看手機會傷＿。","她的＿很好，坐最後一排也看得到。","定期檢查＿，保護眼睛。","醫生說他的＿退步了。","多看綠色植物對＿有幫助。"]},
 
@@ -4914,19 +4968,19 @@ const LESSONS={
 
   quiz:[
 
-    {ans:"假",zy:"ㄐㄧㄚˇ",exp:"「假」是不真實、借用。同音字：「價」是價錢；「甲」是甲乙；「賈」是姓氏（近音）。",qs:["他說的是＿話，不要相信。","寒＿期間，我們全家去旅行。","這個故事是虛＿的。","這件外套的＿錢不便宜。","比賽結果，他得了＿等獎。"]},
+    {ans:"假",zy:"ㄐㄧㄚˇ",exp:"「假」是不真實、借用。同音字：「價」是價錢；「甲」是甲乙；「賈」是姓氏（近音）。",qs:["他說的是謊話，不要＿裝不知道。","寒＿期間，我們全家去旅行。","這個故事是虛構的，不是＿的。","這件外套的價錢不便宜，別買＿貨。","這張獎狀是＿的，不是真的。"]},
 
     {ans:"光",zy:"ㄍㄨㄤ",exp:"「光」是光線、明亮。同音字：「廣」是廣大（近音）；「逛」是逛街（近音）。",qs:["陽＿灑滿大地。","月＿皎潔，照著海面。","他在燈＿下看書。","傍晚的＿線很柔和。"]},
 
-    {ans:"明",zy:"ㄇㄧㄥˊ",exp:"「明」是光亮、清楚。同音字：「名」是名字；「鳴」是鳥鳴；「螟」是螟蛾（近音）。",qs:["老師把道理講得很＿白。","他說話簡潔＿瞭。","＿天我們去遠足。","他大＿遠揚，人人都認識他。","小鳥在枝頭啼＿。"]},
+    {ans:"明",zy:"ㄇㄧㄥˊ",exp:"「明」是光亮、清楚。同音字：「名」是名字；「鳴」是鳥鳴；「螟」是螟蛾（近音）。",qs:["老師把道理講得很＿白。","他說話簡潔＿瞭。","＿天我們去遠足。","他做事很＿白，從不拐彎抹角。","小鳥在枝頭啼＿。"]},
 
-    {ans:"堅",zy:"ㄐㄧㄢ",exp:"「堅」是牢固、意志不動搖。同音字：「間」是空間；「肩」是肩膀；「煎」是煎蛋。",qs:["他的意志很＿定。","這塊石頭非常＿硬。","他＿持每天運動。","他們的友誼非常＿固。","他聳聳＿膀，繼續往前走。"]},
+    {ans:"堅",zy:"ㄐㄧㄢ",exp:"「堅」是牢固、意志不動搖。同音字：「間」是空間；「肩」是肩膀；「煎」是煎蛋。",qs:["他的意志很＿定。","這塊石頭非常＿硬。","他＿持每天運動。","他們的友誼非常＿固。","他聳聳肩，意志依然＿定。"]},
 
-    {ans:"持",zy:"ㄔˊ",exp:"「持」是拿著、保持。同音字：「池」是池塘；「遲」是遲到；「匙」是鑰匙（近音）。",qs:["他手裡＿著一把傘。","他＿之以恆，天天跑步。","請保＿教室整潔。","他堅＿到底，不肯放棄。","小魚在＿塘裡游來游去。"]},
+    {ans:"持",zy:"ㄔˊ",exp:"「持」是拿著、保持。同音字：「池」是池塘；「遲」是遲到；「匙」是鑰匙（近音）。",qs:["他＿續撐著一把傘，站在雨中。","他＿之以恆，天天跑步。","請保＿教室整潔。","他堅＿到底，不肯放棄。","他堅＿每天跑步，風雨無阻。"]},
 
     {ans:"寧",zy:"ㄋㄧㄥˊ",exp:"「寧」是安寧、寧靜。同音字：「凝」是凝固；「擰」是擰乾（近音）；「檸」是檸檬（近音）。",qs:["夜晚的鄉下非常＿靜。","水蒸氣遇冷會＿結成水滴。","把毛巾＿乾再掛好。","夏天喝一杯＿檬水真舒服。","社區安＿，大家住得安心。"]},
 
-    {ans:"注",zy:"ㄓㄨˋ",exp:"「注」是注意、注入。同音字：「住」是居住；「助」是幫助；「駐」是駐守（近音）。",qs:["上課要專心＿意聽講。","同學之間要互相＿力。","軍隊＿守在邊疆。","他把飲料＿入杯子。"]},
+    {ans:"注",zy:"ㄓㄨˋ",exp:"「注」是注意、注入。同音字：「住」是居住；「助」是幫助；「駐」是駐守（近音）。",qs:["上課要專心＿意聽講。","請專心＿意聽老師講解。","軍隊＿守在邊疆。","他把飲料＿入杯子。"]},
 
     {ans:"憑",zy:"ㄆㄧㄥˊ",exp:"「憑」是單憑、憑證。同音字：「平」是平安；「評」是評分；「瓶」是瓶子（近音）。",qs:["＿證件入場。","＿著努力，他終於成功了。","老師給我的作文寫了＿語。","單＿一股熱情是不夠的。"]},
 
@@ -4957,10 +5011,10 @@ const LESSONS={
     {ch:"朗",zy:"ㄌㄤˇ",def:"明亮；聲音清楚",ss:["今天天氣晴＿，適合出遊。","他＿讀課文，聲音清楚。","爺爺笑聲爽＿，很有精神。","月色明＿，星星一閃一閃。","＿誦比賽上，他表現出色。"]},
     {ch:"穆",zy:"ㄇㄨˋ",def:"莊嚴、和順",ss:["會場氣氛莊嚴肅＿。","他神情靜＿，認真聽講。","清真寺裡十分肅＿。","典禮肅＿，大家肅立致敬。","他個性溫＿，人人喜歡親近。"]},
     {ch:"瑪",zy:"ㄇㄚˇ",def:"瑪瑙：色彩鮮豔的礦物",ss:["這條項鍊鑲著紅色的＿瑙。","＿瑙是一種色彩鮮豔的礦物。","奶奶珍藏著一串＿瑙手珠。","展示櫃裡擺著美麗的＿瑙石。","那顆＿瑙色澤溫潤，十分珍貴。"]},
-    {ch:"母",zy:"ㄇㄨˇ",def:"媽媽、娘",ss:["＿親每天辛苦照顧我們。","小鳥依偎在＿親懷裡。","＿子倆長得真像。","感恩＿親節，我做了一張卡片。","這隻貓＿正帶著小貓散步。"]},
-    {ch:"酷",zy:"ㄎㄨˋ",def:"殘暴；非常",ss:["無情的戰爭十分殘＿。","夏天＿熱，大家躲在樹蔭下。","他嚴＿地要求自己，天天練習。","弟弟很＿愛恐龍，收集許多模型。","他打扮得很＿，同學都羨慕。"]},
+    {ch:"母",zy:"ㄇㄨˇ",def:"媽媽、娘",ss:["＿親每天辛苦照顧我們。","小鳥依偎在＿親懷裡。","＿子倆長得真像。","感恩＿親節，我做了一張卡片。","這隻＿貓正帶著小貓散步。"]},
+    {ch:"酷",zy:"ㄎㄨˋ",def:"殘暴；非常",ss:["無情的戰爭十分殘＿。","夏天＿熱，大家躲在樹蔭下。","他戴上墨鏡，看起來很＿。","弟弟很＿愛恐龍，收集許多模型。","他打扮得很＿，同學都羨慕。"]},
     {ch:"氧",zy:"ㄧㄤˇ",def:"氧氣：維持呼吸的氣體",ss:["人類呼吸需要＿氣。","高山空氣稀薄，＿氣不足。","魚兒靠水中的＿氣存活。","植物行光合作用會釋放＿氣。","醫院裡備有＿氣筒供病人使用。"]},
-    {ch:"訓",zy:"ㄒㄩㄣˋ",def:"教導、教誨",ss:["老師的教＿我牢記在心。","弟弟調皮，被爸爸斥＿一頓。","這隻導盲犬經過嚴格＿練。","爸爸告誡我們要遵守家＿。","球隊開學後開始集體＿練。"]},
+    {ch:"訓",zy:"ㄒㄩㄣˋ",def:"教導、教誨",ss:["老師的教＿我牢記在心。","弟弟調皮，被爸爸＿斥一頓。","這隻導盲犬經過嚴格＿練。","爸爸告誡我們要遵守家＿。","球隊開學後開始集體＿練。"]},
     {ch:"谷",zy:"ㄍㄨˇ",def:"兩山之間的低地",ss:["山＿裡傳來陣陣回音。","我們沿著河＿散步。","成績跌到＿底，他並不放棄。","飛機穿越萬丈深＿。","這片山＿的風景好美。"]},
     {ch:"響",zy:"ㄒㄧㄤˇ",def:"聲音",ss:["教室裡掌聲雷＿。","這個消息引起很大的回＿。","音＿一開，歌聲傳遍全場。","打雷的聲＿好大。","小鼓敲出清脆的聲＿。"]},
 
@@ -4995,9 +5049,9 @@ const LESSONS={
 
     {ans:"峰",zy:"ㄈㄥ",exp:"「峰」是山的頂端。同音字：「風」是颳風；「蜂」是蜜蜂；「瘋」是瘋狂。",qs:["我們征服了這座山＿。","玉山是臺灣的第一高＿。","春天百花盛開，＿蝶飛舞。","他高興得快要＿了。"]},
 
-    {ans:"障",zy:"ㄓㄤˋ",exp:"「障」是阻礙、遮擋。同音字：「帳」是帳篷；「賬」是帳目；「脹」是膨脹（近音）。",qs:["這裡施工，請注意＿礙物。","露營時，我們搭起＿篷。","媽媽在記＿本上記下開銷。","吃太飽肚子會發＿。"]},
+    {ans:"障",zy:"ㄓㄤˋ",exp:"「障」是阻礙、遮擋。同音字：「帳」是帳篷；「賬」是帳目；「脹」是膨脹（近音）。",qs:["這裡施工，請注意＿礙物。","前面的路有＿礙物，要小心。","路上有＿礙物，要繞道而行。","吃太飽肚子會發＿。"]},
 
-    {ans:"礙",zy:"ㄞˋ",exp:"「礙」是妨害、阻擋。同音字：「愛」是愛心；「隘」是狹隘（近音）；「艾」是艾草（近音）。",qs:["不要妨＿別人學習。","沒有什麼能阻＿他前進。","我們要有＿心，幫助別人。","此地山勢狹＿，僅容一人通行。","端午節門口掛＿草驅邪。"]},
+    {ans:"礙",zy:"ㄞˋ",exp:"「礙」是妨害、阻擋。同音字：「愛」是愛心；「隘」是狹隘（近音）；「艾」是艾草（近音）。",qs:["不要妨＿別人學習。","沒有什麼能阻＿他前進。","不要妨＿別人學習。","此地山勢狹＿，僅容一人通行。","沒有什麼能阻＿他前進。"]},
 
     {ans:"擋",zy:"ㄉㄤˇ",exp:"「擋」是攔阻、遮蔽。同音字：「黨」是政黨；「檔」是檔案；「膽」是膽量（近音）。",qs:["大樹＿住了陽光。","他阻＿對手，不讓對方得分。","這件雨衣能＿風遮雨。"]},
 
@@ -5027,13 +5081,13 @@ const LESSONS={
 
   chars:[
 
-    {ch:"美",zy:"ㄇㄟˇ",def:"美好、漂亮",ss:["花園裡的花真＿麗。","這道菜＿味可口。","她有顆善良的＿心。","他用功讀書，值得誇＿。","＿麗的風景，令人流連忘返。"]},
+    {ch:"美",zy:"ㄇㄟˇ",def:"美好、漂亮",ss:["花園裡的花真＿麗。","這道菜＿味可口。","這幅風景畫真＿，大家都稱讚。","他用功讀書，值得誇＿。","＿麗的風景，令人流連忘返。"]},
 
     {ch:"味",zy:"ㄨㄟˋ",def:"滋味、口感",ss:["這碗湯的＿道真好。","他喜歡酸辣＿的料理。","這種糖果有草莓香＿。","這幅畫很有趣＿。","奶奶的手藝，讓人回＿無窮。"]},
 
     {ch:"的",zy:"˙ㄉㄜ",def:"助詞",ss:["這是他送我＿禮物。","他是我最好＿朋友。","美麗＿花開滿花園。","努力＿人最幸運。","我喜歡吃甜＿點心。"]},
 
-    {ch:"一",zy:"ㄧ",def:"數目字",ss:["桌上放著＿本書。","他做了一件好＿事。","全家＿起去逛街。","考試得了第＿名。","這道題目只有＿個答案。"]},
+    {ch:"一",zy:"ㄧ",def:"數目字",ss:["桌上放著＿本書。","他做了一件好＿的事情。","全家＿起去逛街。","考試得了第＿名。","這道題目只有＿個答案。"]},
 
     {ch:"堂",zy:"ㄊㄤˊ",def:"廳堂；量詞",ss:["這＿課真有趣。","禮＿裡舉行畢業典禮。","這座學＿有一百年歷史。","我們在食＿吃午餐。","上課鐘響，大家走進課＿。"]},
 
@@ -5117,77 +5171,95 @@ const LESSONS={
 
   chars:[
 
-    {ch:"建",zy:"ㄐㄧㄢˋ",def:"興築、設立",ss:["工人們正在＿蓋新房子。","政府＿了一座公園。","我們要＿立良好的習慣。","這座橋＿於日治時期。","他提＿一個好方法。"]},
-
-    {ch:"築",zy:"ㄓㄨˊ",def:"建造、修蓋",ss:["燕子＿巢在屋簷下。","這棟大樓＿法特殊。","工人努力＿路。","螞蟻在地底＿巢。","這片建＿群十分壯觀。"]},
-
-    {ch:"界",zy:"ㄐㄧㄝˋ",def:"地域的交界；範圍",ss:["他在音樂＿很有名。","兩國以河為＿。","這裡是公園的邊＿。","他喜歡研究植物＿。","世界各＿的朋友都來參加。"]},
-
-    {ch:"長",zy:"ㄔㄤˊ",def:"距離大；時間久",ss:["這條路很＿。","他＿得很高。","＿頸鹿的脖子很長。","這根木頭＿三公尺。","他花了很＿時間完成作品。"]},
-
-    {ch:"頸",zy:"ㄐㄧㄥˇ",def:"頭與身體相連的部分",ss:["長＿鹿有長長的脖子。","他洗完澡，用毛巾擦＿子。","這隻天鵝曲＿優雅。","瓶＿窄窄的，水倒不快。","圍巾繞在＿上，好溫暖。"]},
-
-    {ch:"鹿",zy:"ㄌㄨˋ",def:"一種溫馴的動物",ss:["森林裡有梅花＿。","＿頸鹿是動物界的模特兒。","小＿在草地上奔跑。","＿茸是中藥材。","他在動物園餵＿。"]},
-
-    {ch:"起",zy:"ㄑㄧˇ",def:"起立、開始",ss:["他＿個大早去爬山。","大家一起立＿來運動。","請從座＿上站起來。","太陽從東方升＿。","運動會＿初，大家都很有精神。"]},
-
-    {ch:"重",zy:"ㄓㄨㄥˋ",def:"重量大；重視",ss:["這個箱子很＿。","他是一位很受＿視的老師。","舉＿選手力大無窮。","老師＿視品格教育。","這件事非常＿要。"]},
-
-    {ch:"機",zy:"ㄐㄧ",def:"機器、設備",ss:["起重＿在工地上工作。","他坐飛＿去旅行。","媽媽用洗衣＿洗衣服。","這台相＿功能很好。","打字＿已被電腦取代。"]},
-
-    {ch:"伸",zy:"ㄕㄣ",def:"延展、舒張",ss:["他＿出手來握手。","長頸鹿＿長脖子吃葉子。","貓咪＿了個懶腰。","他＿出舌頭做鬼臉。","這條馬路＿延到山邊。"]},
-
-    {ch:"展",zy:"ㄓㄢˇ",def:"張開、舒張",ss:["花＿開了美麗的花瓣。","美術＿吸引很多人參觀。","他發＿了自己的興趣。","飛鳥在空中＿翅飛翔。","這次＿覽十分成功。"]},
-
-    {ch:"脖",zy:"ㄅㄛˊ",def:"頭與身體相連的部分",ss:["長＿鹿有長長的脖子。","他圍了一條圍巾在＿子上。","這隻天鵝曲著＿子。","他扭傷了＿子，要好幾天才能好。","長頸鹿的＿子很長。"]},
-
-    {ch:"蓋",zy:"ㄍㄞˋ",def:"覆蓋、建築",ss:["工人＿起一棟大樓。","下雪了，大地被白雪＿住。","他＿了一間小木屋。","鍋子＿上蓋子，湯快滾了。","用紙把桌子＿起來。"]},
-
-    {ch:"棟",zy:"ㄉㄨㄥˋ",def:"量詞，計算房屋",ss:["這＿大樓有二十層。","社區裡有十＿房子。","一＿棟的建築很特別。","他們買了一＿透天厝。","這＿別墅面海而建。"]},
+    {ch:"臨",zy:"ㄌㄧㄣˊ",def:"來到、面對",ss:["這段影片讓人彷彿身＿其境。","颱風來＿前，家家戶戶忙著準備。","他親＿現場，感受特別深刻。"]},
 
     {ch:"樓",zy:"ㄌㄡˊ",def:"兩層以上的房屋",ss:["這座大＿很高。","他住在三＿。","城＿上有古砲。","登上頂＿，可俯瞰全市。","這家茶＿風景很好。"]},
 
-    {ch:"臨",zy:"ㄌㄧㄣˊ",def:"來到、面對",ss:["他光臨本店，我們十分榮幸。","畢業在即，他依然認真向學。","面對困難，他毫不畏懼。","這家餐廳鄰靠海邊，風景很好。","快樂的時光如身＿其境。"]},
+    {ch:"頸",zy:"ㄐㄧㄥˇ",def:"頭與身體相連的部分",ss:["長＿鹿有長長的脖子。","他洗完澡，用毛巾擦＿子。","這隻天鵝曲＿優雅。","瓶＿窄窄的，水倒不快。","圍巾繞在＿上，好溫暖。"]},
 
-    {ch:"代",zy:"ㄉㄞˋ",def:"替代、朝代",ss:["他＿替生病的同學值日。","這是爺爺那個年代的故事。","老師請我代收作業。","新產品取代了舊型號。","每個時代都有自己的英雄。"]},
+    {ch:"代",zy:"ㄉㄞˋ",def:"替代、朝代",ss:["他＿替生病的同學值日。","老師請他＿為轉交聯絡簿。","這款手機是新一＿的產品。"]},
 
-    {ch:"濟",zy:"ㄐㄧˋ",def:"救助、幫助",ss:["他樂善好施，常常救＿窮人。","大家同心協力，共度難關。","這家店人才濟濟，十分熱鬧。","社會上很多人願意扶弱濟貧。","和衷共濟，才能成功。"]}
+    {ch:"濟",zy:"ㄐㄧˋ",def:"救助、幫助",ss:["他樂善好施，常常救＿窮人。","這個家族的經＿狀況很穩定。","政府推動急難救＿的措施。"]},
+
+    {ch:"阻",zy:"ㄗㄨˇ",def:"擋住、妨礙",ss:["颱風＿礙了交通。","警察把人群＿擋在線外。","山路被落石＿住。","別讓困難＿止你前進。","風雨無＿，我們準時出發。"]},
+
+    {ch:"尼",zy:"ㄋㄧˊ",def:"音譯用字",ss:["這座教堂名叫聖＿古拉堂。","這座＿姑庵歷史悠久。","印＿是東南亞的群島國家。","僧＿在寺廟裡安靜修行。","這件＿龍外套很保暖。"]},
+
+    {ch:"器",zy:"ㄑㄧˋ",def:"用具、工具",ss:["這種儀＿很精密。","消防＿材要定期檢查。","他得到大家的＿重。","教室裡的樂＿要愛護。","這件樂＿是他最愛。"]},
+
+    {ch:"震",zy:"ㄓㄣˋ",def:"搖動、驚恐",ss:["昨天半夜發生地＿。","他的話＿驚了所有人。","大樓的防＿設計很先進。","這個消息＿動了全國。"]},
+
+    {ch:"京",zy:"ㄐㄧㄥ",def:"首都；大城市",ss:["北＿是中國的首都。","＿劇是傳統戲曲。"]},
+
+    {ch:"晴",zy:"ㄑㄧㄥˊ",def:"天空無雲、陽光出現",ss:["今天是＿朗的好天氣。","雨後天＿。","＿空萬里，適合出遊。","他的笑容像＿天一樣燦爛。","放＿的日子裡，教室特別亮。"]},
+
+    {ch:"塔",zy:"ㄊㄚˇ",def:"高聳的建築物",ss:["東京晴空＿是世界最高的塔之一。","我們登上比薩斜＿。","這座燈＿指引船隻。","101 大樓像一座高高的＿。"]},
+
+    {ch:"訊",zy:"ㄒㄩㄣˋ",def:"消息、信息",ss:["手機傳來一則簡＿。","請留意火車的資＿。","通＿技術日新月異。","他傳了簡＿給我。","新聞快＿報導了火災消息。"]},
+
+    {ch:"吉",zy:"ㄐㄧˊ",def:"好、順利",ss:["＿隆坡是馬來西亞的首都。","新年大家都說大＿大利。","這個好兆頭很＿利。","他抽到＿籤。"]},
+
+    {ch:"橋",zy:"ㄑㄧㄠˊ",def:"架在河上連通兩岸的建築",ss:["這座＿連通河的兩岸。","我們走過天＿。","這座老＿有石獅子守護。","這條連通＿非常長。","海上的跨港大＿很壯觀。"]}
 
   ],
 
   vocab:[
 
-    {w:"建築",zy:"ㄐㄧㄢˋ ㄓㄨˊ",m:"建造房屋",ss:["這棟大樓的＿風格很特別。","爸爸是＿師。","古老＿充滿歷史韻味。","他研究＿藝術。","這片＿群十分壯觀。"]},
+    {w:"大樓",zy:"ㄉㄚˋ ㄌㄡˊ",m:"高大的樓房",ss:["這棟＿有三十層。","都市裡到處可見＿。","他住在那棟＿裡。","台北101是著名的＿。","從＿上眺望整個城市。"]},
 
     {w:"長頸鹿",zy:"ㄔㄤˊ ㄐㄧㄥˇ ㄌㄨˋ",m:"脖子很長的動物",ss:["＿是動物界的模特兒。","＿伸長脖子吃葉子。","動物園裡的＿好受歡迎。","＿的脖子很長。","這幅畫的主題是＿。"]},
 
-    {w:"起重機",zy:"ㄑㄧˇ ㄓㄨㄥˋ ㄐㄧ",m:"吊起重物的機器",ss:["＿在工地上吊起鋼筋。","＿像建築界的長頸鹿。","他操作＿，動作熟練。","這台＿可以吊起很重的貨櫃。","工地裡，＿忙碌地工作。"]},
+    {w:"代表",zy:"ㄉㄞˋ ㄅㄧㄠˇ",m:"代替個人或團體表達意見",ss:["他被選為全班＿。","這份禮物＿我的心意。","校隊＿學校出賽。","＿們聚在一起開會。","紅色常＿喜氣。"]},
 
-    {w:"伸展",zy:"ㄕㄣ ㄓㄢˇ",m:"延長擴張",ss:["長頸鹿＿脖子吃葉子。","運動前要先＿筋骨。","這條馬路＿到山邊。","他＿雙臂，深呼吸。","綠地向四周＿。"]},
+    {w:"經濟",zy:"ㄐㄧㄥ ㄐㄧˋ",m:"錢財物力的生產與運用",ss:["這種做法省時又＿。","國家＿持續成長。","這是一種省時又＿的旅行方式。","＿發展帶來繁榮。","這家店的價格很＿實惠。"]},
 
-    {w:"高樓大廈",zy:"ㄍㄠ ㄌㄡˊ ㄉㄞˋ ㄕㄚˋ",m:"高大的樓房",ss:["都市裡到處是＿。","從山頂望去，＿林立。","這棟＿是本市的地標。","＿改變了城市的天際線。","他望著＿，讚嘆不已。"]},
+    {w:"阻尼器",zy:"ㄗㄨˇ ㄋㄧˊ ㄑㄧˋ",m:"減緩震動的裝置",ss:["台北101有巨大的風＿。","＿能讓高樓穩固。","地震時，＿保護了大樓。","＿像一顆大鋼球。","高樓都會安裝＿。"]},
 
-    {w:"棟樑",zy:"ㄉㄨㄥˋ ㄌㄧㄤˊ",m:"房屋的大梁，比喻擔負重任的人",ss:["他立志成為國家的＿。","同學是未來的＿。","老師期許大家成為社會＿。","他是球隊的＿。","這些年輕人都是國家＿。"]}
+    {w:"地震",zy:"ㄉㄧˋ ㄓㄣˋ",m:"地殼震動",ss:["＿來時要保護頭部。","＿測報很準確。","這棟大樓耐得住＿。","＿過後，大家平安無事。","演練＿避難動作。"]},
+
+    {w:"東京晴空塔",zy:"ㄉㄨㄥ ㄐㄧㄥ ㄑㄧㄥˊ ㄎㄨㄥ ㄊㄚˇ",m:"日本東京的高塔",ss:["＿是東京的地標。","從＿上看風景。","遊客排隊參觀＿。","他參觀了＿。","＿比台北101高。"]},
+
+    {w:"通訊",zy:"ㄊㄨㄥ ㄒㄩㄣˋ",m:"傳遞訊息",ss:["現代的＿技術十分發達。","軍隊的＿系統很重要。","他用手機＿軟體聯絡朋友。","＿衛星在太空運轉。","災害時＿可能中斷。"]},
+
+    {w:"吉隆坡",zy:"ㄐㄧˊ ㄌㄨㄥˊ ㄆㄛ",m:"馬來西亞首都",ss:["＿有著名的雙子星塔。","＿的天氣很熱。","他到＿旅遊。","＿是馬來西亞的首都。","雙峰塔是＿的地標。"]},
+
+    {w:"連通橋",zy:"ㄌㄧㄢˊ ㄊㄨㄥ ㄑㄧㄠˊ",m:"連接兩處的天橋",ss:["兩棟大樓之間有＿。","走＿就不用過馬路。","這座＿很長。","＿上有遮雨棚。","機場的＿通往登機門。"]},
+
+    {w:"剪影",zy:"ㄐㄧㄢˇ ㄧㄥˇ",m:"物體外形的黑色影像",ss:["夕陽下，大樓的＿很美。","他畫了一張＿。","＿藝術很有味道。","製作＿需要細心與耐心。","遠山的＿像一幅畫。"]}
 
   ],
 
   quiz:[
 
-    {ans:"建",zy:"ㄐㄧㄢˋ",exp:"「建」是興築、設立。同音字：「健」是健康；「鍵」是琴鍵；「見」是看見（近音）。",qs:["工人們＿了一座新橋。","我們要＿立良好的習慣。","這座橋＿於日治時期。","運動能保持身體＿康。","請按下這個琴＿。"]},
+    {ans:"臨",zy:"ㄌㄧㄣˊ",exp:"「臨」是來到、面對。同音字：「鄰」是鄰居；「林」是森林；「淋」是淋雨；「琳」是琳瑯。",qs:["歡迎光＿本店。","我的＿居很友善。","山上的＿木很茂密。","他忘了帶傘，被雨＿濕了。","珠寶＿瑯滿目，看得眼花。","大雨來＿，大家趕緊躲雨。"]},
 
-    {ans:"築",zy:"ㄓㄨˊ",exp:"「築」是建造、修蓋。同音字：「住」是居住；「祝」是祝福；「駐」是駐守（近音）。",qs:["燕子＿巢在屋簷下。","工人們在河邊＿起一道堤防。","工人努力＿路。","他們＿在山上。"]},
+    {ans:"樓",zy:"ㄌㄡˊ",exp:"「樓」是兩層以上的房屋。同音字：「摟」是摟抱；「漏」是漏水。",qs:["這棟大＿有三十層。","他住在三＿。","媽媽把孩子＿在懷裡。","屋頂＿水了，快找人修。","他登上頂＿看風景。","茶＿裡傳出陣陣笑聲。"]},
 
-    {ans:"界",zy:"ㄐㄧㄝˋ",exp:"「界」是地域交界、範圍。同音字：「借」是借用；「姐」是姐姐；「戒」是戒心（近音）。",qs:["他在音樂＿很有名。","兩國以河為＿。","這裡是公園的邊＿。","這本書是向圖書館＿的。","表＿帶我去公園玩。"]},
+    {ans:"頸",zy:"ㄐㄧㄥˇ",exp:"「頸」是頭與身體相連的部分。同音字：「井」是水井；「景」是風景；「警」是警察；「竟」是竟然；「境」是環境。",qs:["長＿鹿的脖子好長。","這口＿水又清又涼。","夜晚的＿色好美麗。","看到火災要趕快報＿。","他＿然順利完成了任務。","這裡的環＿很乾淨。"]},
 
-    {ans:"頸",zy:"ㄐㄧㄥˇ",exp:"「頸」是頭與身體相連的部分。同音字：「井」是水井；「景」是風景；「警」是警察。",qs:["長＿鹿有長長的脖子。","他洗完澡，用毛巾擦＿子。","這隻天鵝曲＿優雅。","村裡有一口古老的水＿。","阿里山的日出聞名，風＿優美。"]},
+    {ans:"代",zy:"ㄉㄞˋ",exp:"「代」是替代、朝代。同音字：「袋」是袋子；「帶」是攜帶；「戴」是穿戴；「待」是等待；「貸」是貸款。",qs:["他被選為全班的＿表。","上學要背書＿。","請把你的課本＿過來。","他＿上帽子出門。","請稍＿一下，馬上就好。","他向銀行＿款買房子。"]},
 
-    {ans:"鹿",zy:"ㄌㄨˋ",exp:"「鹿」是一種溫馴的動物。同音字：「路」是道路；「錄」是記錄；「陸」是陸地。",qs:["森林裡有梅花＿。","這條＿通往海邊。","老師把成績記＿在表格裡。","飛機降落在＿地上。"]},
+    {ans:"濟",zy:"ㄐㄧˋ",exp:"「濟」是救助、幫助。同音字：「擠」是擁擠；「齊」是一致；「計」是計算；「記」是記錄；「季」是季節。",qs:["他樂善好施，常常救＿窮人。","車廂裡很＿，動彈不得。","大家所見相＿，意見一致。","請你＿算一下總共多少錢。","老師把重點＿在黑板上。","秋天是豐收的＿節。"]},
 
-    {ans:"機",zy:"ㄐㄧ",exp:"「機」是機器、設備。同音字：「雞」是母雞；「積」是累積；「基」是基礎（近音）。",qs:["起重＿在工地上工作。","他坐飛＿去旅行。","媽媽用洗衣＿洗衣服。","農場裡養了許多母＿。","努力讀書，才能＿累知識。"]},
+    {ans:"阻",zy:"ㄗㄨˇ",exp:"「阻」是擋住、妨礙。同音字：「組」是組織；「祖」是祖先；「租」是租金；「咀」是咀嚼。",qs:["颱風＿礙了交通。","大家＿成一個團隊。","爺＿最疼我了。","他＿了一間套房。","他慢慢＿嚼食物。","風雨無＿，我們準時出發。"]},
 
-    {ans:"伸",zy:"ㄕㄣ",exp:"「伸」是延展、舒張。同音字：「身」是身體；「深」是深淺；「森」是森林。",qs:["他＿出手來握手。","長頸鹿＿長脖子吃葉子。","他＿體健康，充滿活力。","這口井非常＿。","走進＿林，涼風徐徐。"]},
+    {ans:"尼",zy:"ㄋㄧˊ",exp:"「尼」是音譯用字。同音字：「泥」是泥土；「霓」是霓虹；「妮」是妮子。",qs:["印＿是東南亞的群島國家。","小鳥啣來＿土築巢。","下雨了，地上滿是＿濘。","夜市招牌的＿虹燈很亮。","她的小名叫＿妮。","這座教堂名叫聖＿古拉堂。"]},
 
-    {ans:"展",zy:"ㄓㄢˇ",exp:"「展」是張開、舒張。同音字：「斬」是斬斷（近音）；「盞」是燈盞（近音）。",qs:["花＿開了美麗的花瓣。","美術＿吸引很多人參觀。","飛鳥在空中＿翅飛翔。","美術館裡＿出了新的畫作。"]}
+    {ans:"器",zy:"ㄑㄧˋ",exp:"「器」是用具、工具。同音字：「氣」是空氣；「汽」是汽車；「棄」是放棄；「泣」是哭泣。",qs:["這種儀＿很精密。","空氣中的＿溫很高。","爸爸開＿車上班。","他決定放＿這個機會。","教室裡的樂＿要愛護。","他忍不住＿不成聲。"]},
+
+    {ans:"震",zy:"ㄓㄣˋ",exp:"「震」是搖動、驚恐。同音字：「陣」是陣雨；「振」是振作；「鎮」是鄉鎮；「圳」是水圳。",qs:["昨天半夜發生地＿。","這個消息＿驚了所有人。","午後下了一場＿雨。","失敗後要＿作起來。","這個小＿很熱鬧。","這條水＿灌溉農田。"]},
+
+    {ans:"京",zy:"ㄐㄧㄥ",exp:"「京」是首都、大城市。同音字：「經」是經過；「晶」是水晶；「精」是精神；「驚」是驚喜。",qs:["東＿晴空塔很高。","＿劇是中國的傳統戲曲。","他每天走路＿過公園。","這顆水＿很透亮。","他做事很＿細。","這個＿喜來得太突然。"]},
+
+    {ans:"晴",zy:"ㄑㄧㄥˊ",exp:"「晴」是天空無雲。同音字：「情」是感情；「請」是請求；「清」是清水；「擎」是引擎。",qs:["今天是＿朗的好天氣。","雨後天＿，彩虹出現。","他們的友＿很深厚。","＿問你叫什麼名字？","溪水很＿澈，看得見魚。","這台引＿啟動了。"]},
+
+    {ans:"塔",zy:"ㄊㄚˇ",exp:"「塔」是高聳的建築物。同音字：「搭」是搭乘；「踏」是踏步；「榻」是床榻。",qs:["東京晴空＿很高。","他＿乘火車回鄉。","他＿上階梯走進屋內。","床＿柔軟又舒服。","我們登上比薩斜＿。","兩人的默契十分＿檔。"]},
+
+    {ans:"訊",zy:"ㄒㄩㄣˋ",exp:"「訊」是消息、信息。同音字：「迅」是迅速；「訓」是訓練；「遜」是謙遜；「汛」是汛期。",qs:["手機傳來一則簡＿。","這則新聞傳播很＿速。","教練＿練我們基本動作。","他為人謙＿，很有禮貌。","通＿技術日新月異。","颱風季要注意＿期安全。"]},
+
+    {ans:"吉",zy:"ㄐㄧˊ",exp:"「吉」是好、順利。同音字：「急」是著急；「級」是年級；「即」是立即；「極」是極好。",qs:["＿隆坡是馬來西亞的首都。","新年大家都說大＿大利。","他＿著要去車站接人。","他讀五＿，功課很好。","請立＿打掃教室。","這是＿為重要的任務。"]},
+
+    {ans:"橋",zy:"ㄑㄧㄠˊ",exp:"「橋」是架在河上連通兩岸的建築。同音字：「僑」是華僑；「瞧」是瞧見；「蕎」是蕎麥；「翹」是翹起。",qs:["這座＿連通河的兩岸。","我們走過天＿到對街。","他是旅居海外的華＿。","你＿，那是什麼？","＿麥是健康的穀物。","他＿起大拇指稱讚。"]}
 
   ]
 
@@ -5225,9 +5297,9 @@ const LESSONS={
 
     {ch:"作",zy:"ㄗㄨㄛˋ",def:"從事、製作",ss:["歡迎你來＿客。","他認真＿文。","這首歌是他＿的曲。","大家分工合＿。","這首曲子是他＿的。"]},
 
-    {ch:"客",zy:"ㄎㄜˋ",def:"賓客、顧客",ss:["家裡＿人來訪。","這家餐廳＿人很多。","到別人家＿客要有禮貌。","店員親切地招呼顧＿。","他搭＿運去臺北。"]},
+    {ch:"客",zy:"ㄎㄜˋ",def:"賓客、顧客",ss:["家裡＿人來訪。","這家餐廳＿人很多。","到別人家做＿要有禮貌。","店員親切地招呼顧＿。","他搭＿運去臺北。"]},
 
-    {ch:"定",zy:"ㄉㄧㄥˋ",def:"確定、固定",ss:["他＿下一個目標。","這家餐廳要預＿座位。","她的心意已＿，不再改變。","大家約＿星期天見面。","媽媽＿定了一個讀書計畫。"]},
+    {ch:"定",zy:"ㄉㄧㄥˋ",def:"確定、固定",ss:["他＿下一個目標。","這家餐廳要預＿座位。","她的心意已＿，不再改變。","大家約＿星期天見面。","媽媽為我＿下讀書計畫。"]},
 
     {ch:"會",zy:"ㄏㄨㄟˋ",def:"聚會；能夠",ss:["週末我們開同學＿。","他＿說英語。","機＿來了，要好好把握。","這＿兒天氣真好。","他參加了讀書＿。"]},
 
@@ -5291,41 +5363,35 @@ const LESSONS={
 
   chars:[
 
-    {ch:"奇",zy:"ㄑㄧˊ",def:"特別、少見",ss:["魔術師的表演很＿妙。","這個＿幻故事真精彩。","他一鳴驚人，令人稱＿。","沙漠裡出現＿蹟般的綠洲。","這個箱子的形狀很＿怪。"]},
-
     {ch:"幻",zy:"ㄏㄨㄢˋ",def:"虛幻、變化",ss:["魔術師變出＿化的影像。","這部＿燈片真精彩。","他的夢想如＿影般虛無。","雲霧變＿莫測。","故事充滿奇＿色彩。"]},
 
     {ch:"旋",zy:"ㄒㄩㄢˊ",def:"轉動、迴繞",ss:["地球自＿一圈就是一天。","風車迎著風一直＿轉。","他的飛機表演＿轉特技。","媽媽＿轉門把，打開房門。","＿律優美，令人陶醉。"]},
 
-    {ch:"律",zy:"ㄌㄩˋ",def:"規則、法則",ss:["他遵守紀＿，按時上學。","音樂的節＿輕快。","自＿讓他每天進步。","這條法＿人人要遵守。","大自然的規＿很奇妙。"]},
+    {ch:"扁",zy:"ㄅㄧㄢˇ",def:"形狀寬平",ss:["這個＿扁的盒子裝著餅乾。"]},
 
-    {ch:"音",zy:"ㄧㄣ",def:"聲音",ss:["教室裡播放優美的＿樂。","他的＿調很好聽。","這首樂曲的＿色很美。","這個消息是可靠的＿息。","樂＿響起，表演開始。"]},
+    {ch:"瞬",zy:"ㄕㄨㄣˋ",def:"一眨眼、極短時間",ss:["流星＿間劃過夜空。"]},
 
-    {ch:"樂",zy:"ㄩㄝˋ",def:"音樂；快樂",ss:["他學習＿器，演奏好聽的曲子。","音＿會上掌聲不斷。","他過得很快＿。","這首曲子是古典音＿。","他學習各種＿器，演奏好聽的曲子。"]},
+    {ch:"驗",zy:"ㄧㄢˋ",def:"檢驗、察看",ss:["科學家做實＿找答案。"]},
 
-    {ch:"世",zy:"ㄕˋ",def:"世界、人間",ss:["我們要愛護這個＿界。","他來自書香＿家。","他一心想探索＿界。","這是＿上最珍貴的禮物。","爺爺講古，述說＿事。"]},
+    {ch:"牙",zy:"ㄧㄚˊ",def:"牙齒",ss:["妹妹開始長＿了。","天天刷牙，不會蛀＿。","他咧開嘴，露出雪白的＿齒。","貓用＿齒咬東西。","大象的＿齒是白色的寶物。"]},
 
-    {ch:"界",zy:"ㄐㄧㄝˋ",def:"地域的交界；範圍",ss:["他在音樂＿很有名。","兩國以河為＿。","這裡是公園的邊＿。","他喜歡研究植物＿。","世界各＿的朋友都來參加。"]},
+    {ch:"芝",zy:"ㄓ",def:"靈芝、芝麻",ss:["媽媽在餅上撒了＿麻。","＿麻糊很香。","靈＿是珍貴的藥材。","燒餅上佈滿＿麻。","＿麻開花節節高。"]},
 
-    {ch:"跳",zy:"ㄊㄧㄠˋ",def:"兩腳離地彈起",ss:["他開心地＿了起來。","妹妹學會＿繩了。","他的心＿得好快。","袋鼠＿得很遠。","這支舞曲節奏輕快，大家＿個不停。"]},
+    {ch:"盜",zy:"ㄉㄠˋ",def:"偷竊、搶奪",ss:["警察捉住了大＿。","他不偷不＿，靠努力賺錢。","掩耳＿鈴是自欺欺人。","古代的大＿武功高強。","做個守法的人，不行竊＿。"]},
 
-    {ch:"躍",zy:"ㄩㄝˋ",def:"跳動、跳躍",ss:["小魚＿出水面。","球員奮力＿起搶球。","他雀＿不已，手舞足蹈。","他高興得雀＿不已。","他的成績大有＿進。"]},
+    {ch:"邁",zy:"ㄇㄞˋ",def:"跨步前進",ss:["他＿開大步向前走。","年逾古＿的他依然健步如飛。","我們向新的一年＿進。","他精神抖擻地＿步前行。","豪＿的個性讓他廣受歡迎。"]},
 
-    {ch:"譜",zy:"ㄆㄨˇ",def:"記錄音樂的符號；編排",ss:["他看著樂＿演奏。","這首曲子的＿很優美。","他為這首歌＿曲。","歷史＿出動人的篇章。","這份樂＿是手抄的。"]},
+    {ch:"困",zy:"ㄎㄨㄣˋ",def:"艱難、疲倦",ss:["他被＿在電梯裡一小時。","這道數學題好難，我被＿住了。","別被難題＿住。","他睡眼惺忪，看起來很＿倦。","伸出手，幫助身陷＿境的同學。"]},
 
-    {ch:"首",zy:"ㄕㄡˇ",def:"頭；量詞",ss:["他唱了一＿歌。","這＿詩很有名。","他＿先舉手發言。","他們以一首歌曲＿唱。","這座城市的＿都很有特色。"]},
+    {ch:"龐",zy:"ㄆㄤˊ",def:"巨大",ss:["他有一張圓圓的臉＿。","鯨魚的身軀＿大。","這件工程十分＿大。","河馬的身軀＿大。","他臉＿清秀，個性溫和。"]},
 
-    {ch:"帶",zy:"ㄉㄞˋ",def:"攜帶、引導",ss:["他＿著雨傘出門。","老師＿我們去參觀。","這條皮＿很耐用。","媽媽＿我們去公園。","熱氣＿著香味飄散。"]},
+    {ch:"搓",zy:"ㄘㄨㄛ",def:"兩手互相摩擦",ss:["他＿了一個湯圓。","媽媽＿洗衣服領口。","＿湯圓要有耐心。","他把紙＿成一團。"]},
 
-    {ch:"走",zy:"ㄗㄡˇ",def:"步行、離開",ss:["他＿路上學。","我們＿進森林探險。","火車開＿了。","這條路＿起來很舒服。","他匆匆＿過街角。"]},
+    {ch:"榮",zy:"ㄖㄨㄥˊ",def:"茂盛、光榮",ss:["春天草木欣欣向＿。","他獲得表揚，全家都感到＿耀。","這條街商店繁＿。","＿獲冠軍，他非常開心。","大樹枝葉＿茂，綠意盎然。"]},
 
-    {ch:"進",zy:"ㄐㄧㄣˋ",def:"向前、入內",ss:["他努力＿步，成績變好。","請＿入教室。","火車緩緩前＿。","他推＿計畫，造福大家。","大家同心協力，齊頭並＿。"]},
+    {ch:"富",zy:"ㄈㄨˋ",def:"財產多、豐富",ss:["他飽讀詩書，學＿五車。","這座圖書館藏書豐＿。","他過著榮華＿貴的生活。","豐＿的資源讓小鎮繁榮。"]},
 
-    {ch:"扁",zy:"ㄅㄧㄢˇ",def:"形狀寬平",ss:["這個＿扁的盒子裝著餅乾。","鴨嘴獸有扁扁的嘴巴。","他提著一個扁圓的籃子。","這顆石頭扁扁的，適合打水漂。","月亮被雲遮住，變成扁扁的形狀。"]},
-
-    {ch:"瞬",zy:"ㄕㄨㄣˋ",def:"一眨眼、極短時間",ss:["流星＿間劃過夜空。","魔術師瞬間把鴿子變不見。","轉瞬之間，天色暗了下來。","他瞬間明白了自己的錯誤。","花開的瞬間，被相機拍了下來。"]},
-
-    {ch:"驗",zy:"ㄧㄢˋ",def:"檢驗、察看",ss:["老師出題驗收大家的學習成果。","科學家做實＿找答案。","入境要查驗護照。","他親自體驗農夫的辛苦。","產品出廠前都要經過檢驗。"]}
+    {ch:"遍",zy:"ㄅㄧㄢˋ",def:"全面、到處",ss:["好友的祝福＿布全國。","春天的花＿滿山野。","他把全鎮走了一＿。","我們走＿了大街小巷。"]}
 
   ],
 
@@ -5335,35 +5401,67 @@ const LESSONS={
 
     {w:"旋律",zy:"ㄒㄩㄢˊ ㄌㄩˋ",m:"音樂的曲調",ss:["這首歌的＿優美。","他哼著熟悉的＿。","優美的＿令人陶醉。","作曲家譜出動人的＿。","這段＿輕快活潑。"]},
 
-    {w:"音樂",zy:"ㄧㄣ ㄩㄝˋ",m:"動聽的聲音藝術",ss:["他喜歡聽＿。","＿會的表演很精采。","他學習＿器，進步很快。","輕柔的＿幫助入睡。","這首＿鼓舞人心。"]},
+    {w:"扁平",zy:"ㄅㄧㄢˇ ㄆㄧㄥˊ",m:"形狀平而薄",ss:["這種魚的身體＿。","餅乾是＿狀的。","比目魚有＿的身體。","他把紙盒壓成＿的形狀。","＿的箱子好收納。"]},
 
-    {w:"世界",zy:"ㄕˋ ㄐㄧㄝˋ",m:"人間、地球",ss:["環遊＿是他的夢想。","音樂的＿廣闊無邊。","這裡風景優美，彷彿世外桃＿。","他關心＿上的弱勢。","這項發明轟動全＿。"]},
+    {w:"一瞬間",zy:"ㄧ ㄕㄨㄣˋ ㄐㄧㄢ",m:"極短的時間",ss:["＿，煙火照亮了夜空。","＿，天空暗了下來。","魔術在＿完成。","他＿就答對了。","＿，掌聲四起。"]},
 
-    {w:"跳躍",zy:"ㄊㄧㄠˋ ㄩㄝˋ",m:"跳起、跳動",ss:["音符在紙上＿。","小魚＿出水面。","他的心輕快地＿。","袋鼠＿前進。","他高興地＿起來。"]},
+    {w:"體驗",zy:"ㄊㄧˇ ㄧㄢˋ",m:"親身經歷",ss:["這次露營是難得的＿。","親自＿才知道辛苦。","農村＿營很有趣。","他把＿寫成日記。","盲人＿活動讓我學到很多。"]},
 
-    {w:"樂譜",zy:"ㄩㄝˋ ㄆㄨˇ",m:"記錄音樂的符號",ss:["他專注地看著＿。","這份＿是老師親手寫的。","他依照＿練習。","＿上的音符跳躍著。","他把＿放回琴架上。"]},
+    {w:"牙齒",zy:"ㄧㄚˊ ㄔˇ",m:"口腔中咀嚼的器官",ss:["天天刷牙保護＿。","他的＿潔白整齊。","＿痛要去看牙醫。","寶寶開始長新＿。","咬硬物會傷害＿。"]},
 
-    {w:"進步",zy:"ㄐㄧㄣˋ ㄅㄨˋ",m:"向前、更上一層",ss:["他努力讀書，成績大有＿。","只要練習，就會＿。","他的琴藝＿許多。","這次考試，他＿了很多。","科技不斷＿。"]}
+    {w:"芝麻",zy:"ㄓ ㄇㄚˊ",m:"細小的種子",ss:["燒餅上撒滿＿。","＿小事別計較。","＿糊香甜好喝。","他在飯上撒了＿。","＿油炒菜特別香。"]},
+
+    {w:"大盜",zy:"ㄉㄚˋ ㄉㄠˋ",m:"偷竊集團的首領；大賊",ss:["警察逮捕了這名＿。","＿偷走了名畫。","故事裡的＿最後悔改了。","博物館防範＿。","這位怪盜被稱為世紀＿。"]},
+
+    {w:"邁開",zy:"ㄇㄞˋ ㄎㄞ",m:"跨出（腳步）",ss:["他＿大步向前跑。","＿腳步，勇敢前進。","＿步伐，走向未來。","我們＿腳步出發了。","他＿雙腿追上隊伍。"]},
+
+    {w:"貪念",zy:"ㄊㄢ ㄋㄧㄢˋ",m:"貪求的念頭",ss:["千萬不可起＿。","＿讓他犯下大錯。","他克制了心中的＿。","＿一起，後患無窮。","拾金不昧，不起＿。"]},
+
+    {w:"困住",zy:"ㄎㄨㄣˋ ㄓㄨˋ",m:"被包圍而無法脫身",ss:["小貓被＿了。","大雨把他＿在山屋裡。","別讓失敗把你＿。","魔術師被＿在箱子裡。","思維別被框架＿。"]},
+
+    {w:"臉龐",zy:"ㄌㄧㄢˇ ㄆㄤˊ",m:"臉的輪廓",ss:["她有圓潤的＿。","他＿晒得紅通通。","奶奶的＿滿是皺紋。","孩子熟睡的＿很可愛。","他的＿露出笑容。"]},
+
+    {w:"搓一搓",zy:"ㄘㄨㄛ ㄧ ㄘㄨㄛ",m:"摩擦揉動",ss:["冬天手冷，＿就暖了。","把黏土＿變成圓球。","媽媽＿麵糰。","他把橡皮擦＿。","＿手掌再洗臉。"]},
+
+    {w:"榮華",zy:"ㄖㄨㄥˊ ㄏㄨㄚˊ",m:"顯達富貴",ss:["他不追求＿富貴。","＿如浮雲。","他淡泊＿。","捨棄＿，投身公益。","＿富貴不是人生唯一目標。"]},
+
+    {w:"富貴",zy:"ㄈㄨˋ ㄍㄨㄟˋ",m:"有錢又有地位",ss:["牡丹象徵榮華＿。","＿不能淫。","他出生＿人家。","＿之人也要懂得謙虛。","花開＿是吉祥話。"]},
+
+    {w:"遍布",zy:"ㄅㄧㄢˋ ㄅㄨˋ",m:"散布各處",ss:["櫻花＿山坡。","連鎖店＿全國。","星星＿夜空。","這種植物＿山野。","足跡＿五大洲。"]}
 
   ],
 
   quiz:[
 
-    {ans:"奇",zy:"ㄑㄧˊ",exp:"「奇」是特別、少見。同音字：「騎」是騎車；「棋」是下棋；「旗」是國旗。",qs:["魔術師的表演很＿妙。","這個＿幻故事真精彩。","他一鳴驚人，令人稱＿。","他每天＿腳踏車上學。","爺爺喜歡和鄰居下＿。"]},
+    {ans:"幻",zy:"ㄏㄨㄢˋ",exp:"「幻」是虛幻、變化。同音字：「喚」是呼喚；「換」是交換；「患」是病患；「煥」是煥然。",qs:["魔術師的表演十分奇＿。","春天＿醒了大地。","他把舊手機＿成新手機。","他＿了重感冒，在家休息。","遊樂園的佈置像夢＿的城堡。","大掃除後，家裡＿然一新。"]},
 
-    {ans:"幻",zy:"ㄏㄨㄢˋ",exp:"「幻」是虛幻、變化。同音字：「換」是交換；「喚」是呼喚；「患」是病患（近音）。",qs:["魔術師變出＿化的影像。","這部＿燈片真精彩。","雲霧變＿莫測。","請把這兩本書＿一下。","媽媽＿我起床吃早餐。"]},
+    {ans:"旋",zy:"ㄒㄩㄢˊ",exp:"「旋」是轉動、迴繞。同音字：「懸」是懸掛；「玄」是玄妙；「漩」是漩渦；「璇」是美玉。",qs:["紙飛機在空中＿轉。","燈籠高高＿掛在屋簷下。","爺爺說的＿機我聽不懂。","落葉隨著＿渦打轉。","風車迎風＿轉不停。","他收藏了一顆美＿。"]},
 
-    {ans:"旋",zy:"ㄒㄩㄢˊ",exp:"「旋」是轉動、迴繞。同音字：「玄」是玄妙；「懸」是懸掛（近音）；「璇」是美玉（近音）。",qs:["月亮高＿在天上。"]},
+    {ans:"扁",zy:"ㄅㄧㄢˇ",exp:"「扁」是物體寬而薄。同音字：「匾」是匾額；「邊」是邊緣；「鞭」是鞭子；「遍」是遍。",qs:["這種魚的身體＿平。","廟門上掛著一方＿額。","河＿長滿了芒草。","他抽了一記響＿。","他把紙盒壓得＿平的。","他找＿了整個校園。"]},
 
-    {ans:"律",zy:"ㄌㄩˋ",exp:"「律」是規則、法則。同音字：「率」是效率；「慮」是考慮（近音）；「綠」是綠色（近音）。",qs:["他遵守紀＿，按時上學。","音樂的節＿輕快。","做事要考＿周全。","公園裡一片＿意盎然。","這項工作的效＿很高。"]},
+    {ans:"瞬",zy:"ㄕㄨㄣˋ",exp:"「瞬」是眨眼、極短的時間。同音字：「順」是順利；「舜」是堯舜；「吮」是吮吸。",qs:["煙火在＿間綻放。","他一＿間就跑得不見人影。","祝大家事事＿利。","堯＿時期是上古的盛世。","嬰兒在＿吸手指。","火車＿利抵達車站。"]},
 
-    {ans:"音",zy:"ㄧㄣ",exp:"「音」是聲音。同音字：「因」是因為；「陰」是陰天；「姻」是婚姻（近音）。",qs:["教室裡播放優美的＿樂。","他的＿調很好聽。","這位歌手的＿色很獨特。","這個消息是可靠的＿息。","＿天出去要帶傘。"]},
+    {ans:"驗",zy:"ㄧㄢˋ",exp:"「驗」是檢查、證實。同音字：「豔」是豔；「宴」是宴；「厭」是厭；「硯」是硯。",qs:["這次露營是難得的體＿。","花園裡開滿鮮＿的花朵。","婚＿辦得很熱鬧。","他＿倦了每天重複的工作。","老師＿收了全班的作業。","爺爺珍藏著一方古＿。"]},
 
-    {ans:"樂",zy:"ㄩㄝˋ",exp:"「樂」是音樂、快樂。同音字：「月」是月亮；「越」是越過；「悅」是喜悅。",qs:["他學習＿器，演奏好聽的曲子。","音＿會上掌聲不斷。","他過得很快＿。","中秋節賞＿，全家團圓。","他收到禮物，心中喜＿。"]},
+    {ans:"牙",zy:"ㄧㄚˊ",exp:"「牙」是牙齒。同音字：「芽」是發芽；「涯」是天涯；「鴉」是烏鴉。",qs:["他每天早晚刷＿。","春天到了，樹木發＿。","他立志要走遍天＿。","烏＿的叫聲很吵。","他一笑就露出潔白的＿齒。","新＿剛冒出土就被人踩到。"]},
 
-    {ans:"世",zy:"ㄕˋ",exp:"「世」是世界、人間。同音字：「是」是對；「事」是事情；「市」是城市。",qs:["努力讀書＿對的。","這件＿情交給他處理。"]},
+    {ans:"芝",zy:"ㄓ",exp:"「芝」是芝麻、靈芝。同音字：「之」是之後；「枝」是樹枝；「支」是支持；「知」是知道。",qs:["麵包上撒了些＿麻。","＿後，我們去公園玩。","小鳥停在樹＿上。","大家＿持他的想法。","我＿道他今天會來。","這家店的＿麻糊很香。"]},
 
-    {ans:"進",zy:"ㄐㄧㄣˋ",exp:"「進」是向前、入內。同音字：「近」是遠近；「盡」是盡力；「晉」是晉級（近音）。",qs:["他努力＿步，成績變好。","請＿入教室。","火車緩緩前＿。","我家離學校很＿。"]}
+    {ans:"盜",zy:"ㄉㄠˋ",exp:"「盜」是偷竊、強奪。同音字：「道」是道路；「到」是到達；「倒」是倒水；「導」是指導。",qs:["警察抓到了那個小＿。","這條＿路直通海邊。","他每天準＿到校。","媽媽＿了一杯水給客人。","老師指＿我們正確的方向。","這個江洋大＿終於落網。"]},
+
+    {ans:"邁",zy:"ㄇㄞˋ",exp:"「邁」是跨步、超過。同音字：「麥」是小麥；「賣」是賣；「脈」是脈搏。",qs:["他＿開大步向前走。","農夫收成小＿。","他把做好的鞋拿去＿。","醫生幫他量＿搏。","年逾古＿的他依然健步如飛。","我們向新的一年＿進。"]},
+
+    {ans:"困",zy:"ㄎㄨㄣˋ",exp:"「困」是陷在其中、疲乏。同音字：「昆」是昆蟲；「捆」是捆綁；「坤」是乾坤。",qs:["他遇到＿難，仍不放棄。","＿蟲在草叢裡跳來跳去。","他被大雨＿在山屋裡。","他把紙箱＿綁好。","太極拳講究乾＿調和。","他睡得很飽，一點也不＿倦。"]},
+
+    {ans:"龐",zy:"ㄆㄤˊ",exp:"「龐」是巨大。同音字：「旁」是旁邊；「螃」是螃蟹；「磅」是磅秤。",qs:["這隻鯨魚體型＿大。","他坐在我＿邊。","秋天是吃＿蟹的季節。","他用＿秤量出體重。","＿大的建築令人驚嘆。","馬路＿種了一排樹。"]},
+
+    {ans:"搓",zy:"ㄘㄨㄛ",exp:"「搓」是兩手來回摩擦。同音字：「錯」是錯誤；「撮」是撮合；「磋」是磋商。",qs:["他用手＿揉眼睛。","這個答案是＿的。","他把兩人的照片＿合在一起。","雙方正在＿商細節。","他用力＿洗衣服。","做事要小心，不要＿誤。"]},
+
+    {ans:"榮",zy:"ㄖㄨㄥˊ",exp:"「榮」是光榮、茂盛。同音字：「容」是容易；「融」是融化；「蓉」是芙蓉；「絨」是絨毛。",qs:["他獲得表揚，全家都感到＿耀。","這道題很＿易。","雪在陽光下＿化了。","池邊開著粉紅的芙＿。","這件外套的＿毛很柔軟。","大樹枝葉＿茂，綠意盎然。"]},
+
+    {ans:"富",zy:"ㄈㄨˋ",exp:"「富」是錢財多、豐足。同音字：「付」是付款；「附」是附加；「負」是負責；「婦」是婦女。",qs:["他家很＿有。","他＿了訂金。","這份文件要＿上照片。","他要＿責這項工作。","＿女節要送媽媽禮物。","這座山＿藏豐富的礦產。"]},
+
+    {ans:"遍",zy:"ㄅㄧㄢˋ",exp:"「遍」是全面、到處。同音字：「變」是變化；「便」是方便；「辨」是辨別；「辯」是辯論。",qs:["山坡上＿地開滿了花。","天氣＿冷了，要多穿衣服。","這樣做很方＿。","他很會＿別顏色。","兩隊正在進行＿論比賽。","他找＿了整個校園。"]}
 
   ]
 
@@ -5445,7 +5543,7 @@ const LESSONS={
 
     {ans:"鎖",zy:"ㄙㄨㄛˇ",exp:"「鎖」是加在門上不能打開的器具。同音字：「所」是場所；「索」是繩索（近音）。",qs:["出門時，記得把門＿好。","愛麗絲遇到一扇上＿的門。","他把寶物＿在箱子裡。","他用繩＿把貨物綁緊。"]},
 
-    {ans:"迫",zy:"ㄆㄛˋ",exp:"「迫」是逼迫、催促。同音字：「破」是破掉；「魄」是氣魄（近音）。",qs:["兔子先生很＿切地趕路。","情況十分急＿，要趕快處理。","玻璃被石頭＿碎了。","他做事很有氣＿。","時間＿近中午，大家加快腳步。"]},
+    {ans:"迫",zy:"ㄆㄛˋ",exp:"「迫」是逼迫、催促。同音字：「破」是破掉；「魄」是氣魄（近音）。",qs:["兔子先生很＿切地趕路。","情況十分急＿，要趕快處理。","時間急＿，我們得快點出發。","他做事很有氣＿。","時間＿近中午，大家加快腳步。"]},
 
     {ans:"遲",zy:"ㄔˊ",exp:"「遲」是緩慢、不迅速。同音字：「持」是支持；「池」是水池；「馳」是奔馳（近音）。",qs:["他起床太晚，上學＿到了。","他做事從不拖＿。","我們要＿之以恆，天天練習。","魚兒在＿塘裡游來游去。"]}
 
@@ -5461,89 +5559,107 @@ const LESSONS={
 
   chars:[
 
-    {ch:"老",zy:"ㄌㄠˇ",def:"年紀大；陳舊",ss:["＿師對學生很好。","這棵樹很＿了。","＿爺爺喜歡下棋。","這＿房子太舊了。","這＿房子太舊了。"]},
-
-    {ch:"鞋",zy:"ㄒㄧㄝˊ",def:"穿在腳上的用品",ss:["他買了一雙新運動＿。","這家＿店生意很好。","出門要穿好＿子。","這雙＿子的鞋帶鬆了。","奶奶的繡花＿很漂亮。"]},
-
-    {ch:"匠",zy:"ㄐㄧㄤˋ",def:"有專門技術的工人",ss:["老鞋＿的手藝很好。","木＿師傅做了許多家具。","他是一位鐵＿。","能工巧＿令人敬佩。","這位畫＿的畫作很有名。"]},
-
-    {ch:"和",zy:"ㄏㄜˊ",def:"和平、連同",ss:["他＿同學一起去上學。","這裡風＿日麗。","大＿都喜歡運動。","他＿同學一起去上學。","這碗粥溫＿又好喝。"]},
-
-    {ch:"小",zy:"ㄒㄧㄠˇ",def:"微小、年幼",ss:["這隻貓＿咪很可愛。","他的年紀還＿。","請＿聲說話。","這件衣服＿了一號。","他是班上年紀最＿的。"]},
-
-    {ch:"精",zy:"ㄐㄧㄥ",def:"細緻、聰明",ss:["他做了一隻＿美的紙鶴。","這個學生很＿明。","這座花園布置得十分＿緻。","他打起＿神，努力工作。","妖怪和＿靈是童話裡的角色。"]},
-
-    {ch:"靈",zy:"ㄌㄧㄥˊ",def:"靈敏、神奇",ss:["這個小精＿會做鞋子。","他的耳朵很＿敏。","這＿藥很靈驗。","這座廟裡的＿符很有名。","他的頭腦＿活，反應很快。"]},
-
-    {ch:"半",zy:"ㄅㄢˋ",def:"二分之一；部分",ss:["＿夜裡，老鞋匠聽到聲音。","他＿路折返拿傘。","他讀書到＿夜才睡。","一＿的時間已經過了。","一＿的時間已經過了。"]},
-
-    {ch:"做",zy:"ㄗㄨㄛˋ",def:"製作、從事",ss:["我們一起＿餅乾。","他認真＿功課。","這張桌子是木匠＿的。","大家輪流＿家事。","他＿了一個好夢。"]},
-
-    {ch:"窮",zy:"ㄑㄩㄥˊ",def:"貧窮、缺乏金錢",ss:["他家境貧＿，仍努力向學。","這個鄉村很＿。","他＿得買不起鞋子。","舊社會的＿人生活困苦。","他＿苦出身，更能體諒窮人。"]},
-
     {ch:"妻",zy:"ㄑㄧ",def:"男子的配偶",ss:["鞋匠和＿子一起工作。","他是個疼老＿的丈夫。","夫＿同心，其利斷金。","他稱呼太太為愛＿。","這對夫＿感情很好。"]},
+
+    {ch:"耐",zy:"ㄋㄞˋ",def:"承受、忍受",ss:["他做事很有＿心。","這種布料很＿磨。","他無法忍＿別人的嘮叨。","老師＿心地指導同學。","這棵樹＿旱又耐寒。"]},
 
     {ch:"革",zy:"ㄍㄜˊ",def:"加工的獸皮；改革",ss:["鞋匠用皮＿做鞋子。","這家店專賣皮＿製品。","他的意見帶來重要的變＿。","辛亥＿命推翻了滿清。","爺爺的舊皮包是＿製品。"]},
 
-    {ch:"賣",zy:"ㄇㄞˋ",def:"出售物品",ss:["他把做好的鞋拿去＿。","這家店＿的鞋很耐穿。","＿場上人來人往。","他老實做生意，童叟無欺地＿。","小販在街上＿早餐。"]},
+    {ch:"賣",zy:"ㄇㄞˋ",def:"出售物品",ss:["他把做好的鞋拿去＿。","這家店＿的鞋很耐穿。","＿場上人來人往。","他老實做生意，＿東西童叟無欺。","小販在街上＿早餐。"]},
 
-    {ch:"倍",zy:"ㄅㄟˋ",def:"加倍、更加",ss:["有了精靈幫忙，產量增＿。","他加＿努力，成績進步。","這條路比那條長一＿。","事半功＿靠方法。","他勇氣佳，信心＿增。"]},
+    {ch:"倍",zy:"ㄅㄟˋ",def:"加倍、更加",ss:["有了精靈幫忙，產量增＿。","他加＿努力，成績進步。","這條路比那條長一＿。","事半功＿靠方法。","他信心＿增，勇氣十足。"]},
 
-    {ch:"敬",zy:"ㄐㄧㄥˋ",def:"尊重、有禮貌",ss:["他＿愛老師。","我們要尊＿長輩。","他＿了個禮。","大家對他十分＿重。","他恭＿地接過獎狀。"]},
+    {ch:"謎",zy:"ㄇㄧˊ",def:"令人難以明白的事",ss:["這個＿團終於解開了。","他猜對了＿底。","宇宙充滿了奧＿。","他喜歡猜＿語。"]},
 
-    {ch:"縫",zy:"ㄈㄥˋ",def:"用針線連綴",ss:["奶奶＿好了破衣服。","媽媽在＿紉。","這件衣服的＿線很細密。","他學會＿扣子。","牆壁有裂＿。"]},
+    {ch:"鐘",zy:"ㄓㄨㄥ",def:"計時器；鐘聲",ss:["這座古老的＿聲洪亮。","牆上掛著一座時＿。","下課＿聲響起，大家跑向操場。","寺廟的大＿很重。","他看了一個＿頭的書。"]},
 
-    {ch:"禮",zy:"ㄌㄧˇ",def:"禮貌、禮物",ss:["他送＿物給朋友。","我們要懂＿貌。","婚＿上親友齊聚。","他行＿向老師問好。","這份＿物很有心意。"]},
+    {ch:"敲",zy:"ㄑㄧㄠ",def:"擊打",ss:["他＿門敲了好久。","＿鑼打鼓好熱鬧。","旁＿側擊地問出真相。","他＿了三下桌子。","輕輕＿一下，蛋殼裂了。"]},
 
-    {ch:"耐",zy:"ㄋㄞˋ",def:"承受、忍受",ss:["他做事很有＿心。","這種布料很＿磨。","他無法忍＿別人的嘮叨。","老師＿心地指導同學。","這棵樹＿旱又耐寒。"]}
+    {ch:"靈",zy:"ㄌㄧㄥˊ",def:"靈敏、神奇",ss:["這個小精＿會做鞋子。","他的耳朵很＿敏。","這種＿藥十分有效。","這座廟裡的＿符很有名。","他的頭腦＿活，反應很快。"]},
+
+    {ch:"鎚",zy:"ㄔㄨㄟˊ",def:"敲打東西的工具",ss:["爺爺用鐵＿敲打鐵片。","修鞋匠拿著小鐵＿敲鞋底。","＿子要拿穩，才不會受傷。","石匠用鐵＿鑿石頭。","這把鐵＿很重。"]},
+
+    {ch:"嘖",zy:"ㄗㄜˊ",def:"咂嘴聲，表示讚嘆",ss:["他忍不住發出＿嘖的讚嘆聲。","遊客對這座雕刻＿嘖稱奇。","＿有煩言，表示抱怨。","聽眾＿嘖稱奇。"]},
+
+    {ch:"足",zy:"ㄗㄨˊ",def:"腳；充分",ss:["他手＿舞蹈地表達喜悅。","畫蛇添＿反而弄巧成拙。","豐衣＿食的好日子。","運動不＿容易生病。","這個故事讓人心滿意＿。"]},
+
+    {ch:"蹈",zy:"ㄉㄠˋ",def:"踩、踏",ss:["他高興得手舞足＿。","循規＿矩是好習慣。","他赴湯＿火在所不辭。","這支舞＿優美流暢。"]},
+
+    {ch:"蹦",zy:"ㄅㄥˋ",def:"跳",ss:["小精靈一＿而出。","他高興得又＿又跳。","兔子一＿一跳地過草地。","皮球＿了起來。"]},
+
+    {ch:"內",zy:"ㄋㄟˋ",def:"裡面",ss:["他＿心充滿感謝。","室＿設計很溫馨。","這本書的＿容很有趣。","＿外都要保持乾淨。","國＿旅遊很方便。"]}
 
   ],
 
   vocab:[
 
-    {w:"老鞋匠",zy:"ㄌㄠˇ ㄒㄧㄝˊ ㄐㄧㄤˋ",m:"做鞋子的老師傅",ss:["＿的手藝很好。","＿半夜還在工作。","這個故事的主角是＿。","＿做了一雙漂亮的鞋。","大家都很敬重＿。"]},
+    {w:"妻子",zy:"ㄑㄧ ㄗˇ",m:"男子的配偶",ss:["鞋匠和＿一起工作。","他的＿很賢慧。","他與＿同心協力，其利斷金。","＿煮了一桌好菜。","他與＿共同打拚。"]},
 
-    {w:"小精靈",zy:"ㄒㄧㄠˇ ㄐㄧㄥ ㄌㄧㄥˊ",m:"傳說中嬌小可愛的神奇生物",ss:["＿半夜來幫忙。","童話裡的＿很善良。","他相信＿的存在。","＿悄悄做好了鞋子。","花園裡彷彿住著＿。"]},
+    {w:"耐心",zy:"ㄋㄞˋ ㄒㄧㄣ",m:"不急躁的心",ss:["做手工要有＿。","老師＿地教導學生。","＿等待花開。","他很有＿地解釋。","＿是成功的好幫手。"]},
 
     {w:"皮革",zy:"ㄆㄧˊ ㄍㄜˊ",m:"加工後的獸皮",ss:["鞋匠用＿做鞋子。","這個包包是用＿做的。","＿製品要好好保養。","這張椅子是＿椅。","他挑選上等的＿。"]},
 
-    {w:"買賣",zy:"ㄇㄞˇ ㄇㄞˋ",m:"生意交易",ss:["這樁＿公平又誠實。","他做生意講信用，＿公道。","市場裡＿興隆。","誠實是最好的＿原則。","這家店的＿很興隆。"]},
+    {w:"賣出",zy:"ㄇㄞˋ ㄔㄨ",m:"出售",ss:["他把成品一一＿。","這批貨很快＿了。","舊書＿好價錢。","老闆今天＿十雙鞋。","＿前要仔細檢查。"]},
 
-    {w:"鞋匠",zy:"ㄒㄧㄝˊ ㄐㄧㄤˋ",m:"製作或修理鞋子的人",ss:["＿修好了我的鞋。","這位＿的手藝精湛。","＿用皮革縫製鞋面。","老＿的店裡擺滿工具。","他跟著鞋＿學手藝。"]},
+    {w:"雙倍",zy:"ㄕㄨㄤ ㄅㄟˋ",m:"兩倍",ss:["有了精靈幫忙，產量變成＿。","他付出＿的努力。","這包餅乾是平常的＿大。","＿獎勵等著你。","考滿分可獲＿獎品。"]},
 
-    {w:"精靈",zy:"ㄐㄧㄥ ㄌㄧㄥˊ",m:"神奇可愛的小生物",ss:["故事裡的＿會魔法。","森林裡住著＿。","＿悄悄幫助窮人。","他畫了一隻可愛的＿。","傳說月圓之夜，＿會出現。"]},
+    {w:"謎團",zy:"ㄇㄧˊ ㄊㄨㄢˊ",m:"難以理解的問題",ss:["偵探解開了＿。","這個＿困擾他很久。","＿終於真相大白。","科學家破解宇宙＿。","留下一堆＿。"]},
 
-    {w:"鎚子",zy:"ㄔㄨㄟˊ ˙ㄗ",m:"敲打東西的工具",ss:["鞋匠用＿敲打皮革。","木工拿著＿釘釘子。","這把＿很沈重。","他用＿子把釘子敲進牆。","工具箱裡有一把＿。"]},
+    {w:"鐘聲",zy:"ㄓㄨㄥ ㄕㄥ",m:"鐘的響聲",ss:["下課＿響起。","除夕夜的＿傳得很遠。","教堂的＿很莊嚴。","＿一響，比賽開始。","遠處傳來陣陣＿。"]},
 
-    {w:"敲門",zy:"ㄑㄧㄠ ㄇㄣˊ",m:"叩門、打門",ss:["有人＿，快去開門。","他輕輕＿，怕吵醒大家。","半夜＿聲響起。","他禮貌地＿。","聽到＿聲，他去開門。"]},
+    {w:"敲響",zy:"ㄑㄧㄠ ㄒㄧㄤˇ",m:"敲打使發出聲響",ss:["他＿了新年的鐘聲。","警鐘＿，大家警戒。","＿鑼鼓，好不熱鬧。","＿和平鐘。","上課鐘＿了。"]},
 
-    {w:"釘子",zy:"ㄉㄧㄥ ˙ㄗ",m:"用來固定東西的尖鐵",ss:["牆上需要幾根＿。","他用＿子掛畫。","小心地上有＿。","工人把＿敲進木板。","工具箱裡有＿和鎚子。"]},
+    {w:"小精靈",zy:"ㄒㄧㄠˇ ㄐㄧㄥ ㄌㄧㄥˊ",m:"傳說中嬌小可愛的神奇生物",ss:["＿半夜來幫忙。","童話裡的＿很善良。","他相信＿的存在。","＿悄悄做好了鞋子。","花園裡彷彿住著＿。"]},
 
-    {w:"恭敬",zy:"ㄍㄨㄥ ㄐㄧㄥˋ",m:"謙恭有禮",ss:["他＿地向老師行禮。","晚輩＿地聽長輩教誨。","他雙手＿地接過獎狀。","＿不如從命。","對人要＿有禮。"]},
+    {w:"鐵鎚",zy:"ㄊㄧㄝˇ ㄔㄨㄟˊ",m:"鐵製的鎚子",ss:["爺爺拿＿敲釘子。","＿很重，要小心使用。","石匠用＿鑿石。","他把＿放回工具箱。","工地上到處是＿聲。"]},
 
-    {w:"窮人",zy:"ㄑㄩㄥˊ ㄖㄣˊ",m:"貧窮的人",ss:["我們要幫助＿。","老鞋匠是個善良的＿。","他樂善好施，常救濟＿。","＿也能擁有幸福。","他出身＿，懂得惜福。"]}
+    {w:"嘖嘖稱奇",zy:"ㄗㄜˊ ㄗㄜˊ ㄔㄥ ㄑㄧˊ",m:"咂嘴表示讚嘆神奇",ss:["魔術表演讓大家＿。","他的廚藝令客人＿。","巧奪天工的工藝令人＿。","遊客對美景＿。","這座古蹟令人＿。"]},
+
+    {w:"手足舞蹈",zy:"ㄕㄡˇ ㄗㄨˊ ㄨˇ ㄉㄠˇ",m:"形容非常高興",ss:["聽到好消息，他高興得＿起來。","同學們＿地慶祝。","他＿地宣告勝利。","中了獎，他＿。","孩子們＿迎接假期。"]},
+
+    {w:"蹦蹦跳跳",zy:"ㄅㄥˋ ㄅㄥˋ ㄊㄧㄠˋ ㄊㄧㄠˋ",m:"又蹦又跳，形容活潑",ss:["小精靈＿地出現。","孩子們＿去郊遊。","小羊＿地跟著媽媽。","他一聽到好消息就＿。","兔子＿穿過草地。"]},
+
+    {w:"內心",zy:"ㄋㄟˋ ㄒㄧㄣ",m:"心中",ss:["他＿充滿感激。","＿強大的人不怕挫折。","她把＿的話寫在日記。","這份禮物溫暖了我的＿。","＿的感動難以言喻。"]}
 
   ],
 
   quiz:[
 
-    {ans:"妻",zy:"ㄑㄧ",exp:"「妻」是妻子。同音字：「七」是數目；「期」是星期；「漆」是油漆（近音）。",qs:["鞋匠和他的＿子一起工作。","一週有＿天。","我們下＿再見。","牆壁剛上過＿，好亮。","他們是恩愛的夫＿。"]},
+    {ans:"妻",zy:"ㄑㄧ",exp:"「妻」是妻子。同音字：「七」是數目；「漆」是油漆；「期」是星期；「欺」是欺騙。",qs:["鞋匠和＿子一起工作。","一週有＿天。","牆壁剛上過＿，好亮。","我們下週＿中考，要認真準備。","他們是恩愛的夫＿。","做人要誠實，不可＿騙別人。"]},
 
-    {ans:"耐",zy:"ㄋㄞˋ",exp:"「耐」是承受、忍受。同音字：「奈」是無奈；「奶」是牛奶。",qs:["老鞋匠做事很有＿心。","這種布料很＿磨。","他嘆了口氣，感到無＿。","早餐喝了一杯牛＿。","＿心等待，總會成功。"]},
+    {ans:"耐",zy:"ㄋㄞˋ",exp:"「耐」是承受、忍受。同音字：「奶」是牛奶；「奈」是無奈。",qs:["老鞋匠做事很有＿心。","早餐喝了一杯牛＿。","他嘆了口氣，感到無＿。","這種布料很＿磨。","這雙皮鞋很＿穿。","他＿心等待，總會成功。"]},
 
-    {ans:"革",zy:"ㄍㄜˊ",exp:"「革」是皮革、改革。同音字：「格」是格子；「隔」是隔開；「閣」是閣樓。",qs:["鞋匠用皮＿做鞋子。","這家店專賣皮＿製品。","這張紙畫滿了方＿。","牆壁＿開了房間。"]},
+    {ans:"革",zy:"ㄍㄜˊ",exp:"「革」是皮革、改革。同音字：「格」是格子；「隔」是隔開；「閣」是閣樓；「葛」是葛藤。",qs:["鞋匠用皮＿做鞋子。","這張紙畫滿了方＿。","牆壁＿開了兩個房間。","他住在頂樓的＿樓。","這條皮＿帶很耐用。","公園的棚架上爬滿了＿藤。"]},
 
-    {ans:"賣",zy:"ㄇㄞˋ",exp:"「賣」是出售。同音字：「邁」是邁步；「麥」是小麥。",qs:["他把做好的鞋拿去＿。","這家店＿的鞋很耐穿。","爺爺＿步向前，精神抖擻。","農夫收成小＿。"]},
+    {ans:"賣",zy:"ㄇㄞˋ",exp:"「賣」是出售。同音字：「邁」是邁；「麥」是小麥；「脈」是脈搏。",qs:["他把做好的鞋拿去＿。","爺爺＿步向前，精神抖擻。","農夫收成小＿。","醫生幫他量＿搏。","這家商店＿各種文具。","小販大聲叫＿，吸引客人。"]},
 
-    {ans:"倍",zy:"ㄅㄟˋ",exp:"「倍」是加倍。同音字：「背」是背包；「杯」是水杯；「輩」是長輩（近音）。",qs:["有了精靈幫忙，產量增＿。","他尊敬長＿，有禮貌。","努力一＿，收穫更多。"]},
+    {ans:"倍",zy:"ㄅㄟˋ",exp:"「倍」是加倍。同音字：「背」是背包；「杯」是水杯；「輩」是長輩；「被」是棉被。",qs:["有了精靈幫忙，產量增＿。","天氣冷了，多穿一件＿心。","請給我一＿溫開水。","他尊敬長＿，有禮貌。","十的兩＿是二十。","他的棉＿晒在陽台上。"]},
 
-    {ans:"鞋",zy:"ㄒㄧㄝˊ",exp:"「鞋」是穿在腳上的用品。同音字：「協」是合作；「斜」是歪斜；「諧」是和諧（近音）。",qs:["他買了一雙新運動＿。","這家＿店生意很好。","這條路很＿，要小心走。","鄰里和＿相處。"]},
+    {ans:"謎",zy:"ㄇㄧˊ",exp:"「謎」是隱含答案的題目。同音字：「迷」是迷路；「彌」是彌補。",qs:["他猜中了這道＿語。","小狗在森林裡＿路了。","這個案件充滿＿團。","他努力＿補過去的缺失。","＿底終於揭曉了。","他看得入＿，忘了時間。"]},
 
-    {ans:"靈",zy:"ㄌㄧㄥˊ",exp:"「靈」是靈敏、神奇。同音字：「鈴」是鈴聲；「零」是零分；「齡」是年齡（近音）。",qs:["這個小精＿會做鞋子。","他的耳朵很＿敏。","上課鐘＿響了。","他考了＿分，很難過。","他耳朵很＿敏，一聽就懂。"]}
+    {ans:"鐘",zy:"ㄓㄨㄥ",exp:"「鐘」是計時或敲擊發聲的器具。同音字：「中」是中間；「終」是終於；「忠」是忠心；「衷」是衷心。",qs:["下課＿聲響起。","他站在＿間。","他＿於完成了作品。","他對朋友很＿心。","牆上的掛＿滴答作響。","這是他由＿的感謝。"]},
+
+    {ans:"敲",zy:"ㄑㄧㄠ",exp:"「敲」是擊打使發聲。同音字：「悄」是悄悄；「鍬」是鐵鍬；「蹺」是蹺起；「橇」是雪橇。",qs:["他輕輕＿門。","他＿悄地走進教室。","工人用鐵＿挖土。","他＿起二郎腿。","他用力＿打鼓面。","耶誕老人坐著雪＿來送禮。"]},
+
+    {ans:"靈",zy:"ㄌㄧㄥˊ",exp:"「靈」是靈敏、神奇。同音字：「鈴」是鈴聲；「零」是零分；「齡」是年齡；「伶」是伶俐。",qs:["這個小精＿會做鞋子。","上課＿聲響了。","他考了＿分，很難過。","奶奶的年＿已經八十了。","他的耳朵很＿敏。","她口齒＿俐，很會說話。"]},
+
+    {ans:"鎚",zy:"ㄔㄨㄟˊ",exp:"「鎚」是敲擊用的工具。同音字：「槌」是木槌；「垂」是垂下；「捶」是捶打；「錘」是秤錘。",qs:["爺爺用鐵＿敲打鐵片。","裁判用木＿敲擊桌面。","柳枝＿在河面上。","他用力＿打衣服上的灰塵。","修鞋匠拿著小鐵＿敲鞋底。","市場用的秤＿很準。"]},
+
+    {ans:"嘖",zy:"ㄗㄜˊ",exp:"「嘖」是讚嘆或咂嘴的聲音。同音字：「責」是責任；「則」是規則；「擇」是選擇；「澤」是沼澤。",qs:["大家＿嘖稱奇。","這件事是他的＿任。","教室裡有許多規＿。","他很難選＿哪一件。","雨後留下了一片沼＿。","他忍不住發出嘖＿的讚嘆。"]},
+
+    {ans:"足",zy:"ㄗㄨˊ",exp:"「足」是腳、足夠。同音字：「族」是家族；「竹」是竹子；「卒」是小卒。",qs:["弟弟最愛踢＿球。","這是一個很大的家＿。","他不＿夠細心。","熊貓愛吃＿子。","象棋裡的小＿只能前進。","他心滿意＿地離開。"]},
+
+    {ans:"蹈",zy:"ㄉㄠˋ",exp:"「蹈」是踩踏、跳躍。同音字：「到」是到達；「道」是道路；「盜」是盜；「倒」是倒水。",qs:["他們表演了一支＿蹈。","他＿達了目的地。","這條＿路很寬。","這個強＿被警察抓住了。","他不小心跌＿了。","全班手舞足＿地慶祝。"]},
+
+    {ans:"蹦",zy:"ㄅㄥˋ",exp:"「蹦」是雙腳用力跳。同音字：「繃」是繃帶；「崩」是崩落；「泵」是水泵。",qs:["小精靈一＿而出。","他高興得又＿又跳。","他把橡皮筋＿得緊緊的。","土石＿落堵住了山路。","他嚇得一＿而起。","抽水＿把水抽到田裡。"]},
+
+    {ans:"內",zy:"ㄋㄟˋ",exp:"「內」是裡面。同音字：「那」是那個；「納」是接納。",qs:["他的＿心很平靜。","＿心充滿感謝。","＿個問題很難回答。","學校接＿了新同學。","室＿要保持整潔。","他從＿心感到快樂。"]}
 
   ]
 
-}
+},
+
+
 
 };
 
@@ -5741,8 +5857,6 @@ const HOM_QUESTION_BANK = [];
 
 const HOM_SENTENCES = {
 
-  // ===== 第 1 課 =====
-
   "陸":[
 
     {s:"飛機降落在＿地上。",a:"陸",z:"ㄌㄨˋ",lv:"easy"},
@@ -5854,8 +5968,6 @@ const HOM_SENTENCES = {
     {s:"這條街道人潮＿多。",a:"繁",z:"ㄈㄢˊ",lv:"hard"}
 
   ],
-
-  // ===== 第 2 課 =====
 
   "湯":[
 
@@ -5969,8 +6081,6 @@ const HOM_SENTENCES = {
 
   ],
 
-  // ===== 第 3 課 =====
-
   "場":[
 
     {s:"我們在運動＿上跑步。",a:"場",z:"ㄔㄤˇ",lv:"easy"},
@@ -6015,10 +6125,8 @@ const HOM_SENTENCES = {
 
     {s:"＿假期間，他天天游泳。",a:"暑",z:"ㄕㄨˇ",lv:"hard"},
 
-    {s:"這些物品＿於學校。",a:"屬",z:"ㄕㄨˇ",lv:"hard"},
+    {s:"這些物品＿於學校。",a:"屬",z:"ㄕㄨˇ",lv:"hard"}
 
-  
-    {s:"多讀幾遍後，他終於把這篇文章背＿了。",a:"熟",z:"ㄕㄨˊ",lv:"medium"},
   ],
 
   "巧":[
@@ -6033,10 +6141,8 @@ const HOM_SENTENCES = {
 
     {s:"她的字寫得十分＿麗。",a:"俏",z:"ㄑㄧㄠˋ",lv:"hard"},
 
-    {s:"刀子的外＿是木頭做的。",a:"鞘",z:"ㄑㄧㄠˋ",lv:"hard"},
+    {s:"刀子的外＿是木頭做的。",a:"鞘",z:"ㄑㄧㄠˋ",lv:"hard"}
 
-  
-    {s:"她用靈＿的方法解開了打結的繩子。",a:"巧",z:"ㄑㄧㄠˇ",lv:"medium"},
   ],
 
   "練":[
@@ -6051,10 +6157,8 @@ const HOM_SENTENCES = {
 
     {s:"她的項＿上掛著一顆星星。",a:"鏈",z:"ㄌㄧㄢˋ",lv:"hard"},
 
-    {s:"他對家鄉有著深深的眷＿。",a:"戀",z:"ㄌㄧㄢˋ",lv:"hard"},
+    {s:"他對家鄉有著深深的眷＿。",a:"戀",z:"ㄌㄧㄢˋ",lv:"hard"}
 
-  
-    {s:"運動員每天反覆＿習，讓動作更熟練。",a:"練",z:"ㄌㄧㄢˋ",lv:"medium"},
   ],
 
   "習":[
@@ -6069,10 +6173,8 @@ const HOM_SENTENCES = {
 
     {s:"婚禮上，來賓依序入＿。",a:"席",z:"ㄒㄧˊ",lv:"hard"},
 
-    {s:"天天練＿，進步就快。",a:"習",z:"ㄒㄧˊ",lv:"hard"},
+    {s:"天天練＿，進步就快。",a:"習",z:"ㄒㄧˊ",lv:"hard"}
 
-  
-    {s:"養成良好的學＿，能幫助我們有效複習。",a:"習",z:"ㄒㄧˊ",lv:"medium"},
   ],
 
   "彈":[
@@ -6106,8 +6208,6 @@ const HOM_SENTENCES = {
     {s:"我們在＿邊看日落。",a:"湖",z:"ㄏㄨˊ",lv:"hard"}
 
   ],
-
-  // ===== 第 4 課 =====
 
   "命":[
 
@@ -6221,8 +6321,6 @@ const HOM_SENTENCES = {
 
   ],
 
-  // ===== 第 5 課 =====
-
   "假":[
 
     {s:"放＿的時候，我們去公園野餐。",a:"假",z:"ㄐㄧㄚˋ",lv:"easy"},
@@ -6302,8 +6400,6 @@ const HOM_SENTENCES = {
     {s:"大家＿續加油，就能完成目標。",a:"持",z:"ㄔˊ",lv:"hard"}
 
   ],
-
-  // ===== 第 6 課 =====
 
   "攀":[
 
@@ -6400,8 +6496,6 @@ const HOM_SENTENCES = {
     {s:"城牆＿住了敵人的攻擊。",a:"擋",z:"ㄉㄤˇ",lv:"hard"}
 
   ],
-
-
 
   "姿":[
 
@@ -6861,7 +6955,7 @@ const HOM_SENTENCES = {
 
     {s:"北極熊＿臨絕種危機。",a:"瀕",z:"ㄅㄧㄣ",lv:"medium"},
 
-    {s:"會場布置得＿紛奪目。",a:"繽",z:"ㄅㄧㄣ",lv:"hard"}
+    {s:"會場佈置得＿紛奪目。",a:"繽",z:"ㄅㄧㄣ",lv:"hard"}
 
   ],
 
@@ -6975,7 +7069,7 @@ const HOM_SENTENCES = {
 
     {s:"我們沿著山＿健行。",a:"谷",z:"ㄍㄨˇ",lv:"hard"}
 
-  ],  // ===== 第 7 課 =====
+  ],
 
   "味":[
 
@@ -7089,7 +7183,85 @@ const HOM_SENTENCES = {
 
   ],
 
-  // ===== 第 8 課 =====
+  "代":[
+
+    {s:"他被選為全班的＿表。",a:"代",z:"ㄉㄞˋ",lv:"easy"},
+
+    {s:"他把零錢放進口＿裡。",a:"袋",z:"ㄉㄞˋ",lv:"easy"},
+
+    {s:"請把你的課本＿過來。",a:"帶",z:"ㄉㄞˋ",lv:"medium"},
+
+    {s:"他＿上帽子出門。",a:"戴",z:"ㄉㄞˋ",lv:"medium"},
+
+    {s:"請稍＿一下，馬上就好。",a:"待",z:"ㄉㄞˋ",lv:"hard"},
+
+    {s:"他向銀行＿款買房子。",a:"貸",z:"ㄉㄞˋ",lv:"hard"}
+
+  ],
+
+  "濟":[
+
+    {s:"他樂善好施，常常救＿窮人。",a:"濟",z:"ㄐㄧˋ",lv:"easy"},
+
+    {s:"車廂裡很＿，動彈不得。",a:"擠",z:"ㄐㄧˇ",lv:"easy"},
+
+    {s:"大家所見相＿，意見一致。",a:"齊",z:"ㄑㄧˊ",lv:"medium"},
+
+    {s:"請你＿算一下總共多少錢。",a:"計",z:"ㄐㄧˋ",lv:"medium"},
+
+    {s:"老師把重點＿在黑板上。",a:"記",z:"ㄐㄧˋ",lv:"hard"},
+
+    {s:"秋天是豐收的＿節。",a:"季",z:"ㄐㄧˋ",lv:"hard"}
+
+  ],
+
+  "阻":[
+
+    {s:"颱風＿礙了交通。",a:"阻",z:"ㄗㄨˇ",lv:"easy"},
+
+    {s:"大家＿成一個團隊。",a:"組",z:"ㄗㄨˇ",lv:"easy"},
+
+    {s:"爺＿最疼我了。",a:"祖",z:"ㄗㄨˇ",lv:"medium"},
+
+    {s:"他＿了一間套房。",a:"租",z:"ㄗㄨ",lv:"medium"},
+
+    {s:"他慢慢＿嚼食物。",a:"咀",z:"ㄗㄨˇ",lv:"hard"},
+
+    {s:"風雨無＿，我們準時出發。",a:"阻",z:"ㄗㄨˇ",lv:"hard"}
+
+  ],
+
+  "塔":[
+
+    {s:"東京晴空＿很高。",a:"塔",z:"ㄊㄚˇ",lv:"easy"},
+
+    {s:"他＿乘火車回鄉。",a:"搭",z:"ㄉㄚ",lv:"easy"},
+
+    {s:"他＿上階梯走進屋內。",a:"踏",z:"ㄊㄚˋ",lv:"medium"},
+
+    {s:"床＿柔軟又舒服。",a:"榻",z:"ㄊㄚˋ",lv:"medium"},
+
+    {s:"我們登上比薩斜＿。",a:"塔",z:"ㄊㄚˇ",lv:"hard"},
+
+    {s:"兩人的默契十分＿檔。",a:"搭",z:"ㄉㄚ",lv:"hard"}
+
+  ],
+
+  "訊":[
+
+    {s:"手機傳來一則簡＿。",a:"訊",z:"ㄒㄩㄣˋ",lv:"easy"},
+
+    {s:"這則新聞傳播很＿速。",a:"迅",z:"ㄒㄩㄣˋ",lv:"easy"},
+
+    {s:"教練＿練我們基本動作。",a:"訓",z:"ㄒㄩㄣˋ",lv:"medium"},
+
+    {s:"他為人謙＿，很有禮貌。",a:"遜",z:"ㄒㄩㄣˋ",lv:"medium"},
+
+    {s:"通＿技術日新月異。",a:"訊",z:"ㄒㄩㄣˋ",lv:"hard"},
+
+    {s:"颱風季要注意＿期安全。",a:"汛",z:"ㄒㄩㄣˋ",lv:"hard"}
+
+  ],
 
   "建":[
 
@@ -7143,15 +7315,15 @@ const HOM_SENTENCES = {
 
     {s:"長＿鹿的脖子好長。",a:"頸",z:"ㄐㄧㄥˇ",lv:"easy"},
 
-    {s:"他洗完澡後，用毛巾擦＿。",a:"頸",z:"ㄐㄧㄥˇ",lv:"easy"},
-
-    {s:"口渴了，我們到＿邊打水喝。",a:"井",z:"ㄐㄧㄥˇ",lv:"medium"},
+    {s:"這口＿水又清又涼。",a:"井",z:"ㄐㄧㄥˇ",lv:"easy"},
 
     {s:"夜晚的＿色好美麗。",a:"景",z:"ㄐㄧㄥˇ",lv:"medium"},
 
-    {s:"看到火災要趕快報＿。",a:"警",z:"ㄐㄧㄥˇ",lv:"hard"},
+    {s:"看到火災要趕快報＿。",a:"警",z:"ㄐㄧㄥˇ",lv:"medium"},
 
-    {s:"這口＿水又清又涼。",a:"井",z:"ㄐㄧㄥˇ",lv:"hard"}
+    {s:"他＿然順利完成了任務。",a:"竟",z:"ㄐㄧㄥˋ",lv:"hard"},
+
+    {s:"這裡的環＿很乾淨。",a:"境",z:"ㄐㄧㄥˋ",lv:"hard"}
 
   ],
 
@@ -7218,8 +7390,6 @@ const HOM_SENTENCES = {
     {s:"桌上點了一＿油燈。",a:"盞",z:"ㄓㄢˇ",lv:"hard"}
 
   ],
-
-  // ===== 第 9 課 =====
 
   "請":[
 
@@ -7349,7 +7519,53 @@ const HOM_SENTENCES = {
 
   ],
 
-  // ===== 第 10 課 =====
+  "驗":[
+
+    {s:"這次露營是難得的體＿。",a:"驗",z:"ㄧㄢˋ",lv:"easy"},
+
+    {s:"花園裡開滿鮮＿的花朵。",a:"豔",z:"ㄧㄢˋ",lv:"easy"},
+
+    {s:"婚＿辦得很熱鬧。",a:"宴",z:"ㄧㄢˋ",lv:"medium"},
+
+    {s:"他＿倦了每天重複的工作。",a:"厭",z:"ㄧㄢˋ",lv:"medium"},
+
+    {s:"老師＿收了全班的作業。",a:"驗",z:"ㄧㄢˋ",lv:"hard"},
+
+    {s:"爺爺珍藏著一方古＿。",a:"硯",z:"ㄧㄢˋ",lv:"hard"}
+
+  ],
+
+  "邁":[
+
+    {s:"他＿開大步向前走。",a:"邁",z:"ㄇㄞˋ",lv:"easy"},
+
+    {s:"農夫收成小＿。",a:"麥",z:"ㄇㄞˋ",lv:"easy"},
+
+    {s:"他把做好的鞋拿去＿。",a:"賣",z:"ㄇㄞˋ",lv:"medium"},
+
+    {s:"醫生幫他量＿搏。",a:"脈",z:"ㄇㄞˋ",lv:"medium"},
+
+    {s:"年逾古＿的他依然健步如飛。",a:"邁",z:"ㄇㄞˋ",lv:"hard"},
+
+    {s:"我們向新的一年＿進。",a:"邁",z:"ㄇㄞˋ",lv:"hard"}
+
+  ],
+
+  "扁":[
+
+    {s:"這種魚的身體＿平。",a:"扁",z:"ㄅㄧㄢˇ",lv:"easy"},
+
+    {s:"廟門上掛著一方＿額。",a:"匾",z:"ㄅㄧㄢˇ",lv:"easy"},
+
+    {s:"河＿長滿了芒草。",a:"邊",z:"ㄅㄧㄢ",lv:"medium"},
+
+    {s:"他抽了一記響＿。",a:"鞭",z:"ㄅㄧㄢ",lv:"medium"},
+
+    {s:"他把紙盒壓得＿平的。",a:"扁",z:"ㄅㄧㄢˇ",lv:"hard"},
+
+    {s:"他找＿了整個校園。",a:"遍",z:"ㄅㄧㄢˋ",lv:"hard"}
+
+  ],
 
   "奇":[
 
@@ -7371,15 +7587,15 @@ const HOM_SENTENCES = {
 
     {s:"魔術師的表演十分奇＿。",a:"幻",z:"ㄏㄨㄢˋ",lv:"easy"},
 
-    {s:"遊樂園的布置像夢＿的城堡。",a:"幻",z:"ㄏㄨㄢˋ",lv:"easy"},
+    {s:"春天＿醒了大地。",a:"喚",z:"ㄏㄨㄢˋ",lv:"easy"},
 
-    {s:"老師用＿燈片教學。",a:"幻",z:"ㄏㄨㄢˋ",lv:"medium"},
+    {s:"他把舊手機＿成新手機。",a:"換",z:"ㄏㄨㄢˋ",lv:"medium"},
 
-    {s:"春天＿醒了大地。",a:"喚",z:"ㄏㄨㄢˋ",lv:"medium"},
+    {s:"他＿了重感冒，在家休息。",a:"患",z:"ㄏㄨㄢˋ",lv:"medium"},
 
-    {s:"他把舊手機＿成新手機。",a:"換",z:"ㄏㄨㄢˋ",lv:"hard"},
+    {s:"遊樂園的佈置像夢＿的城堡。",a:"幻",z:"ㄏㄨㄢˋ",lv:"hard"},
 
-    {s:"他＿了重感冒，在家休息。",a:"患",z:"ㄏㄨㄢˋ",lv:"hard"}
+    {s:"大掃除後，家裡＿然一新。",a:"煥",z:"ㄏㄨㄢˋ",lv:"hard"}
 
   ],
 
@@ -7387,15 +7603,15 @@ const HOM_SENTENCES = {
 
     {s:"紙飛機在空中＿轉。",a:"旋",z:"ㄒㄩㄢˊ",lv:"easy"},
 
-    {s:"風車迎風＿轉不停。",a:"旋",z:"ㄒㄩㄢˊ",lv:"easy"},
+    {s:"燈籠高高＿掛在屋簷下。",a:"懸",z:"ㄒㄩㄢˊ",lv:"easy"},
 
-    {s:"這部電影情節＿疑，結局出人意料。",a:"懸",z:"ㄒㄩㄢˊ",lv:"medium"},
+    {s:"爺爺說的＿機我聽不懂。",a:"玄",z:"ㄒㄩㄢˊ",lv:"medium"},
 
-    {s:"燈籠高高＿掛在屋簷下。",a:"懸",z:"ㄒㄩㄢˊ",lv:"medium"},
+    {s:"落葉隨著＿渦打轉。",a:"漩",z:"ㄒㄩㄢˊ",lv:"medium"},
 
-    {s:"爺爺說的＿機我聽不懂。",a:"玄",z:"ㄒㄩㄢˊ",lv:"hard"},
+    {s:"風車迎風＿轉不停。",a:"旋",z:"ㄒㄩㄢˊ",lv:"hard"},
 
-    {s:"月亮高＿在夜空中。",a:"懸",z:"ㄒㄩㄢˊ",lv:"hard"}
+    {s:"他收藏了一顆美＿。",a:"璇",z:"ㄒㄩㄢˊ",lv:"hard"}
 
   ],
 
@@ -7479,7 +7695,53 @@ const HOM_SENTENCES = {
 
   ],
 
-  // ===== 第 11 課 =====
+  "鐘":[
+
+    {s:"下課＿聲響起。",a:"鐘",z:"ㄓㄨㄥ",lv:"easy"},
+
+    {s:"他站在＿間。",a:"中",z:"ㄓㄨㄥ",lv:"easy"},
+
+    {s:"他＿於完成了作品。",a:"終",z:"ㄓㄨㄥ",lv:"medium"},
+
+    {s:"他對朋友很＿心。",a:"忠",z:"ㄓㄨㄥ",lv:"medium"},
+
+    {s:"牆上的掛＿滴答作響。",a:"鐘",z:"ㄓㄨㄥ",lv:"hard"},
+
+    {s:"這是他由＿的感謝。",a:"衷",z:"ㄓㄨㄥ",lv:"hard"}
+
+  ],
+
+  "鎚":[
+
+    {s:"爺爺用鐵＿敲打鐵片。",a:"鎚",z:"ㄔㄨㄟˊ",lv:"easy"},
+
+    {s:"裁判用木＿敲擊桌面。",a:"槌",z:"ㄔㄨㄟˊ",lv:"easy"},
+
+    {s:"柳枝＿在河面上。",a:"垂",z:"ㄔㄨㄟˊ",lv:"medium"},
+
+    {s:"他用力＿打衣服上的灰塵。",a:"捶",z:"ㄔㄨㄟˊ",lv:"medium"},
+
+    {s:"修鞋匠拿著小鐵＿敲鞋底。",a:"鎚",z:"ㄔㄨㄟˊ",lv:"hard"},
+
+    {s:"市場用的秤＿很準。",a:"錘",z:"ㄔㄨㄟˊ",lv:"hard"}
+
+  ],
+
+  "蹦":[
+
+    {s:"小精靈一＿而出。",a:"蹦",z:"ㄅㄥˋ",lv:"easy"},
+
+    {s:"他高興得又＿又跳。",a:"蹦",z:"ㄅㄥˋ",lv:"easy"},
+
+    {s:"他把橡皮筋＿得緊緊的。",a:"繃",z:"ㄅㄥ",lv:"medium"},
+
+    {s:"土石＿落堵住了山路。",a:"崩",z:"ㄅㄥ",lv:"medium"},
+
+    {s:"他嚇得一＿而起。",a:"蹦",z:"ㄅㄥˋ",lv:"hard"},
+
+    {s:"抽水＿把水抽到田裡。",a:"泵",z:"ㄅㄥˋ",lv:"hard"}
+
+  ],
 
   "背":[
 
@@ -7593,21 +7855,19 @@ const HOM_SENTENCES = {
 
   ],
 
-  // ===== 第 12 課 =====
-
   "妻":[
 
     {s:"鞋匠和＿子一起工作。",a:"妻",z:"ㄑㄧ",lv:"easy"},
 
     {s:"一週有＿天。",a:"七",z:"ㄑㄧ",lv:"easy"},
 
-    {s:"我們下＿再見。",a:"期",z:"ㄑㄧˊ",lv:"medium"},
-
     {s:"牆壁剛上過＿，好亮。",a:"漆",z:"ㄑㄧ",lv:"medium"},
+
+    {s:"我們下週＿中考，要認真準備。",a:"期",z:"ㄑㄧˊ",lv:"medium"},
 
     {s:"他們是恩愛的夫＿。",a:"妻",z:"ㄑㄧ",lv:"hard"},
 
-    {s:"爸爸和＿子一起做家事。",a:"妻",z:"ㄑㄧ",lv:"hard"}
+    {s:"做人要誠實，不可＿騙別人。",a:"欺",z:"ㄑㄧ",lv:"hard"}
 
   ],
 
@@ -7615,11 +7875,11 @@ const HOM_SENTENCES = {
 
     {s:"老鞋匠做事很有＿心。",a:"耐",z:"ㄋㄞˋ",lv:"easy"},
 
-    {s:"這種布料很＿磨。",a:"耐",z:"ㄋㄞˋ",lv:"easy"},
+    {s:"早餐喝了一杯牛＿。",a:"奶",z:"ㄋㄞˇ",lv:"easy"},
 
     {s:"他嘆了口氣，感到無＿。",a:"奈",z:"ㄋㄞˋ",lv:"medium"},
 
-    {s:"早餐喝了一杯牛＿。",a:"奶",z:"ㄋㄞˇ",lv:"medium"},
+    {s:"這種布料很＿磨。",a:"耐",z:"ㄋㄞˋ",lv:"medium"},
 
     {s:"這雙皮鞋很＿穿。",a:"耐",z:"ㄋㄞˋ",lv:"hard"},
 
@@ -7631,15 +7891,15 @@ const HOM_SENTENCES = {
 
     {s:"鞋匠用皮＿做鞋子。",a:"革",z:"ㄍㄜˊ",lv:"easy"},
 
-    {s:"這家店專賣皮＿製品。",a:"革",z:"ㄍㄜˊ",lv:"easy"},
+    {s:"這張紙畫滿了方＿。",a:"格",z:"ㄍㄜˊ",lv:"easy"},
 
-    {s:"這張紙畫滿了方＿。",a:"格",z:"ㄍㄜˊ",lv:"medium"},
+    {s:"牆壁＿開了兩個房間。",a:"隔",z:"ㄍㄜˊ",lv:"medium"},
 
-    {s:"牆壁＿開了房間。",a:"隔",z:"ㄍㄜˊ",lv:"medium"},
+    {s:"他住在頂樓的＿樓。",a:"閣",z:"ㄍㄜˊ",lv:"medium"},
 
     {s:"這條皮＿帶很耐用。",a:"革",z:"ㄍㄜˊ",lv:"hard"},
 
-    {s:"沙發是真皮＿做的。",a:"革",z:"ㄍㄜˊ",lv:"hard"}
+    {s:"公園的棚架上爬滿了＿藤。",a:"葛",z:"ㄍㄜˊ",lv:"hard"}
 
   ],
 
@@ -7647,11 +7907,11 @@ const HOM_SENTENCES = {
 
     {s:"他把做好的鞋拿去＿。",a:"賣",z:"ㄇㄞˋ",lv:"easy"},
 
-    {s:"這家店＿的鞋很耐穿。",a:"賣",z:"ㄇㄞˋ",lv:"easy"},
-
-    {s:"爺爺＿步向前，精神抖擻。",a:"邁",z:"ㄇㄞˋ",lv:"medium"},
+    {s:"爺爺＿步向前，精神抖擻。",a:"邁",z:"ㄇㄞˋ",lv:"easy"},
 
     {s:"農夫收成小＿。",a:"麥",z:"ㄇㄞˋ",lv:"medium"},
+
+    {s:"醫生幫他量＿搏。",a:"脈",z:"ㄇㄞˋ",lv:"medium"},
 
     {s:"這家商店＿各種文具。",a:"賣",z:"ㄇㄞˋ",lv:"hard"},
 
@@ -7663,15 +7923,15 @@ const HOM_SENTENCES = {
 
     {s:"有了精靈幫忙，產量增＿。",a:"倍",z:"ㄅㄟˋ",lv:"easy"},
 
-    {s:"他加＿努力，成績進步。",a:"倍",z:"ㄅㄟˋ",lv:"easy"},
+    {s:"天氣冷了，多穿一件＿心。",a:"背",z:"ㄅㄟˋ",lv:"easy"},
 
-    {s:"今年的產量比去年多一＿。",a:"倍",z:"ㄅㄟˋ",lv:"medium"},
+    {s:"請給我一＿溫開水。",a:"杯",z:"ㄅㄟ",lv:"medium"},
 
-    {s:"十的兩＿是二十。",a:"倍",z:"ㄅㄟˋ",lv:"medium"},
+    {s:"他尊敬長＿，有禮貌。",a:"輩",z:"ㄅㄟˋ",lv:"medium"},
 
-    {s:"他尊敬長＿，有禮貌。",a:"輩",z:"ㄅㄟˋ",lv:"hard"},
+    {s:"十的兩＿是二十。",a:"倍",z:"ㄅㄟˋ",lv:"hard"},
 
-    {s:"努力一＿，收穫更多。",a:"倍",z:"ㄅㄟˋ",lv:"hard"}
+    {s:"他的棉＿晒在陽台上。",a:"被",z:"ㄅㄟˋ",lv:"hard"}
 
   ],
 
@@ -7691,23 +7951,427 @@ const HOM_SENTENCES = {
 
   ],
 
+  "臨":[
+
+    {s:"歡迎光＿本店。",a:"臨",z:"ㄌㄧㄣˊ",lv:"easy"},
+
+    {s:"我的＿居很友善。",a:"鄰",z:"ㄌㄧㄣˊ",lv:"easy"},
+
+    {s:"山上的＿木很茂密。",a:"林",z:"ㄌㄧㄣˊ",lv:"medium"},
+
+    {s:"他忘了帶傘，被雨＿濕了。",a:"淋",z:"ㄌㄧㄣˊ",lv:"medium"},
+
+    {s:"珠寶＿瑯滿目，看得眼花。",a:"琳",z:"ㄌㄧㄣˊ",lv:"hard"},
+
+    {s:"大雨來＿，大家趕緊躲雨。",a:"臨",z:"ㄌㄧㄣˊ",lv:"hard"}
+
+  ],
+
+  "樓":[
+
+    {s:"這棟大＿有三十層。",a:"樓",z:"ㄌㄡˊ",lv:"easy"},
+
+    {s:"他住在三＿。",a:"樓",z:"ㄌㄡˊ",lv:"easy"},
+
+    {s:"媽媽把孩子＿在懷裡。",a:"摟",z:"ㄌㄡˇ",lv:"medium"},
+
+    {s:"屋頂＿水了，快找人修。",a:"漏",z:"ㄌㄡˋ",lv:"medium"},
+
+    {s:"他登上頂＿看風景。",a:"樓",z:"ㄌㄡˊ",lv:"hard"},
+
+    {s:"茶＿裡傳出陣陣笑聲。",a:"樓",z:"ㄌㄡˊ",lv:"hard"}
+
+  ],
+
+  "尼":[
+
+    {s:"印＿是東南亞的群島國家。",a:"尼",z:"ㄋㄧˊ",lv:"easy"},
+
+    {s:"小鳥啣來＿土築巢。",a:"泥",z:"ㄋㄧˊ",lv:"easy"},
+
+    {s:"下雨了，地上滿是＿濘。",a:"泥",z:"ㄋㄧˊ",lv:"medium"},
+
+    {s:"夜市招牌的＿虹燈很亮。",a:"霓",z:"ㄋㄧˊ",lv:"medium"},
+
+    {s:"她的小名叫＿妮。",a:"妮",z:"ㄋㄧˊ",lv:"hard"},
+
+    {s:"這座教堂名叫聖＿古拉堂。",a:"尼",z:"ㄋㄧˊ",lv:"hard"}
+
+  ],
+
+  "器":[
+
+    {s:"這種儀＿很精密。",a:"器",z:"ㄑㄧˋ",lv:"easy"},
+
+    {s:"空氣中的＿溫很高。",a:"氣",z:"ㄑㄧˋ",lv:"easy"},
+
+    {s:"爸爸開＿車上班。",a:"汽",z:"ㄑㄧˋ",lv:"medium"},
+
+    {s:"他決定放＿這個機會。",a:"棄",z:"ㄑㄧˋ",lv:"medium"},
+
+    {s:"教室裡的樂＿要愛護。",a:"器",z:"ㄑㄧˋ",lv:"hard"},
+
+    {s:"他忍不住＿不成聲。",a:"泣",z:"ㄑㄧˋ",lv:"hard"}
+
+  ],
+
+  "震":[
+
+    {s:"昨天半夜發生地＿。",a:"震",z:"ㄓㄣˋ",lv:"easy"},
+
+    {s:"這個消息＿驚了所有人。",a:"震",z:"ㄓㄣˋ",lv:"easy"},
+
+    {s:"午後下了一場＿雨。",a:"陣",z:"ㄓㄣˋ",lv:"medium"},
+
+    {s:"失敗後要＿作起來。",a:"振",z:"ㄓㄣˋ",lv:"medium"},
+
+    {s:"這個小＿很熱鬧。",a:"鎮",z:"ㄓㄣˋ",lv:"hard"},
+
+    {s:"這條水＿灌溉農田。",a:"圳",z:"ㄗㄨㄣˋ",lv:"hard"}
+
+  ],
+
+  "京":[
+
+    {s:"東＿晴空塔很高。",a:"京",z:"ㄐㄧㄥ",lv:"easy"},
+
+    {s:"＿劇是中國的傳統戲曲。",a:"京",z:"ㄐㄧㄥ",lv:"easy"},
+
+    {s:"他每天走路＿過公園。",a:"經",z:"ㄐㄧㄥ",lv:"medium"},
+
+    {s:"這顆水＿很透亮。",a:"晶",z:"ㄐㄧㄥ",lv:"medium"},
+
+    {s:"他做事很＿細。",a:"精",z:"ㄐㄧㄥ",lv:"hard"},
+
+    {s:"這個＿喜來得太突然。",a:"驚",z:"ㄐㄧㄥ",lv:"hard"}
+
+  ],
+
+  "晴":[
+
+    {s:"今天是＿朗的好天氣。",a:"晴",z:"ㄑㄧㄥˊ",lv:"easy"},
+
+    {s:"雨後天＿，彩虹出現。",a:"晴",z:"ㄑㄧㄥˊ",lv:"easy"},
+
+    {s:"他們的友＿很深厚。",a:"情",z:"ㄑㄧㄥˊ",lv:"medium"},
+
+    {s:"＿問你叫什麼名字？",a:"請",z:"ㄑㄧㄥˇ",lv:"medium"},
+
+    {s:"溪水很＿澈，看得見魚。",a:"清",z:"ㄑㄧㄥ",lv:"hard"},
+
+    {s:"這台引＿啟動了。",a:"擎",z:"ㄑㄧㄥˊ",lv:"hard"}
+
+  ],
+
+  "吉":[
+
+    {s:"＿隆坡是馬來西亞的首都。",a:"吉",z:"ㄐㄧˊ",lv:"easy"},
+
+    {s:"新年大家都說大＿大利。",a:"吉",z:"ㄐㄧˊ",lv:"easy"},
+
+    {s:"他＿著要去車站接人。",a:"急",z:"ㄐㄧˊ",lv:"medium"},
+
+    {s:"他讀五＿，功課很好。",a:"級",z:"ㄐㄧˊ",lv:"medium"},
+
+    {s:"請立＿打掃教室。",a:"即",z:"ㄐㄧˊ",lv:"hard"},
+
+    {s:"這是＿為重要的任務。",a:"極",z:"ㄐㄧˊ",lv:"hard"}
+
+  ],
+
+  "橋":[
+
+    {s:"這座＿連通河的兩岸。",a:"橋",z:"ㄑㄧㄠˊ",lv:"easy"},
+
+    {s:"我們走過天＿到對街。",a:"橋",z:"ㄑㄧㄠˊ",lv:"easy"},
+
+    {s:"他是旅居海外的華＿。",a:"僑",z:"ㄑㄧㄠˊ",lv:"medium"},
+
+    {s:"你＿，那是什麼？",a:"瞧",z:"ㄑㄧㄠˊ",lv:"medium"},
+
+    {s:"＿麥是健康的穀物。",a:"蕎",z:"ㄑㄧㄠˊ",lv:"hard"},
+
+    {s:"他＿起大拇指稱讚。",a:"翹",z:"ㄑㄧㄠˋ",lv:"hard"}
+
+  ],
+
+  "瞬":[
+
+    {s:"煙火在＿間綻放。",a:"瞬",z:"ㄕㄨㄣˋ",lv:"easy"},
+
+    {s:"他一＿間就跑得不見人影。",a:"瞬",z:"ㄕㄨㄣˋ",lv:"easy"},
+
+    {s:"祝大家事事＿利。",a:"順",z:"ㄕㄨㄣˋ",lv:"medium"},
+
+    {s:"堯＿時期是上古的盛世。",a:"舜",z:"ㄕㄨㄣˋ",lv:"medium"},
+
+    {s:"嬰兒在＿吸手指。",a:"吮",z:"ㄕㄨㄣˇ",lv:"hard"},
+
+    {s:"火車＿利抵達車站。",a:"順",z:"ㄕㄨㄣˋ",lv:"hard"}
+
+  ],
+
+  "牙":[
+
+    {s:"他每天早晚刷＿。",a:"牙",z:"ㄧㄚˊ",lv:"easy"},
+
+    {s:"春天到了，樹木發＿。",a:"芽",z:"ㄧㄚˊ",lv:"easy"},
+
+    {s:"他立志要走遍天＿。",a:"涯",z:"ㄧㄚˊ",lv:"medium"},
+
+    {s:"烏＿的叫聲很吵。",a:"鴉",z:"ㄧㄚ",lv:"medium"},
+
+    {s:"他一笑就露出潔白的＿齒。",a:"牙",z:"ㄧㄚˊ",lv:"hard"},
+
+    {s:"新＿剛冒出土就被人踩到。",a:"芽",z:"ㄧㄚˊ",lv:"hard"}
+
+  ],
+
+  "芝":[
+
+    {s:"麵包上撒了些＿麻。",a:"芝",z:"ㄓ",lv:"easy"},
+
+    {s:"＿後，我們去公園玩。",a:"之",z:"ㄓ",lv:"easy"},
+
+    {s:"小鳥停在樹＿上。",a:"枝",z:"ㄓ",lv:"medium"},
+
+    {s:"大家＿持他的想法。",a:"支",z:"ㄓ",lv:"medium"},
+
+    {s:"我＿道他今天會來。",a:"知",z:"ㄓ",lv:"hard"},
+
+    {s:"這家店的＿麻糊很香。",a:"芝",z:"ㄓ",lv:"hard"}
+
+  ],
+
+  "盜":[
+
+    {s:"警察終於抓到了那名大＿。",a:"盜",z:"ㄉㄠˋ",lv:"easy"},
+
+    {s:"這條＿路直通海邊。",a:"道",z:"ㄉㄠˋ",lv:"easy"},
+
+    {s:"他每天準＿到校。",a:"到",z:"ㄉㄠˋ",lv:"medium"},
+
+    {s:"媽媽＿了一杯水給客人。",a:"倒",z:"ㄉㄠˋ",lv:"medium"},
+
+    {s:"老師指＿我們正確的方向。",a:"導",z:"ㄉㄠˋ",lv:"hard"},
+
+    {s:"這個江洋大＿終於落網。",a:"盜",z:"ㄉㄠˋ",lv:"hard"}
+
+  ],
+
+  "困":[
+
+    {s:"他遇到＿難，仍不放棄。",a:"困",z:"ㄎㄨㄣˋ",lv:"easy"},
+
+    {s:"＿蟲在草叢裡跳來跳去。",a:"昆",z:"ㄎㄨㄣ",lv:"easy"},
+
+    {s:"他被大雨＿在山屋裡。",a:"困",z:"ㄎㄨㄣˋ",lv:"medium"},
+
+    {s:"他把紙箱＿綁好。",a:"捆",z:"ㄎㄨㄣˇ",lv:"medium"},
+
+    {s:"太極拳講究乾＿調和。",a:"坤",z:"ㄎㄨㄣ",lv:"hard"},
+
+    {s:"他睡得很飽，一點也不＿倦。",a:"困",z:"ㄎㄨㄣˋ",lv:"hard"}
+
+  ],
+
+  "龐":[
+
+    {s:"這隻鯨魚體型＿大。",a:"龐",z:"ㄆㄤˊ",lv:"easy"},
+
+    {s:"他坐在我＿邊。",a:"旁",z:"ㄆㄤˊ",lv:"easy"},
+
+    {s:"秋天是吃＿蟹的季節。",a:"螃",z:"ㄆㄤˊ",lv:"medium"},
+
+    {s:"他用＿秤量出體重。",a:"磅",z:"ㄅㄤˋ",lv:"medium"},
+
+    {s:"＿大的建築令人驚嘆。",a:"龐",z:"ㄆㄤˊ",lv:"hard"},
+
+    {s:"馬路＿種了一排樹。",a:"旁",z:"ㄆㄤˊ",lv:"hard"}
+
+  ],
+
+  "搓":[
+
+    {s:"他用手＿揉眼睛。",a:"搓",z:"ㄘㄨㄛ",lv:"easy"},
+
+    {s:"這個答案是＿的。",a:"錯",z:"ㄘㄨㄛˋ",lv:"easy"},
+
+    {s:"他把兩人的照片＿合在一起。",a:"撮",z:"ㄘㄨㄛ",lv:"medium"},
+
+    {s:"雙方正在＿商細節。",a:"磋",z:"ㄘㄨㄛ",lv:"medium"},
+
+    {s:"他用力＿洗衣服。",a:"搓",z:"ㄘㄨㄛ",lv:"hard"},
+
+    {s:"做事要小心，不要＿誤。",a:"錯",z:"ㄘㄨㄛˋ",lv:"hard"}
+
+  ],
+
+  "榮":[
+
+    {s:"他獲得表揚，全家都感到＿耀。",a:"榮",z:"ㄖㄨㄥˊ",lv:"easy"},
+
+    {s:"這道題很＿易。",a:"容",z:"ㄖㄨㄥˊ",lv:"easy"},
+
+    {s:"雪在陽光下＿化了。",a:"融",z:"ㄖㄨㄥˊ",lv:"medium"},
+
+    {s:"池邊開著粉紅的芙＿。",a:"蓉",z:"ㄖㄨㄥˊ",lv:"medium"},
+
+    {s:"這件外套的＿毛很柔軟。",a:"絨",z:"ㄖㄨㄥˊ",lv:"hard"},
+
+    {s:"大樹枝葉＿茂，綠意盎然。",a:"榮",z:"ㄖㄨㄥˊ",lv:"hard"}
+
+  ],
+
+  "富":[
+
+    {s:"他家很＿有。",a:"富",z:"ㄈㄨˋ",lv:"easy"},
+
+    {s:"他＿了訂金。",a:"付",z:"ㄈㄨˋ",lv:"easy"},
+
+    {s:"這份文件要＿上照片。",a:"附",z:"ㄈㄨˋ",lv:"medium"},
+
+    {s:"他要＿責這項工作。",a:"負",z:"ㄈㄨˋ",lv:"medium"},
+
+    {s:"＿女節要送媽媽禮物。",a:"婦",z:"ㄈㄨˋ",lv:"hard"},
+
+    {s:"這座山＿藏豐富的礦產。",a:"富",z:"ㄈㄨˋ",lv:"hard"}
+
+  ],
+
+  "遍":[
+
+    {s:"山坡上＿地開滿了花。",a:"遍",z:"ㄅㄧㄢˋ",lv:"easy"},
+
+    {s:"天氣＿冷了，要多穿衣服。",a:"變",z:"ㄅㄧㄢˋ",lv:"easy"},
+
+    {s:"這樣做很方＿。",a:"便",z:"ㄅㄧㄢˋ",lv:"medium"},
+
+    {s:"他很會＿別顏色。",a:"辨",z:"ㄅㄧㄢˋ",lv:"medium"},
+
+    {s:"兩隊正在進行＿論比賽。",a:"辯",z:"ㄅㄧㄢˋ",lv:"hard"},
+
+    {s:"他找＿了整個校園。",a:"遍",z:"ㄅㄧㄢˋ",lv:"hard"}
+
+  ],
+
+  "謎":[
+
+    {s:"他猜中了這道＿語。",a:"謎",z:"ㄇㄧˊ",lv:"easy"},
+
+    {s:"小狗在森林裡＿路了。",a:"迷",z:"ㄇㄧˊ",lv:"easy"},
+
+    {s:"這個案件充滿＿團。",a:"謎",z:"ㄇㄧˊ",lv:"medium"},
+
+    {s:"他努力＿補過去的缺失。",a:"彌",z:"ㄇㄧˊ",lv:"medium"},
+
+    {s:"＿底終於揭曉了。",a:"謎",z:"ㄇㄧˊ",lv:"hard"},
+
+    {s:"他看得入＿，忘了時間。",a:"迷",z:"ㄇㄧˊ",lv:"hard"}
+
+  ],
+
+  "敲":[
+
+    {s:"他輕輕＿門。",a:"敲",z:"ㄑㄧㄠ",lv:"easy"},
+
+    {s:"他＿悄地走進教室。",a:"悄",z:"ㄑㄧㄠˇ",lv:"easy"},
+
+    {s:"工人用鐵＿挖土。",a:"鍬",z:"ㄑㄧㄠ",lv:"medium"},
+
+    {s:"他＿起二郎腿。",a:"蹺",z:"ㄑㄧㄠ",lv:"medium"},
+
+    {s:"他用力＿打鼓面。",a:"敲",z:"ㄑㄧㄠ",lv:"hard"},
+
+    {s:"耶誕老人坐著雪＿來送禮。",a:"橇",z:"ㄑㄧㄠ",lv:"hard"}
+
+  ],
+
+  "嘖":[
+
+    {s:"大家＿嘖稱奇。",a:"嘖",z:"ㄗㄜˊ",lv:"easy"},
+
+    {s:"這件事是他的＿任。",a:"責",z:"ㄗㄜˊ",lv:"easy"},
+
+    {s:"教室裡有許多規＿。",a:"則",z:"ㄗㄜˊ",lv:"medium"},
+
+    {s:"他很難選＿哪一件。",a:"擇",z:"ㄗㄜˊ",lv:"medium"},
+
+    {s:"雨後留下了一片沼＿。",a:"澤",z:"ㄗㄜˊ",lv:"hard"},
+
+    {s:"他忍不住發出嘖＿的讚嘆。",a:"嘖",z:"ㄗㄜˊ",lv:"hard"}
+
+  ],
+
+  "足":[
+
+    {s:"弟弟最愛踢＿球。",a:"足",z:"ㄗㄨˊ",lv:"easy"},
+
+    {s:"這是一個很大的家＿。",a:"族",z:"ㄗㄨˊ",lv:"easy"},
+
+    {s:"他不＿夠細心。",a:"足",z:"ㄗㄨˊ",lv:"medium"},
+
+    {s:"熊貓愛吃＿子。",a:"竹",z:"ㄓㄨˊ",lv:"medium"},
+
+    {s:"象棋裡的小＿只能前進。",a:"卒",z:"ㄗㄨˊ",lv:"hard"},
+
+    {s:"他心滿意＿地離開。",a:"足",z:"ㄗㄨˊ",lv:"hard"}
+
+  ],
+
+  "蹈":[
+
+    {s:"他們表演了一支＿蹈。",a:"蹈",z:"ㄉㄠˋ",lv:"easy"},
+
+    {s:"他＿達了目的地。",a:"到",z:"ㄉㄠˋ",lv:"easy"},
+
+    {s:"這條＿路很寬。",a:"道",z:"ㄉㄠˋ",lv:"medium"},
+
+    {s:"這個強＿被警察抓住了。",a:"盜",z:"ㄉㄠˋ",lv:"medium"},
+
+    {s:"他不小心跌＿了。",a:"倒",z:"ㄉㄠˇ",lv:"hard"},
+
+    {s:"全班手舞足＿地慶祝。",a:"蹈",z:"ㄉㄠˋ",lv:"hard"}
+
+  ],
+
+  "內":[
+
+    {s:"他的＿心很平靜。",a:"內",z:"ㄋㄟˋ",lv:"easy"},
+
+    {s:"＿心充滿感謝。",a:"內",z:"ㄋㄟˋ",lv:"easy"},
+
+    {s:"＿個問題很難回答。",a:"那",z:"ㄋㄚˋ",lv:"medium"},
+
+    {s:"學校接＿了新同學。",a:"納",z:"ㄋㄚˋ",lv:"medium"},
+
+    {s:"室＿要保持整潔。",a:"內",z:"ㄋㄟˋ",lv:"hard"},
+
+    {s:"他從＿心感到快樂。",a:"內",z:"ㄋㄟˋ",lv:"hard"}
+
+  ],
+
   "靈":[
 
     {s:"這個小精＿會做鞋子。",a:"靈",z:"ㄌㄧㄥˊ",lv:"easy"},
 
-    {s:"他的耳朵很＿敏。",a:"靈",z:"ㄌㄧㄥˊ",lv:"easy"},
-
-    {s:"上課鐘＿響了。",a:"鈴",z:"ㄌㄧㄥˊ",lv:"medium"},
+    {s:"上課＿聲響了。",a:"鈴",z:"ㄌㄧㄥˊ",lv:"easy"},
 
     {s:"他考了＿分，很難過。",a:"零",z:"ㄌㄧㄥˊ",lv:"medium"},
 
-    {s:"奶奶的年＿已經八十了。",a:"齡",z:"ㄌㄧㄥˊ",lv:"hard"},
+    {s:"奶奶的年＿已經八十了。",a:"齡",z:"ㄌㄧㄥˊ",lv:"medium"},
 
-    {s:"她有個機＿的小腦袋。",a:"靈",z:"ㄌㄧㄥˊ",lv:"hard"}
+    {s:"他的耳朵很＿敏。",a:"靈",z:"ㄌㄧㄥˊ",lv:"hard"},
 
-  ]
+    {s:"她口齒＿俐，很會說話。",a:"伶",z:"ㄌㄧㄥˊ",lv:"hard"}
+
+  ],
 
 };
+
+
+
+
 
 
 
@@ -8090,25 +8754,118 @@ function pickOne(arr){return arr[Math.floor(Math.random()*arr.length)];}
 
 
 
+/* ── v31：各課出題倍率（第8課生字／語詞每項出 2 題） ── */
+/* ── v32：每輪固定 10 題，題庫全部出完前不重複 ── */
+const QUIZ_PER_ROUND = 10;
+
+/* 一般抽題：每輪 cap 題，同一輪內不重複；題庫出完才開新一輪 */
+function quizPickRound(unit, pool, idOf, want, groupOf, chooseFn){
+  const cap = Math.min(want || QUIZ_PER_ROUND, pool.length);
+  if(!(cap > 0)) return [];
+  const keyOf = function(x){ return String(idOf(x)); };
+  const grpOf = function(x){ return groupOf ? String(groupOf(x)) : keyOf(x); };
+  let used = v17BankUsed(unit).map(String);
+  if(used.length >= pool.length){ v17BankClear(unit); used = []; }
+  const avail = pool.filter(function(x){ return used.indexOf(keyOf(x)) < 0; });
+  // 先盡量讓同一輪答案不重複；湊不滿就直接取未出過的句子
+  const takeDistinct = function(list, need){
+    const out = [], seen = {};
+    for(let i = 0; i < list.length && out.length < need; i++){
+      const g = grpOf(list[i]);
+      if(seen[g]) continue;
+      seen[g] = 1; out.push(list[i]);
+    }
+    if(out.length < need){
+      const taken = out.slice();
+      for(let i = 0; i < list.length && out.length < need; i++){
+        if(taken.indexOf(list[i]) < 0) out.push(list[i]);
+      }
+    }
+    return out;
+  };
+  const choose = function(list, need){
+    return chooseFn ? chooseFn(list, need) : takeDistinct(list, need);
+  };
+  let picked = choose(shuffle(avail), cap);
+  if(picked.length < cap){
+    // 本輪未出過的題目真的不夠 10 題 → 開新一輪補滿（本輪內仍不重複）
+    v17BankClear(unit);
+    const have2 = picked.map(keyOf);
+    const rest2 = shuffle(pool.filter(function(x){ return have2.indexOf(keyOf(x)) < 0; }));
+    let add = choose(rest2, cap - picked.length);
+    if(add.length < cap - picked.length){
+      const have3 = picked.concat(add).map(keyOf);
+      const rest3 = shuffle(pool.filter(function(x){ return have3.indexOf(keyOf(x)) < 0; }));
+      add = add.concat(rest3.slice(0, cap - picked.length - add.length));
+    }
+    picked = picked.concat(add);
+  }
+  v17BankMark(unit, picked.map(keyOf));
+  return picked;
+}
+
+/* 綜合測驗用：先濾掉已出過的，再依難度配額挑題（保持難易度下拉功能） */
+function quizPickBalancedRound(unit, pool, idOf, want){
+  const cap = Math.min(want || QUIZ_PER_ROUND, pool.length);
+  if(!(cap > 0)) return [];
+  const keyOf = function(x){ return String(idOf(x)); };
+  let used = v17BankUsed(unit).map(String);
+  if(used.length >= pool.length){ v17BankClear(unit); used = []; }
+  const fresh = pool.filter(function(x){ return used.indexOf(keyOf(x)) < 0; });
+  let picked;
+  if(fresh.length >= cap){
+    picked = pickBalanced(fresh, cap);
+  }else{
+    picked = pickBalanced(fresh, fresh.length);
+    const have = picked.map(keyOf);
+    const rest = pool.filter(function(x){ return have.indexOf(keyOf(x)) < 0; });
+    picked = picked.concat(pickBalanced(rest, cap - picked.length));
+    v17BankClear(unit);
+  }
+  v17BankMark(unit, picked.map(keyOf));
+  return picked;
+}
+
+/* 依難易度配額挑題（同音字綜合測驗用） */
+function pickByLevel(pool, cap){
+  const by = {easy:[], medium:[], hard:[]};
+  shuffle(pool).forEach(function(q){ (by[q.level] || by.medium).push(q); });
+  const tgt = scaleTargets(diffTargets10(), cap);
+  let picked = [];
+  ['easy','medium','hard'].forEach(function(lv){ picked = picked.concat(by[lv].splice(0, Math.min(tgt[lv], by[lv].length))); });
+  while(picked.length < cap){
+    let bk = null;
+    for(const lv of ['hard','medium','easy']) if(by[lv].length > 0){ bk = lv; break; }
+    if(!bk) break;
+    picked.push(by[bk].shift());
+  }
+  return picked;
+}
+
+
 /* ── 生字測驗：完整句子 ＋ 注音提示，填入正確生字（1字） ── */
 
 function buildCharQuiz(n,L){
 
-  const items=shuffle(L.chars.map((c,i)=>({...c,idx:i,ss:(c.ss||[]).filter(s=>s.indexOf("＿")>=0).length?(c.ss||[]).filter(s=>s.indexOf("＿")>=0):(c.ss||[]).slice(0,1)})));
+  const pool=[];
+  L.chars.forEach((c,ci)=>{
+    const ss=(c.ss||[]).filter(s=>s.indexOf("＿")>=0);
+    const use=ss.length?ss:(c.ss||[]).slice(0,1);
+    use.forEach((sen,k)=>pool.push({ch:c.ch,zy:c.zy,_ss:sen,_idx:ci+"#"+k}));
+  });
   const v17Unit='cq-'+n+'-r0';
-  let v17Used=v17BankUsed(v17Unit);
-  if(v17Used.length>=items.length)v17BankClear(v17Unit),v17Used=[];
-  const v17BankLeft=Math.max(0,items.length-v17BankUsed(v17Unit).length);
+  const items=quizPickRound(v17Unit,pool,function(x){return x._idx;},QUIZ_PER_ROUND,function(x){return x.ch;});
+  const v17BankLeft=Math.max(0,pool.length-v17BankUsed(v17Unit).length);
 
   const qs=items.map((c,i)=>{
 
-    const sentence=pickOne(c.ss);
+    const sentence=c._ss;
 
     const display=sentence.replace("＿",zyBoxes(c.zy,L.color));
 
     return `
 
-    <div class="quiz-card" id="cq-${n}-${i}" data-bank-id="${c.idx}">
+    <div class="quiz-card" id="cq-${n}-${i}" data-bank-id="${c._idx}">
 
       <span class="q-num" style="background:${L.color}">${i+1}</span>
 
@@ -8287,9 +9044,9 @@ function buildVocabQuizRange(n,L,r){
   ls.forEach(function(m){
 
     LESSONS[m].vocab.forEach(function(v){
-
-      pool.push({w:v.w,zy:v.zy,m:v.m,ss:v.ss,_lesson:m,_id:m+':'+v.w});
-
+      const ssAll=(v.ss||[]).filter(function(s){ return s.indexOf('＿')>=0; });
+      const ss=ssAll.length?ssAll:(v.ss||[]).slice(0,1);
+      pool.push({w:v.w,zy:v.zy,m:v.m,ss:ss,_lesson:m,_id:m+':'+v.w});
     });
 
   });
@@ -8438,23 +9195,27 @@ function buildVocabQuiz(n,L){
 
   if(rq>=2)return buildVocabQuizRange(n,L,rq);
 
-  const items=shuffle(L.vocab.map((v,i)=>({...v,idx:i})));
+  const pool=[];
+  L.vocab.forEach((v,vi)=>{
+    const ss=(v.ss||[]).filter(s=>s.indexOf("＿")>=0);
+    const use=ss.length?ss:(v.ss||[]).slice(0,1);
+    use.forEach((sen,k)=>pool.push({w:v.w,zy:v.zy,_ss:sen,_idx:vi+"#"+k}));
+  });
   const v17Unit='vq-'+n+'-r0';
-  let v17Used=v17BankUsed(v17Unit);
-  if(v17Used.length>=items.length)v17BankClear(v17Unit),v17Used=[];
-  const v17BankLeft=Math.max(0,items.length-v17BankUsed(v17Unit).length);
+  const items=quizPickRound(v17Unit,pool,function(x){return x._idx;},QUIZ_PER_ROUND,function(x){return x.w;});
+  const v17BankLeft=Math.max(0,pool.length-v17BankUsed(v17Unit).length);
 
   const qs=items.map((v,i)=>{
 
     const len=v.w.length;
 
-    const sentence=pickOne(v.ss);
+    const sentence=v._ss;
 
     const display=sentence.replace("＿",zyBoxes(v.zy,L.color));
 
     return `
 
-    <div class="quiz-card" id="vq-${n}-${i}" data-bank-id="${v.idx}">
+    <div class="quiz-card" id="vq-${n}-${i}" data-bank-id="${v._idx}">
 
       <span class="q-num" style="background:${L.color}">${i+1}</span>
 
@@ -8491,57 +9252,39 @@ function buildVocabQuiz(n,L){
 /* ── 同音字測驗：完整句子 ＋ 注音提示，填入正確的字（1字） ── */
 
 function buildHomophoneQuiz(n,L){
-
-  const rq=getLessonRange('hq',n);
-
-  if(rq>=2)return buildHomophoneQuizRange(n,L,rq);
+  /* v30 fix: 改以 HOM_QUESTION_BANK 為題源, 每題自帶正確答案(同組內含不同同音字) */
+  buildHomQuestionBank();
   const v17Unit='hq-'+n+'-r0';
-  let v17Used=v17BankUsed(v17Unit);
-  if(v17Used.length>=L.quiz.length)v17BankClear(v17Unit),v17Used=[];
-  const v17BankLeft=Math.max(0,L.quiz.length-v17BankUsed(v17Unit).length);
-
-  const qs=L.quiz.map((q,i)=>{
-
-    const sentence=pickOne(q.qs);
-
-    const hit=HOM_SENTENCE_MAP[sentence];
-
-    const sentAns=hit?hit.a:q.ans;
-
-    const sentZy=hit?hit.z:q.zy;
-
-    const display=sentence.replace("＿",zyBoxes(sentZy,L.color));
-
+  const LNum=Number(n);
+  const pool=HOM_QUESTION_BANK.filter(function(q){ return Number(q.lesson)===LNum; });
+  const picked=quizPickRound(v17Unit,pool,function(q){ return q.lesson+':'+q.text; },QUIZ_PER_ROUND,function(q){ return q.ans; });
+  const v17BankLeft=Math.max(0,pool.length-v17BankUsed(v17Unit).length);
+  const CC=L.color;
+  const qs=picked.map(function(q,i){
+    const levelLabel=q.level==='easy'?'\ud83d\udfe2 \u7c21\u55ae':q.level==='medium'?'\ud83d\udfe1 \u4e2d\u7b49':'\ud83d\udd34 \u56f0\u96e3';
+    const levelColor=q.level==='easy'?'#22c55e':q.level==='medium'?'#f59e0b':'#ef4444';
+    const display=q.text.replace("\uff3f",zyBoxes(q.zy,CC));
+    const optsHtml=q.opts.map(function(o){ return '<option value="'+o+'">'+o+'</option>'; }).join('');
     return `
-
-    <div class="quiz-card" id="hq-${n}-${i}" data-bank-id="${i}">
-
-      <span class="q-num" style="background:${L.color}">${i+1}</span>
-
+    <div class="quiz-card" id="hq-${n}-${i}">
+      <span class="q-num" style="background:${levelColor}">${i+1}</span>
+      <span style="display:inline-block;margin-left:6px;padding:2px 10px;border-radius:12px;font-size:.8em;font-weight:700;color:#fff;background:${levelColor}">${levelLabel}</span>
       <span class="q-text">${display}</span>
-
-      <div class="fill-row">
-
-        <input class="fill-input" style="--lesson-color:${L.color};width:80px" maxlength="1"
-
-               data-ans="${sentAns}" data-exp="${encodeURIComponent(q.exp)}" id="hqi-${n}-${i}"
-
-               onkeydown="if(event.key==='Enter')checkFill('hq',${n},${i})">
-
-        <button class="submit-btn" style="background:${L.color}" onclick="checkFill('hq',${n},${i})">確認</button>
-
+      <div class="fill-row" style="margin-top:12px">
+        <select class="math-select hom-select" id="hqi-${n}-${i}"
+                data-ans="${q.ans}" data-exp="${encodeURIComponent(q.exp)}"
+                data-qtype="choice" data-level="${q.level}"
+                onchange="if(this.value)checkFill('hq',${n},${i})"
+                style="border-color:${CC};min-width:180px;color:#333;background:#fff5f5">
+          <option value="">\u2500\u2500 \u8acb\u9078\u64c7 \u2500\u2500</option>
+          ${optsHtml}
+        </select>
       </div>
-
       <div class="q-result" id="hqr-${n}-${i}"></div>
-
     </div>`;
-
   }).join("");
-
-  return rangeBarHTML('hq',n,0,L.color)+`<div class="quiz-area" data-total="${L.quiz.length}" data-type="hq" data-lesson="${n}" data-bank-left="${v17BankLeft}" data-bank-unit="${v17Unit}">
-
-    ${qs}${scoreHTML(n,"hq",L.color)}</div>`;
-
+  return rangeBarHTML('hq',n,0,CC)+`<div class="quiz-area" data-total="${picked.length}" data-type="hq" data-lesson="${n}" data-bank-left="${v17BankLeft}" data-bank-unit="${v17Unit}">
+    ${qs}${scoreHTML(n,"hq",CC)}</div>`;
 }
 
 
@@ -8935,8 +9678,35 @@ const IDIOMS=[
   {name:"令人陶醉",def:"美好得讓人深深著迷，快樂得像喝醉一樣。",group:3,les:"課外延伸",src:"延伸",emoji:"🎵😌",illus:"像聽到好聽的音樂，整個人輕飄飄的，閉著眼睛跟著搖擺，捨不得停下來。"},
   {name:"屏氣凝神",def:"暫時閉住呼吸，集中精神，形容非常專注。",group:3,les:"課外延伸",src:"延伸",emoji:"🤫👀",illus:"像在玩一二三木頭人，大家閉住呼吸、瞪大眼睛，一動也不敢動！"},
   {name:"餘音繞樑",def:"形容歌聲或音樂優美，結束後還像在耳邊迴響。",group:3,les:"課外延伸",src:"延伸",emoji:"🎼🏠",illus:"好聽的歌聲像小精靈，在屋樑上繞啊繞，唱完好久還記得那個旋律。"},
-  {name:"同心協力",def:"大家同一條心，團結一致共同努力。",group:3,les:"課外延伸",src:"延伸",emoji:"🤝💪",illus:"像拔河比賽大家一起喊「一、二、殺！」使出全部力氣，團結一定贏！"},
-  {name:"無比堅定",def:"意志非常堅定，一點也不動搖。",group:1,les:"第 1 課 水陸小高手",src:"課本",emoji:"🪨💪",illus:"像大樹把根深深扎進土裡，風吹雨打也搖不動，意志比石頭還堅固！"},
+  {name:"同心協力",def:"大家同一條心，團結一致共同努力。",group:3,les:"課外延伸",src:"延伸",emoji:"🤝💪",illus:"像拔河比賽大家一起喊「一、二、殺！」使出全部力氣，團結一定贏！"},,
+
+{name:"居高臨下",def:"占據高處，俯視低處；形容處於有利的地位。",group:3,les:"第 8 課 建築界的長頸鹿",src:"延伸",emoji:"⛰️👀",illus:"站在高樓頂往下看，整條街一目了然，就像老鷹從天上盯著地上，位置超有利！"},
+
+{name:"臨渴掘井",def:"口渴了才挖井；比喻平時不做準備，事到臨頭才想辦法。",group:3,les:"第 8 課 建築界的長頸鹿",src:"延伸",emoji:"🕳️🥵",illus:"考試前一天才翻書拚命背，就像口渴了才開始挖井，來不及啦！平時就要準備。"},
+
+{name:"近水樓台",def:"靠近水邊的樓台先得到月光；比喻因接近而先得到好處。",group:3,les:"第 8 課 建築界的長頸鹿",src:"延伸",emoji:"🌊🏮",illus:"住得離圖書館最近的同學，總是第一個借到熱門漫畫，這就是近水樓台先得月！"},
+
+{name:"同舟共濟",def:"同坐一條船過河；比喻同心協力，共渡難關。",group:3,les:"第 8 課 建築界的長頸鹿",src:"延伸",emoji:"🚣🌊",illus:"全班就像同一條船上的人，遇到風浪更要互相幫忙，一起划到岸邊！"},
+
+{name:"聚沙成塔",def:"把沙子聚集成塔；比喻積少成多。",group:3,les:"第 8 課 建築界的長頸鹿",src:"延伸",emoji:"🏜️🗼",illus:"每天存一塊錢，一年就有三百六十五塊；每天背一個單字，一年就會很多字！"},
+
+{name:"拾人牙慧",def:"撿別人說過的話當自己的意見；比喻抄襲或套用別人的說法。",group:3,les:"第 10 課 奇幻旋律",src:"延伸",emoji:"🦷💬",illus:"作文都抄別人的句子當自己的想法，就像撿別人吃剩的東西，要自己想才厲害！"},
+
+{name:"掩耳盜鈴",def:"捂住耳朵去偷鈴鐺；比喻自己欺騙自己。",group:3,les:"第 10 課 奇幻旋律",src:"延伸",emoji:"🔔🙈",illus:"偷吃餅乾前把耳朵摀住，以為別人聽不到，其實大家都看見了，只是騙自己！"},
+
+{name:"欣欣向榮",def:"草木茂盛生長；比喻事業蓬勃發展。",group:3,les:"第 10 課 奇幻旋律",src:"延伸",emoji:"🌱🌞",illus:"春天一到，小草大樹都拚命長高長綠，整座山綠油油，充滿生命力！"},
+
+{name:"學富五車",def:"讀過的書能裝滿五輛車；形容學問淵博。",group:3,les:"第 10 課 奇幻旋律",src:"延伸",emoji:"📚🚚",illus:"讀的書多到要五輛車才載得完，腦袋像一座圖書館，問什麼都知道！"},
+
+{name:"洗心革面",def:"清除壞思想，改過自新。",group:3,les:"第 12 課 老鞋匠和小精靈",src:"延伸",emoji:"🧼❤️",illus:"以前調皮搗蛋的哥哥下定決心改過，像把心洗乾淨一樣，變成好孩子！"},
+
+{name:"事半功倍",def:"花一半的力氣，得到雙倍的效果；形容做事得法，效率高。",group:3,les:"第 12 課 老鞋匠和小精靈",src:"延伸",emoji:"⚡📈",illus:"先畫好重點再讀書，花一小時等於別人讀兩小時，方法對了輕鬆又有效！"},
+
+{name:"旁敲側擊",def:"從旁側面暗示或詢問，不直接說出本意。",group:3,les:"第 12 課 老鞋匠和小精靈",src:"延伸",emoji:"🥁🤫",illus:"想知道媽媽買了什麼禮物，不直接問，卻故意說「我最近好像缺一雙襪子」，這就是旁敲側擊！"},
+
+{name:"豐衣足食",def:"穿的吃的都很充足；形容生活富裕。",group:3,les:"第 12 課 老鞋匠和小精靈",src:"延伸",emoji:"🍚👕",illus:"衣櫃滿滿、飯碗深深，不愁吃穿的日子，就是最幸福的豐衣足食！"},
+
+{name:"無比堅定",def:"意志非常堅定，一點也不動搖。",group:1,les:"第 1 課 水陸小高手",src:"課本",emoji:"🪨💪",illus:"像大樹把根深深扎進土裡，風吹雨打也搖不動，意志比石頭還堅固！"},
   {name:"爭吵不休",def:"不停爭吵，誰也不讓誰。",group:1,les:"第 2 課 下課以後",src:"課本",emoji:"🗣️💢",illus:"像兩隻小鴨子搶一塊餅乾，你一句我一句，吵個不停。"},
   {name:"一掃而空",def:"一下子全部清除乾淨，什麼也不剩。",group:1,les:"第 2 課 下課以後",src:"課本",emoji:"🧹💨",illus:"像大颱風把桌子上的落葉一口氣全吹走，桌面馬上乾乾淨淨！"},
   {name:"爭先恐後",def:"搶著往前，深怕落在別人後面。",group:1,les:"第 2 課 下課以後",src:"課本",emoji:"🏃‍♂️🏃‍♀️",illus:"像鐘聲一響，同學們衝向操場，你推我擠，都想當第一名！"},
@@ -8949,7 +9719,7 @@ const IDIOMS=[
   {name:"千變萬化",def:"變化非常多又很快。",group:2,les:"第 6 課 攀登生命的高峰",src:"課本",emoji:"🎭✨",illus:"像天上的雲，一下子變小狗、一下子變棉花糖，永遠猜不到下一秒變什麼！"},
   {name:"緩緩前進",def:"慢慢地向前行進。",group:2,les:"第 6 課 攀登生命的高峰",src:"課本",emoji:"🐢⛰️",illus:"像登山隊一步一步慢慢往上爬，雖然慢，卻離山頂越來越近！"},
   {name:"不知所措",def:"慌張得不知道該怎麼辦。",group:2,les:"第 6 課 攀登生命的高峰",src:"課本",emoji:"😵‍💫🤷",illus:"像第一次上台演講，忘記詞又找不到稿子，手腳都不知道要放哪裡！"},
-  {name:"耳目一新",def:"聽到、看到全新的樣子，感覺非常清新愉快。",group:1,les:"第 1 課 水陸小高手",src:"課本",emoji:"🎪✨",illus:"像走進剛布置好的教室，窗戶亮晶晶、牆上貼滿新作品，整個人都精神起來了！"},
+  {name:"耳目一新",def:"聽到、看到全新的樣子，感覺非常清新愉快。",group:1,les:"第 1 課 水陸小高手",src:"課本",emoji:"🎪✨",illus:"像走進剛佈置好的教室，窗戶亮晶晶、牆上貼滿新作品，整個人都精神起來了！"},
   {name:"輾轉反側",def:"躺在床上翻來覆去，睡不著覺。",group:1,les:"第 1 課 水陸小高手",src:"課本",emoji:"🛏️🔄",illus:"考試前太緊張，在床上翻過來、翻過去，怎麼睡都睡不著！"},
   {name:"躍然紙上",def:"描寫得非常生動，好像在紙上跳動一樣。",group:1,les:"第 1 課 水陸小高手",src:"課本",emoji:"📄🐴",illus:"像畫家筆下的駿馬，栩栩如生，好像下一秒就會從紙上跑出來！"},
   {name:"心煩意亂",def:"心裡煩躁，思緒亂糟糟的。",group:1,les:"第 1 課 水陸小高手",src:"課本",emoji:"😤🌀",illus:"像作業寫不完、電視又太吵，腦袋裡好像有一團亂線，靜不下心來。"},
@@ -9082,7 +9852,7 @@ const IDIOM_BANK=[
   {s:"老師提醒多次，他仍然＿＿＿＿。",ans:"視而不見"},
   {s:"交通號誌＿＿＿＿，非常危險。",ans:"視而不見"},
   // 千篇一律 ×5
-  {s:"這排房子造形＿＿＿＿，一點也不特別。",ans:"千篇一律"},
+  {s:"這排房子造型＿＿＿＿，一點也不特別。",ans:"千篇一律"},
   {s:"作文內容＿＿＿＿，缺少創意。",ans:"千篇一律"},
   {s:"他寫的賀卡＿＿＿＿，都是同樣的句子。",ans:"千篇一律"},
   {s:"商店的裝潢＿＿＿＿，容易看膩。",ans:"千篇一律"},
@@ -9197,17 +9967,7 @@ const IDIOM_BANK=[
   // 不同凡響 ×3
   {s:"他的鋼琴演奏＿＿＿＿，贏得滿堂彩。",ans:"不同凡響"},
   {s:"這場科學展覽的成果＿＿＿＿。",ans:"不同凡響"},
-  {s:"妹妹的畫作充滿創意，果然＿＿＿＿。",ans:"不同凡響"},
-
-  // v30：新增重點練習題
-  {s:"每天練習寫字，字體越來越工整，真是＿＿＿＿。",ans:"熟能生巧"},
-  {s:"音樂會結束後，優美的旋律仍讓人覺得＿＿＿＿。",ans:"餘音繞樑"},
-  {s:"大家一起整理教室，＿＿＿＿很快就完成了。",ans:"同心協力"},
-  {s:"登山隊伍＿＿＿＿，終於走到山頂。",ans:"翻山越嶺"},
-  {s:"舞臺上的燈光和服裝＿＿＿＿，十分漂亮。",ans:"五彩繽紛"},
-  {s:"小明回答問題時＿＿＿＿，全班都安靜聽著。",ans:"屏氣凝神"},
-  {s:"山谷裡景色太美，讓遊客＿＿＿＿。",ans:"令人陶醉"},
-  {s:"園遊會各種表演接連登場，真是＿＿＿＿。",ans:"多采多姿"}
+  {s:"妹妹的畫作充滿創意，果然＿＿＿＿。",ans:"不同凡響"}
 ];
 // ═══ 7~12 課題庫：1 個課本成語＋6 個延伸成語 ×5＝35 題 ═══
 const IDIOM_BANK712=[
@@ -9252,7 +10012,85 @@ const IDIOM_BANK712=[
   {s:"全班＿＿＿＿，一下子就把教室打掃乾淨了。",ans:"同心協力"},
   {s:"拔河比賽要＿＿＿＿，才有可能獲勝。",ans:"同心協力"},
   {s:"全家＿＿＿＿，一個下午就把倉庫整理好了。",ans:"同心協力"},
-  {s:"只要我們＿＿＿＿，一定能幫小鳥找到新家。",ans:"同心協力"}
+  {s:"只要我們＿＿＿＿，一定能幫小鳥找到新家。",ans:"同心協力"},
+  // 居高臨下 ×5
+  {s:"從這座山＿＿＿＿，可以俯瞰整個城市。",ans:"居高臨下"},
+  {s:"老鷹＿＿＿＿地盯著草叢裡的兔子。",ans:"居高臨下"},
+  {s:"這座堡壘＿＿＿＿，敵人很難攻下。",ans:"居高臨下"},
+  {s:"他站在高樓頂端，＿＿＿＿地觀察四周。",ans:"居高臨下"},
+  {s:"＿＿＿＿的位置讓守軍占了上風。",ans:"居高臨下"},
+  // 臨渴掘井 ×5
+  {s:"考試前一天才讀書，簡直是＿＿＿＿。",ans:"臨渴掘井"},
+  {s:"平時不做準備，事到臨頭才想辦法，就是＿＿＿＿。",ans:"臨渴掘井"},
+  {s:"我們要未雨綢繆，不要＿＿＿＿。",ans:"臨渴掘井"},
+  {s:"＿＿＿＿的作法往往來不及補救。",ans:"臨渴掘井"},
+  {s:"媽媽告訴我，別等口渴了才挖井，不要＿＿＿＿。",ans:"臨渴掘井"},
+  // 近水樓台 ×5
+  {s:"＿＿＿＿先得月，向陽花木易為春。",ans:"近水樓台"},
+  {s:"他家就住在書店樓上，真是＿＿＿＿。",ans:"近水樓台"},
+  {s:"因為靠得近而先得到好處，就像＿＿＿＿。",ans:"近水樓台"},
+  {s:"他是班長的鄰居，可以說是＿＿＿＿。",ans:"近水樓台"},
+  {s:"＿＿＿＿，他比別人更容易得到消息。",ans:"近水樓台"},
+  // 同舟共濟 ×5
+  {s:"大家＿＿＿＿，一起度過難關。",ans:"同舟共濟"},
+  {s:"颱風來襲，村民們＿＿＿＿搶救家園。",ans:"同舟共濟"},
+  {s:"我們像＿＿＿＿的夥伴，要互相幫忙。",ans:"同舟共濟"},
+  {s:"遇到困難時，＿＿＿＿才能渡過難關。",ans:"同舟共濟"},
+  {s:"全班同學＿＿＿＿，贏得了拔河比賽。",ans:"同舟共濟"},
+  // 聚沙成塔 ×5
+  {s:"每天存一點錢，＿＿＿＿，就能買到心愛的書。",ans:"聚沙成塔"},
+  {s:"＿＿＿＿積少成多，日積月累就有大收穫。",ans:"聚沙成塔"},
+  {s:"他每天背五個單字，＿＿＿＿，英文越來越好。",ans:"聚沙成塔"},
+  {s:"節約要從小處做起，＿＿＿＿，積少成多。",ans:"聚沙成塔"},
+  {s:"學習要像＿＿＿＿一樣，一點一滴累積。",ans:"聚沙成塔"},
+  // 拾人牙慧 ×5
+  {s:"作文要有自己的想法，不要＿＿＿＿。",ans:"拾人牙慧"},
+  {s:"他總是＿＿＿＿，說的都是別人的話。",ans:"拾人牙慧"},
+  {s:"動腦想出自己的答案，不要＿＿＿＿。",ans:"拾人牙慧"},
+  {s:"這篇文章全是＿＿＿＿，缺乏創意。",ans:"拾人牙慧"},
+  {s:"老師鼓勵我們獨立思考，別＿＿＿＿。",ans:"拾人牙慧"},
+  // 掩耳盜鈴 ×5
+  {s:"把鬧鐘關掉繼續睡，簡直是＿＿＿＿。",ans:"掩耳盜鈴"},
+  {s:"＿＿＿＿是自欺欺人的行為。",ans:"掩耳盜鈴"},
+  {s:"他以為遮住眼睛別人就看不到，真是＿＿＿＿。",ans:"掩耳盜鈴"},
+  {s:"考試作弊還以為老師沒發現，就像＿＿＿＿。",ans:"掩耳盜鈴"},
+  {s:"別再＿＿＿＿了，事實是不會改變的。",ans:"掩耳盜鈴"},
+  // 欣欣向榮 ×5
+  {s:"春天來了，花草樹木＿＿＿＿。",ans:"欣欣向榮"},
+  {s:"這片＿＿＿＿的森林，充滿生命力。",ans:"欣欣向榮"},
+  {s:"改革開放後，經濟＿＿＿＿。",ans:"欣欣向榮"},
+  {s:"花園裡百花盛開，一片＿＿＿＿的景象。",ans:"欣欣向榮"},
+  {s:"他的生意愈做愈好，＿＿＿＿。",ans:"欣欣向榮"},
+  // 學富五車 ×5
+  {s:"老師＿＿＿＿，什麼問題都難不倒他。",ans:"學富五車"},
+  {s:"他博覽群書，可謂＿＿＿＿。",ans:"學富五車"},
+  {s:"爺爺＿＿＿＿，是我們家的活字典。",ans:"學富五車"},
+  {s:"想要＿＿＿＿，就要天天讀書。",ans:"學富五車"},
+  {s:"這位＿＿＿＿的學者演講時全場肅靜。",ans:"學富五車"},
+  // 洗心革面 ×5
+  {s:"他決定＿＿＿＿，重新做人。",ans:"洗心革面"},
+  {s:"經過老師的開導，他＿＿＿＿，不再搗蛋。",ans:"洗心革面"},
+  {s:"＿＿＿＿的機會人人都有，只要肯改過。",ans:"洗心革面"},
+  {s:"出獄後，他＿＿＿＿，認真工作。",ans:"洗心革面"},
+  {s:"下定決心＿＿＿＿，把壞習慣都改掉。",ans:"洗心革面"},
+  // 事半功倍 ×5
+  {s:"好的學習方法讓我們＿＿＿＿。",ans:"事半功倍"},
+  {s:"事先規畫，做事才能＿＿＿＿。",ans:"事半功倍"},
+  {s:"用對工具，工作＿＿＿＿。",ans:"事半功倍"},
+  {s:"有了小精靈幫忙，鞋匠工作＿＿＿＿。",ans:"事半功倍"},
+  {s:"善用時間管理，讀書效果＿＿＿＿。",ans:"事半功倍"},
+  // 旁敲側擊 ×5
+  {s:"偵探＿＿＿＿，終於問出事情的真相。",ans:"旁敲側擊"},
+  {s:"他不直接問，而是＿＿＿＿地打聽消息。",ans:"旁敲側擊"},
+  {s:"媽媽＿＿＿＿，想知道我考試的分數。",ans:"旁敲側擊"},
+  {s:"記者用＿＿＿＿的方式採訪，讓受訪者放鬆。",ans:"旁敲側擊"},
+  {s:"老師＿＿＿＿地提醒同學要誠實。",ans:"旁敲側擊"},
+  // 豐衣足食 ×5
+  {s:"努力工作，才能過著＿＿＿＿的生活。",ans:"豐衣足食"},
+  {s:"＿＿＿＿是古代人最大的願望。",ans:"豐衣足食"},
+  {s:"這個村莊土地肥沃，居民＿＿＿＿。",ans:"豐衣足食"},
+  {s:"勤勞的雙手讓全家＿＿＿＿。",ans:"豐衣足食"},
+  {s:"太平盛世人人＿＿＿＿，安居樂業。",ans:"豐衣足食"}
 ];
 // 兩套成語測驗設定（各自從題庫抽 10 題，滿分解鎖小遊戲機制不變）
 const IQ_SETS={
@@ -9387,19 +10225,21 @@ function buildIdiomTabs(){
     idiomTabBar.appendChild(btn);
   });
 
-  // ── 1~6課成語解說：每課獨立，不再將多課合併 ──
+  // ── 1~6課成語解說 page ──
+  const g1=IDIOMS.filter(d=>d.group===1);
+  const g2=IDIOMS.filter(d=>d.group===2);
   const p1=document.createElement("div");
   p1.className="page";p1.id="page-idiom16";
-  const idiomLessonGroups={};
-  IDIOMS.filter(d=>d.group===1 || d.group===2).forEach(d=>{
-    const m=String(d.les||"").match(/第\s*(\d+)\s*課/);
-    const lesson=m?Number(m[1]):null;
-    if(lesson && lesson>=1 && lesson<=6){ if(!idiomLessonGroups[lesson])idiomLessonGroups[lesson]=[]; idiomLessonGroups[lesson].push(d); }
-  });
-  p1.innerHTML=`<div class="idiom-section">
-    <div class="lesson-banner" style="background:linear-gradient(135deg,#f472b6,#a855f7)"><h2>📖 第 1～6 課成語解說</h2><div>依課次分開整理；每課只顯示該課成語</div></div>
-    ${[1,2,3,4,5,6].map(n=>`<section class="idiom-lesson-block"><h3 class="idiom-group-title">第 ${n} 課</h3>${(idiomLessonGroups[n]||[]).length?idiomLessonGroups[n].map(idiomCard).join(""):'<p class="idiom-empty">目前檔案沒有標記此課的成語資料。</p>'}</section>`).join("")}
-  </div>`;
+  p1.innerHTML=`
+    <div class="idiom-section">
+      <div class="lesson-banner" style="background:linear-gradient(135deg,#f472b6,#a855f7)">
+        <h2>📖 1~6課成語解說</h2><div>第 1～6 課 課本成語（共 31 個）</div>
+      </div>
+      <div class="idiom-group-title">第 1～2 課</div>
+      ${g1.map(idiomCard).join("")}
+      <div class="idiom-group-title">第 3～6 課</div>
+      ${g2.map(idiomCard).join("")}
+    </div>`;
   idiomMain.appendChild(p1);
 
   // ── 1~6課成語測驗 page ──
@@ -9502,9 +10342,9 @@ function newIdiomQuiz(mode){
 }
 // ════════════════ 7-12課 綜合測驗 ════════════════
 
-const COMBINED_PER_TYPE = 15;
+const COMBINED_PER_TYPE = QUIZ_PER_ROUND;
 
-const COMBINED_TOTAL = 75;
+const COMBINED_TOTAL = QUIZ_PER_ROUND * 3;
 
 const COMBINED_COLOR = "#ff6f91";
 
@@ -9539,7 +10379,7 @@ function buildCombinedTab(){
     page.innerHTML=`
   <div class="lesson-banner" style="background:${g.gradient}">
     <h2>${g.banner}</h2>
-    <div>生字測驗、語詞測驗、同音字測驗，每種 15 題，共 45 題</div>
+    <div>生字測驗、語詞測驗、同音字測驗，每次各 10 題（題庫輪完才重複）</div>
   </div>
   <div class="section-tabs">
     <button class="sec-btn active" style="--lesson-color:${g.color};border-color:${g.color}" onclick="switchCombinedSec('${id}','charQuiz',this)">✏️ 生字測驗</button>
@@ -9638,21 +10478,24 @@ function generateCombinedQuizzes(mode){
   LSN.forEach(n=>{
     L=LESSONS[n];
     L.chars.forEach(c=>{
-      allChars.push({...c,_lesson:n,_diff:classifyDifficulty(c,'char')});
+      const _diff=classifyDifficulty(c,'char');
+      const _ssAll=(c.ss||[]).filter(s=>s.indexOf('＿')>=0);
+      const _ss=_ssAll.length?_ssAll:(c.ss||[]).slice(0,1);
+      // 每個例句各算一題（題庫輪完前不重複）
+      _ss.forEach(function(sen,k){
+        allChars.push({ch:c.ch,zy:c.zy,def:c.def,_ss:sen,_lesson:n,_diff:_diff,_id:n+':'+c.ch+':'+k});
+      });
     });
   });
-  const charPicked=pickBalanced(allChars,COMBINED_PER_TYPE);
+  const v17UnitCq=mode+'-cq';
+  const charPicked=quizPickBalancedRound(v17UnitCq,allChars,function(c){ return c._id; },COMBINED_PER_TYPE);
   {
-    const v17Unit=mode+'-cq';
-    const v17PoolIds=allChars.map(function(c){ return c._lesson+':'+c.ch; });
-    let v17Used=v17BankUsed(v17Unit);
-    if(v17Used.length>=v17PoolIds.length)v17BankClear(v17Unit),v17Used=[];
-    v17BankMark(v17Unit,charPicked.map(function(c){ return c._lesson+':'+c.ch; }));
-    var v17BankLeft=Math.max(0,v17PoolIds.length-v17BankUsed(v17Unit).length);
+    const v17PoolIds=allChars.map(function(c){ return c._id; });
+    var v17BankLeft=Math.max(0,v17PoolIds.length-v17BankUsed(v17UnitCq).length);
     v17PendingBankLeft['cq']=v17BankLeft;
   }
   const charHTML=charPicked.map((c,i)=>{
-    const sentence=pickOne(c.ss);
+    const sentence=c._ss;
     const display=sentence.replace("＿",zyBoxes(c.zy,CC));
     const levelLabel=c._diff==='easy'?'🟢 簡單':c._diff==='medium'?'🟡 中等':'🔴 困難';
     const levelColor=c._diff==='easy'?'#22c55e':c._diff==='medium'?'#f59e0b':'#ef4444';
@@ -9679,22 +10522,24 @@ function generateCombinedQuizzes(mode){
   LSN.forEach(n=>{
     L=LESSONS[n];
     L.vocab.forEach(v=>{
-      allVocab.push({...v,_lesson:n,_diff:classifyDifficulty(v,'vocab')});
+      const _diff=classifyDifficulty(v,'vocab');
+      const _ssAll=(v.ss||[]).filter(s=>s.indexOf('＿')>=0);
+      const _ss=_ssAll.length?_ssAll:(v.ss||[]).slice(0,1);
+      _ss.forEach(function(sen,k){
+        allVocab.push({w:v.w,zy:v.zy,m:v.m,_ss:sen,_lesson:n,_diff:_diff,_id:n+':'+v.w+':'+k});
+      });
     });
   });
-  const vocabPicked=pickBalanced(allVocab,COMBINED_PER_TYPE);
+  const v17UnitVq=mode+'-vq';
+  const vocabPicked=quizPickBalancedRound(v17UnitVq,allVocab,function(v){ return v._id; },COMBINED_PER_TYPE);
   {
-    const v17Unit=mode+'-vq';
-    const v17PoolIds=allVocab.map(function(v){ return v._lesson+':'+v.w; });
-    let v17Used=v17BankUsed(v17Unit);
-    if(v17Used.length>=v17PoolIds.length)v17BankClear(v17Unit),v17Used=[];
-    v17BankMark(v17Unit,vocabPicked.map(function(v){ return v._lesson+':'+v.w; }));
-    var v17BankLeft=Math.max(0,v17PoolIds.length-v17BankUsed(v17Unit).length);
+    const v17PoolIds=allVocab.map(function(v){ return v._id; });
+    var v17BankLeft=Math.max(0,v17PoolIds.length-v17BankUsed(v17UnitVq).length);
     v17PendingBankLeft['vq']=v17BankLeft;
   }
   const vocabHTML=vocabPicked.map((v,i)=>{
     const len=v.w.length;
-    const sentence=pickOne(v.ss);
+    const sentence=v._ss;
     const display=sentence.replace("＿",zyBoxes(v.zy,CC));
     const levelLabel=v._diff==='easy'?'🟢 簡單':v._diff==='medium'?'🟡 中等':'🔴 困難';
     const levelColor=v._diff==='easy'?'#22c55e':v._diff==='medium'?'#f59e0b':'#ef4444';
@@ -9720,29 +10565,12 @@ function generateCombinedQuizzes(mode){
   // ── 同音字測驗（每字6題題庫，依課程範圍抽題） ──
   buildHomQuestionBank();
   const homPool=HOM_QUESTION_BANK.filter(q=>LSN.includes(q.lesson));
-  const homEasy=shuffle(homPool.filter(q=>q.level==='easy'));
-  const homMed=shuffle(homPool.filter(q=>q.level==='medium'));
-  const homHard=shuffle(homPool.filter(q=>q.level==='hard'));
-  // 15題依「題目難易度」下拉選單換算（隨機 5/4/6、進階 2/4/9、高深 0/0/15）；
-  // 某難度不足時由最難的剩題優先遞補補滿
-  const homTargets=scaleTargets(diffTargets10(),15);
-  const homPools={easy:homEasy,medium:homMed,hard:homHard};
-  let homPicked=[];
-  for(const lv of ['easy','medium','hard']){
-    homPicked=homPicked.concat(homPools[lv].splice(0,Math.min(homTargets[lv],homPools[lv].length)));
-  }
-  while(homPicked.length<15&&(homPools.easy.length||homPools.medium.length||homPools.hard.length)){
-    let bk=null;
-    for(const lv of ['hard','medium','easy']) if(homPools[lv].length>0){bk=lv;break;}
-    homPicked=homPicked.concat(homPools[bk].splice(0,1));
-  }
+  const v17UnitHq=mode+'-hq';
+  // v32：每輪 10 題，依難易度下拉配額；題庫出完前不重複
+  const homPicked=quizPickRound(v17UnitHq,homPool,function(q){ return q.lesson+':'+q.text; },COMBINED_PER_TYPE,function(q){ return q.ans; },pickByLevel);
   {
-    const v17Unit=mode+'-hq';
     const v17PoolIds=homPool.map(function(q){ return q.lesson+':'+q.text; });
-    let v17Used=v17BankUsed(v17Unit);
-    if(v17Used.length>=v17PoolIds.length)v17BankClear(v17Unit),v17Used=[];
-    v17BankMark(v17Unit,homPicked.map(function(q){ return q.lesson+':'+q.text; }));
-    var v17BankLeft=Math.max(0,v17PoolIds.length-v17BankUsed(v17Unit).length);
+    var v17BankLeft=Math.max(0,v17PoolIds.length-v17BankUsed(v17UnitHq).length);
     v17PendingBankLeft['hq']=v17BankLeft;
   }
   const homHTML=homPicked.map((q,i)=>{
@@ -9772,7 +10600,7 @@ function generateCombinedQuizzes(mode){
       ${questionHTML}
     </div>`;
   }).join("");
-  document.getElementById("sec-"+mode+"-homQuiz").innerHTML=`<div class="quiz-area" data-total="${homPicked.length}" data-type="hq" data-lesson="${mode}" data-bank-left="${v17PendingBankLeft.hq||0}">${homHTML}${scoreHTML(mode,"hq",CC)}<div id="hq-${mode}-game-btn" style="display:none;text-align:center;margin:18px 0"><button class="reset-btn" style="background:linear-gradient(135deg,#facc15,${CC});font-size:1.15rem;padding:14px 36px" onclick="openGameSelect()">🎮 15 題全對！進入小遊戲</button></div></div>`;
+  document.getElementById("sec-"+mode+"-homQuiz").innerHTML=`<div class="quiz-area" data-total="${homPicked.length}" data-type="hq" data-lesson="${mode}" data-bank-left="${v17PendingBankLeft.hq||0}">${homHTML}${scoreHTML(mode,"hq",CC)}<div id="hq-${mode}-game-btn" style="display:none;text-align:center;margin:18px 0"><button class="reset-btn" style="background:linear-gradient(135deg,#facc15,${CC});font-size:1.15rem;padding:14px 36px" onclick="openGameSelect()">🎮 全對！進入小遊戲</button></div></div>`;
 }
 // ════════════════ v11 新增：綜合測驗頁籤 + 排名表系統 ════════════════
 
@@ -9841,14 +10669,22 @@ function csBuildPool(type,ls){
   if(type==='csq'||type==='cmix'){
     ls.forEach(function(n){
       LESSONS[n].chars.forEach(function(c){
-        pool.push({kind:'cq',ch:c.ch,zy:c.zy,ss:c.ss,_lesson:n,_id:'c'+n+':'+c.ch});
+        const ssAll=(c.ss||[]).filter(function(s){ return s.indexOf('＿')>=0; });
+        const ss=ssAll.length?ssAll:(c.ss||[]).slice(0,1);
+        ss.forEach(function(sen,k){
+          pool.push({kind:'cq',ch:c.ch,zy:c.zy,ss:ss,_sen:sen,_lesson:n,_id:'c'+n+':'+c.ch+':'+k});
+        });
       });
     });
   }
   if(type==='cvq'||type==='cmix'){
     ls.forEach(function(n){
       LESSONS[n].vocab.forEach(function(v){
-        pool.push({kind:'vq',w:v.w,zy:v.zy,ss:v.ss,_lesson:n,_id:'v'+n+':'+v.w});
+        const ssAll=(v.ss||[]).filter(function(s){ return s.indexOf('＿')>=0; });
+        const ss=ssAll.length?ssAll:(v.ss||[]).slice(0,1);
+        ss.forEach(function(sen,k){
+          pool.push({kind:'vq',w:v.w,zy:v.zy,ss:ss,_sen:sen,_lesson:n,_id:'v'+n+':'+v.w+':'+k});
+        });
       });
     });
   }
@@ -9883,23 +10719,34 @@ function csPick(type,r){
   const ls=csLessons(r);
   const key=csUsedKey(type,r);
   const pool=csBuildPool(type,ls);
-  const used=csGetUsed(key);
-  let fresh=shuffle(pool.filter(function(p){ return used.indexOf(p._id)<0; }));
+  if(!pool.length) return [];
+  const cap=Math.min(CS_COUNT,pool.length);
+  const used=csGetUsed(key).map(String);
+  let fresh=shuffle(pool.filter(function(p){ return used.indexOf(String(p._id))<0; }));
   if(fresh.length===0){ csClearUsed(key); fresh=shuffle(pool.slice()); }
-  if(type==='cmix'){
+  const pickFor=function(list,n){
+    if(type!=='cmix') return list.splice(0,Math.min(n,list.length));
     const byKind={cq:[],vq:[],hq:[],idiom:[]};
-    fresh.forEach(function(p){ byKind[p.kind].push(p); });
-    const picked=[];
-    while(picked.length<CS_COUNT){
+    list.forEach(function(p){ (byKind[p.kind]||byKind.cq).push(p); });
+    const out=[];
+    while(out.length<n){
       let added=false;
       ['cq','vq','hq','idiom'].forEach(function(kk){
-        if(picked.length<CS_COUNT&&byKind[kk].length){ picked.push(byKind[kk].shift()); added=true; }
+        if(out.length<n&&byKind[kk].length){ out.push(byKind[kk].shift()); added=true; }
       });
       if(!added)break;
     }
-    return picked;
+    return out;
+  };
+  let picked=pickFor(fresh,cap);
+  if(picked.length<cap){
+    // v32：剩餘不足一輪 → 開新一輪補滿（本輪內仍不重複）
+    csClearUsed(key);
+    const have=picked.map(function(p){ return String(p._id); });
+    const rest=shuffle(pool.filter(function(p){ return have.indexOf(String(p._id))<0; }));
+    picked=picked.concat(pickFor(rest,cap-picked.length));
   }
-  return fresh.splice(0,Math.min(CS_COUNT,fresh.length));
+  return picked;
 }
 
 function csRangeBarHTML(type){
@@ -9980,7 +10827,7 @@ function csRender(type){
       <div class="q-result" id="csr-${type}-${i}"></div>
     </div>`;
     }else{
-      const sentence=pickOne(p.ss);
+      const sentence=p._sen||pickOne(p.ss||["＿"]);
       const display=sentence.replace("＿",zyBoxes(p.zy,CC));
       const isVq=p.kind==='vq';
       const ans=isVq?p.w:p.ch;
@@ -10050,8 +10897,8 @@ const CS_HUB_ID='csHub';
 const CS_HUB_MEMBERS=['combined16','combined712','csq','cvq','chq','chqi','cmix'];
 
 const CS_HUB_CARDS={
-  combined16:{emoji:'📝',label:'1-6課綜合',desc:'第 1～6 課 生字・語詞・同音字，每種 15 題共 45 題',grad:'linear-gradient(135deg,#ff9a56,#ff6f91)'},
-  combined712:{emoji:'📝',label:'7-12課綜合',desc:'第 7～12 課 生字・語詞・同音字，每種 15 題共 45 題',grad:'linear-gradient(135deg,#f472b6,#a855f7)'},
+  combined16:{emoji:'📝',label:'1-6課綜合',desc:'第 1～6 課 生字・語詞・同音字，每次各 10 題',grad:'linear-gradient(135deg,#ff9a56,#ff6f91)'},
+  combined712:{emoji:'📝',label:'7-12課綜合',desc:'第 7～12 課 生字・語詞・同音字，每次各 10 題',grad:'linear-gradient(135deg,#f472b6,#a855f7)'},
   csq:{emoji:'✏️',label:'綜合生字測驗',desc:'全 12 課範圍可選，每次 10 題填入生字',grad:'linear-gradient(135deg,#0ea5e9,#38bdf8)'},
   cvq:{emoji:'📋',label:'綜合語詞測驗',desc:'全 12 課範圍可選，每次 10 題填入語詞',grad:'linear-gradient(135deg,#14b8a6,#2dd4bf)'},
   chq:{emoji:'🎯',label:'綜合同音字測驗（選擇）',desc:'下拉選單選出正確同音字，每次 10 題',grad:'linear-gradient(135deg,#f59e0b,#fbbf24)'},
@@ -19687,102 +20534,142 @@ function openRaidenWithPwd(startWave){
 
 </script>
 
-<!-- v27b+v27c：手機自製下拉選項面板（原生 picker 字體無法控制 → 自製 UI 完全可控）
-     套用 27.html 下拉面板架構；保留 28.html 顯示題目標題與填空提示的功能。 -->
-<div id="m27-picker" style="display:none;position:fixed;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,.45);z-index:2147483000;align-items:flex-end;">
-  <div id="m27-picker-box" style="width:100%;max-height:70%;background:#fff;border-radius:20px 20px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -6px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;">
-    <div id="m27-picker-title" style="font-size:20px;font-weight:800;color:#1e293b;text-align:center;padding:4px 0 10px;font-family:var(--font)">請選擇</div>
-    <div id="m27-picker-list" style="overflow-y:auto;-webkit-overflow-scrolling:touch;"></div>
-    <button id="m27-picker-cancel" style="margin-top:10px;border:none;border-radius:14px;padding:14px;font-size:20px;font-weight:700;background:#e2e8f0;color:#334155;font-family:var(--font)">取消</button>
-  </div>
-</div>
-<style>
-#m27-picker-list .m27-opt{display:block;width:100%;text-align:left;border:none;border-bottom:1px solid #f1f5f9;background:#fff;padding:16px 18px;font-size:22px;font-weight:700;color:#1e293b;font-family:var(--font);cursor:pointer}
-#m27-picker-list .m27-opt:active{background:#dbeafe}
-#m27-picker-list .m27-opt.current{background:#eff6ff;color:#1d4ed8}
-@media(max-width:600px){#m27-picker-list .m27-opt{font-size:24px;padding:18px}}
-</style>
 <script>
+// ═══ m28-picker：iOS 下拉選單自製大字體面板（三件套） ═══
 (function(){
-  var picker=document.getElementById("m27-picker");
-  var list=document.getElementById("m27-picker-list");
-  var title=document.getElementById("m27-picker-title");
-  var cur=null;
+  'use strict';
+  // 面板 CSS
+  var css = ''
+    + '#m28-picker-mask{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9800;display:none}'
+    + '#m28-picker-mask.active{display:block}'
+    + '#m28-picker{position:fixed;left:0;right:0;bottom:0;z-index:9900;background:#fff;'
+    + 'border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.25);display:none;'
+    + 'flex-direction:column;max-height:72vh;padding:14px 14px calc(14px + env(safe-area-inset-bottom));'
+    + 'font-family:inherit}'
+    + '#m28-picker.active{display:flex}'
+    + '#m28-picker-title{text-align:center;font-size:1.35rem;font-weight:700;color:#334155;padding:2px 0 12px;line-height:1.4;}'
+    + '#m28-picker-list{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1}'
+    + '.m28-opt{display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:14px 16px;'
+    + 'font-size:30px;font-weight:normal;line-height:1.35;color:#1e293b;background:#f8fafc;'
+    + 'border:2px solid #e2e8f0;border-radius:14px;cursor:pointer;text-align:left;'
+    + '-webkit-user-select:none;user-select:none}'
+    + '.m28-opt:active{background:#e0e7ff;border-color:#818cf8}'
+    + '#m28-picker-cancel{margin-top:10px;width:100%;padding:12px;font-size:1.2rem;font-weight:700;'
+    + 'color:#64748b;background:#f1f5f9;border:none;border-radius:12px;cursor:pointer}'
+    + '@supports (padding: max(0px)){#m28-picker{padding-bottom:max(14px,env(safe-area-inset-bottom))}}';
+  var st = document.createElement('style');
+  st.textContent = css;
+  document.head.appendChild(st);
+
+  // 面板 DOM
+  var mask = document.createElement('div');
+  mask.id = 'm28-picker-mask';
+  var panel = document.createElement('div');
+  panel.id = 'm28-picker';
+  panel.innerHTML = '<div id="m28-picker-title"></div><div id="m28-picker-list"></div>'
+    + '<button id="m28-picker-cancel" type="button">取消</button>';
+  document.body.appendChild(mask);
+  document.body.appendChild(panel);
+  var list = panel.querySelector('#m28-picker-list');
+  var title = panel.querySelector('#m28-picker-title');
+  var curSel = null;
+  var isOpen = false;   // 防抖：面板開啟中不重複觸發
+
+  function closePicker(){
+    panel.classList.remove('active');
+    mask.classList.remove('active');
+    curSel = null;
+    isOpen = false;
+  }
+  mask.addEventListener('pointerdown', function(e){ e.preventDefault(); closePicker(); }, {passive:false});
+  panel.querySelector('#m28-picker-cancel').addEventListener('pointerdown', function(e){
+    e.preventDefault(); closePicker();
+  }, {passive:false});
+
   function openPicker(sel){
-    if(!sel||sel.disabled)return;
-    cur=sel;
-    // 保留 28.html 的功能：面板標題顯示該測驗題目。
-    var card=sel.closest(".quiz-card")||sel.closest(".idiom-quiz-card");
-    var qt=card?(card.querySelector(".q-text")||card.querySelector(".iq-text")):null;
-    if(!qt){
-      var row=sel.closest(".fill-row")||sel.parentElement;
-      var walk=row?row.previousElementSibling:null;
-      while(walk&&!qt){
-        qt=walk.querySelector?(walk.querySelector(".q-text")||walk.querySelector(".iq-text")):null;
-        walk=walk.previousElementSibling;
+    curSel = sel;
+    isOpen = true;
+    // 標題：顯示該題題目（各科卡容器/題目 class 不同：.quiz-card>.q-text、.idiom-quiz-card>.iq-text）
+    var card = sel.closest('.quiz-card') || sel.closest('.idiom-quiz-card');
+    var qt = card ? (card.querySelector('.q-text') || card.querySelector('.iq-text')) : null;
+    if (!qt) {
+      // 後備：向上/向下找鄰近的題目文字節點
+      var row = sel.closest('.fill-row') || sel.parentElement;
+      var walk = row ? row.previousElementSibling : null;
+      while (walk && !qt) {
+        qt = walk.querySelector ? (walk.querySelector('.q-text') || walk.querySelector('.iq-text')) : null;
+        walk = walk.previousElementSibling;
       }
     }
-    if(qt){
-      var qtClone=qt.cloneNode(true);
-      Array.prototype.forEach.call(qtClone.querySelectorAll("select"),function(n){
-        n.parentNode.replaceChild(document.createTextNode("＿＿＿＿"),n);
+    if (qt) {
+      var qtClone = qt.cloneNode(true);
+      // 題目中的 inline <select>（填空處）與注音小框 → 保留空格：以底線「＿＿＿＿」提示
+      Array.prototype.forEach.call(qtClone.querySelectorAll('select'), function(n){
+        var ph = document.createTextNode('＿＿＿＿');
+        n.parentNode.replaceChild(ph, n);
       });
-      Array.prototype.forEach.call(qtClone.querySelectorAll(".blank-box,.zy-box,.zyb"),function(n){
-        var zyTxt=n.textContent.trim();
-        n.parentNode.replaceChild(document.createTextNode(zyTxt?("＿"+zyTxt+"＿"):"＿＿＿＿"),n);
+      // 注音提示框（.blank-box/.zy-box/.zyb）→ 以底線包住注音：「＿ㄊㄡˊ＿」（保留填空語感與提示）
+      Array.prototype.forEach.call(qtClone.querySelectorAll('.blank-box,.zy-box,.zyb'), function(n){
+        var zyTxt = n.textContent.trim();
+        var ph = document.createTextNode(zyTxt ? ('＿' + zyTxt + '＿') : '＿＿＿＿');
+        n.parentNode.replaceChild(ph, n);
       });
-      var txt=(qtClone.textContent||"").replace(/[ \t]+/g," ").replace(/\n+/g," ").trim();
-      title.textContent=txt||"請選擇答案";
-    }else if(sel.classList.contains("diff-select")){
-      title.textContent="題目難易度";
-    }else{
-      title.textContent="請選擇答案";
+      var txt = (qtClone.textContent || '').replace(/[ \t]+/g, ' ').replace(/\n+/g, ' ').trim();
+      title.textContent = txt || '請選擇答案';
+    } else if (sel.classList.contains('diff-select')) {
+      title.textContent = '題目難易度';
+    } else {
+      title.textContent = '請選擇答案';
     }
-    list.innerHTML="";
-    Array.prototype.forEach.call(sel.options,function(o){
-      if(o.value==="")return;
-      var btn=document.createElement("button");
-      btn.type="button";btn.className="m27-opt";btn.textContent=o.textContent;
-      if(sel.value===o.value)btn.classList.add("current");
-      btn.addEventListener("click",function(){
-        sel.value=o.value;
-        closePicker();
-        try{sel.dispatchEvent(new Event("change",{bubbles:true}));}catch(e){
-          var ev=document.createEvent("HTMLEvents");ev.initEvent("change",true,false);sel.dispatchEvent(ev);
+    list.innerHTML = '';
+    Array.prototype.forEach.call(sel.options, function(op, i){
+      if (!op.value) return;  // 跳過「── 請選擇 ──」
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'm28-opt';
+      b.setAttribute('data-val', op.value);
+      b.textContent = op.textContent;
+      b.addEventListener('pointerdown', function(e){
+        e.preventDefault(); e.stopPropagation();
+        var v = b.getAttribute('data-val');
+        if (curSel) {
+          curSel.value = v;
+          // 同步觸發原判分（onchange 即答即解）
+          curSel.dispatchEvent(new Event('change', {bubbles:true}));
         }
-      });
-      list.appendChild(btn);
+        closePicker();
+      }, {passive:false});
+      list.appendChild(b);
     });
-    picker.style.display="flex";
-    document.body.style.overflow="hidden";
+    panel.classList.add('active');
+    mask.classList.add('active');
   }
-  function closePicker(){
-    picker.style.display="none";document.body.style.overflow="";
-    if(cur){try{cur.blur();}catch(e){}}
-    cur=null;
-  }
-  document.getElementById("m27-picker-cancel").addEventListener("click",closePicker);
-  picker.addEventListener("click",function(e){if(e.target===picker)closePicker();});
-  function isMobile(){return window.matchMedia("(max-width:600px)").matches;}
-  function intercept(sel){if(sel&&!sel.disabled&&isMobile()){try{sel.blur();}catch(e){}openPicker(sel);}}
-  document.addEventListener("pointerdown",function(e){
-    var sel=e.target.closest&&e.target.closest("select");
-    if(sel&&isMobile()){
-      e.preventDefault();e.stopPropagation();
-      if(picker.style.display!=="flex")intercept(sel);
-    }
-  },true);
-  document.addEventListener("click",function(e){
-    var sel=e.target.closest&&e.target.closest("select");
-    if(sel&&isMobile()){
-      e.preventDefault();e.stopPropagation();
-      if(picker.style.display!=="flex")intercept(sel);
-    }
-  },true);
+
+  // 三件套核心：pointerdown capture 最早攔截（原生視窗開啟前）
+  document.addEventListener('pointerdown', function(e){
+    var sel = e.target && e.target.closest ? e.target.closest('select') : null;
+    if (!sel) return;
+    if (isOpen && curSel === sel) return;   // 防抖
+    e.preventDefault();          // 1) 阻止 iOS 開原生視窗
+    try { sel.blur(); } catch(_) {}      // 2) 萬一已開，立即收合
+    openPicker(sel);             // 3) 同步開自製面板（無 setTimeout）
+  }, {capture:true, passive:false});
+
+  // click 防呆：若原生視窗仍被開啟（罕見裝置），點擊時也攔
+  document.addEventListener('click', function(e){
+    var sel = e.target && e.target.closest ? e.target.closest('select') : null;
+    if (!sel) return;
+    if (isOpen && curSel === sel) return;
+    e.preventDefault();
+    e.stopPropagation();
+    try { sel.blur(); } catch(_) {}
+    openPicker(sel);
+  }, {capture:true});
 })();
 </script></body>
 
 </html>
+
 
 
 
